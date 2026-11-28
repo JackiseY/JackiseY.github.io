@@ -107,11 +107,10 @@
     .button { display: inline-flex; gap: .65rem; align-items: center; padding: .62rem 1.15rem; background: #26251f; border: 1px solid var(--gold); color: #f2e3c4; font-size: .93rem; font-weight: 600; }
     .button:hover { background: #423c2e; }
     .photo-frame { grid-column: 2; grid-row: 1 / span 2; min-width: 0; align-self: start; }
-    .photo-panel { margin: 0; overflow: hidden; }
-    .photo-panel img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 4.6; object-fit: cover; object-position: center 30%; transform: scale(1.62); transform-origin: 50% 63%; }
-    @media (min-width: 701px) {
-      .photo-panel { border-bottom: 4px solid var(--gold); margin-bottom: .65rem; }
-    }
+    .photo-panel { margin: 0; }
+    .photo-panel img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 4.6; object-fit: cover; object-position: center 30%; border-bottom: 4px solid var(--gold); }
+    .photo-caption { display: flex; justify-content: space-between; gap: .25rem 1rem; flex-wrap: wrap; margin: .65rem 0; color: var(--muted); font-size: .78rem; }
+    .photo-caption strong { color: var(--ink); }
     .hero-links { display: flex; align-items: center; gap: .2rem; flex-wrap: wrap; }
     .hero-link { display: inline-grid; place-items: center; width: 40px; height: 40px; color: var(--icon-gray); }
     .hero-link:hover { color: var(--accent); background: var(--surface); text-decoration: none; }
@@ -194,6 +193,7 @@
       .hero-role { font-size: 1.1rem; }
       .photo-frame { grid-row: 2; grid-column: 1; display: flex; gap: 1rem; align-items: center; padding: .2rem 0 1.25rem; }
       .photo-panel { flex: none; width: clamp(118px, 37vw, 180px); }
+      .photo-caption { display: grid; gap: 0; line-height: 1.4; font-size: .75rem; }
       .hero-links { display: grid; grid-template-columns: repeat(3, 40px); gap: .4rem; }
       .hero-body { grid-row: 3; }
       .section { padding: 2rem 0; }
@@ -213,45 +213,6 @@
       .photo-frame { gap: .7rem; }
     }
     .nav [aria-current], .mobile-pop [aria-current] { color: var(--accent); text-decoration: underline; text-underline-offset: .35em; }
-
-    /* Affiliation and publications use the same editorial hierarchy as the research section. */
-    .hero { align-items: start; padding-block: clamp(2.75rem, 5vw, 4.75rem) 3.25rem; }
-    .hero h1 { margin: 0 0 .7rem; font-size: clamp(3.6rem, 5.7vw, 5.6rem); line-height: .99; letter-spacing: -.052em; }
-    /* Align the photograph with the ink of the serif name inside its line box. */
-    .hero .photo-panel { margin-block-start: clamp(7px, .68vw, 11px); }
-    @media (min-width: 951px) {
-      .hero { min-height: calc(100svh - 11rem); align-content: center; }
-    }
-    .hero .name-pair { white-space: nowrap; }
-    .hero-role { font: 600 1.02rem/1.48 'DM Sans', Arial, sans-serif; color: var(--ink); margin: 0 0 .22rem; }
-    .hero-label { display: block; margin: 0; text-transform: none; letter-spacing: normal; font-weight: 400; font-size: .96rem; }
-    .hero-label::before { content: none; }
-    .hero-heading .hero-actions { margin-block: .65rem 1rem; }
-    .hero-actions .button-main { min-height: 44px; padding: .22rem .15rem .22rem 0; border: 0; background: transparent; color: var(--accent); font-size: 1.03rem; font-weight: 700; text-decoration: underline; text-underline-offset: .29em; }
-    .hero-actions .button-main:hover { color: var(--ink); }
-    .hero-desc { color: var(--body); line-height: 1.67; }
-    .hero-tags { gap: .25rem .6rem; margin: 1.1rem 0 0; }
-    .hero-tags span { border: 0; background: transparent; padding: 0; }
-    .hero-tags span + span::before { content: '·'; margin-right: .6rem; }
-    .hero-link { width: 44px; height: 44px; }
-    #research .section-heading { margin-bottom: 1.65rem; align-items: baseline; }
-    #research .section-heading h2 { font-weight: 400; letter-spacing: -.04em; }
-    @media (max-width: 700px) {
-      .header-inner { min-height: 56px; }
-      .theme-toggle, .mobile-menu > summary { border: 0; }
-      .hero { grid-template-columns: minmax(0, 1fr) clamp(88px, 29.3vw, 150px); column-gap: .7rem; padding-block: 2rem 2.3rem; }
-      .hero-heading, .photo-frame { display: contents; }
-      .hero h1 { grid-column: 1; grid-row: 1; align-self: start; font-size: clamp(2.75rem, 12.2vw, 4.6rem); line-height: .99; margin: 0 0 .65rem; }
-      .hero-role { grid-column: 1 / -1; grid-row: 2; font-size: .94rem; line-height: 1.4; margin: .75rem 0 0; }
-      .hero .photo-panel { grid-column: 2; grid-row: 1; width: 100%; align-self: start; margin-block-start: clamp(4px, 1.15vw, 7px); }
-      .photo-panel img { border: 0; aspect-ratio: 4 / 4.8; }
-      .hero-label { grid-column: 1 / -1; grid-row: 3; font-size: .9rem; line-height: 1.45; margin-top: .2rem; }
-      .hero-heading .hero-actions { grid-column: 1 / -1; grid-row: 4; margin: .4rem 0 .3rem; }
-      .hero-links { grid-column: 1 / -1; grid-row: 5; display: flex; gap: .12rem; padding-bottom: .55rem; border-bottom: 1px solid var(--line); }
-      .hero-body { grid-column: 1 / -1; grid-row: 6; margin-top: 1.05rem; }
-      .hero-desc { font-size: 1.01rem; line-height: 1.64; }
-      #research .section-heading { margin-bottom: 1.3rem; }
-    }
   </style>
 </head>
 <body>
@@ -316,13 +277,12 @@
   <main id="main" class="shell">
     <section id="top" class="hero" aria-labelledby="hero-title">
       <div class="hero-heading">
-        <h1 id="hero-title">Jingbo <span class="name-pair">Jackie Yue</span></h1>
-        <p class="hero-role">Undergraduate Researcher, VIPER Laboratory</p>
-        <p class="hero-label">Computer Engineering · Purdue University</p>
-        <div class="hero-actions"><a class="button button-main" href="#publications">Explore publications <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        <div class="hero-label">Purdue University · Electrical and Computer Engineering</div>
+        <h1 id="hero-title">Jingbo Jackie Yue</h1>
+        <p class="hero-role">Computer Engineering Student &amp; Undergraduate Researcher</p>
       </div>
       <div class="photo-frame">
-        <figure class="photo-panel"><img src="assets/profile.jpg" alt="Portrait of Jingbo Jackie Yue" width="650" height="790" fetchpriority="high"></figure>
+        <figure class="photo-panel"><img src="assets/profile.jpg" alt="Portrait of Jingbo Jackie Yue" width="650" height="790" fetchpriority="high"><figcaption class="photo-caption"><strong>Purdue University</strong><span>West Lafayette, IN</span></figcaption></figure>
         <nav class="hero-links" aria-label="Academic and contact links">
           <a class="hero-link cv-link" href="cv.html" aria-label="Curriculum Vitae" title="Curriculum Vitae">CV</a>
           <a class="hero-link" href="https://scholar.google.com/citations?user=n-NPHf8AAAAJ&amp;hl=en" aria-label="Google Scholar" title="Google Scholar" target="_blank" rel="noopener noreferrer"><svg class="icon-solid" aria-hidden="true" focusable="false"><use href="#i-scholar"/></svg></a>
@@ -336,6 +296,7 @@
         <p class="hero-desc">My research focuses on recognizing objects and estimating their physical properties from images. I combine computer vision with multimodal learning and structured chain-of-thought reasoning. My current work applies these methods to dietary assessment: I verify food identities and image regions, recover missed food items, and use nutrition reference data to estimate portions and nutrient intake. I also investigate how recipe-informed supervision can improve ingredient inference when visual evidence is incomplete.</p>
         <div class="hero-topic-actions">
           <div class="hero-tags"><span>Computer Vision</span><span>Pattern Recognition</span><span>Multimodal AI</span></div>
+          <div class="hero-actions"><a class="button button-main" href="#publications">Explore publications <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
         </div>
       </div>
     </section>
