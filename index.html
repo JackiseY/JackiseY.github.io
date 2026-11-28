@@ -99,17 +99,18 @@
     h2 { font-size: clamp(2.35rem, 3.5vw, 3.2rem); line-height: 1.15; letter-spacing: -.04em; }
     h3 { font-size: 1.55rem; line-height: 1.24; letter-spacing: -.025em; }
     .hero-role { color: var(--body); font: italic 1.29rem/1.45 var(--display); margin: 0 0 1.35rem; }
-    .hero-desc { margin: 0; max-width: 46rem; }
+    .hero-desc { margin: 0; max-width: 46rem; font-size: 1.25rem; line-height: 1.6; }
     .hero-tags, .tech, .paper-links { display: flex; flex-wrap: wrap; gap: .45rem; }
     .hero-tags, .tech { color: var(--muted); font-size: .79rem; }
     .hero-tags span, .tech span { padding: .15rem .55rem; background: var(--surface); border: 1px solid var(--line); }
-    .hero-tags { margin: 1.4rem 0; }
+    .hero-tags { margin: 1.4rem 0; font-size: 1rem; }
     .button { display: inline-flex; gap: .65rem; align-items: center; padding: .62rem 1.15rem; background: #26251f; border: 1px solid var(--gold); color: #f2e3c4; font-size: .93rem; font-weight: 600; }
     .button:hover { background: #423c2e; }
     .photo-frame { grid-column: 2; grid-row: 1 / span 2; min-width: 0; align-self: start; }
     .photo-panel { margin: 0; }
     .photo-panel img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 4.6; object-fit: cover; object-position: center 30%; border-bottom: 4px solid var(--gold); }
-    .photo-caption { display: flex; justify-content: space-between; gap: .25rem 1rem; flex-wrap: wrap; margin: .65rem 0; color: var(--muted); font-size: .78rem; }
+    .photo-caption { display: flex; flex-wrap: wrap; align-items: baseline; min-inline-size: min-content; gap: 0 .75rem; margin: .65rem 0; color: var(--muted); font-size: .905rem; line-height: 1.4; }
+    .photo-caption > * { flex: none; white-space: nowrap; }
     .photo-caption strong { color: var(--ink); }
     .hero-links { display: flex; align-items: center; gap: .2rem; flex-wrap: wrap; }
     .hero-link { display: inline-grid; place-items: center; width: 40px; height: 40px; color: var(--icon-gray); }
@@ -124,10 +125,11 @@
     .about-card { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(235px, 1fr); gap: 3.75rem; }
     .about-text p { margin: 0 0 1rem; }
     .about-side { border-left: 2px solid var(--gold); padding-left: 1.4rem; }
+    .about-side > strong { font-size: .9375rem; }
     .academic-item, .skill-card { display: flex; align-items: start; gap: .75rem; }
-    .academic-item { margin: .85rem 0; font-size: .91rem; }
+    .academic-item { margin: .85rem 0; font-size: 1.0625rem; }
     .academic-item svg, .skill-icon { color: var(--muted); }
-    .academic-item small { display: block; color: var(--muted); }
+    .academic-item small { display: block; font-size: .9375rem; color: var(--muted); }
     .academic-divider, .paper + .paper { border-top: 1px solid var(--line); }
     .interest-grid, .project-grid, .skills-grid { display: grid; gap: 1.4rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .interest-grid { column-gap: clamp(1.75rem, 3.2vw, 3rem); row-gap: 0; }
@@ -193,7 +195,7 @@
       .hero-role { font-size: 1.1rem; }
       .photo-frame { grid-row: 2; grid-column: 1; display: flex; gap: 1rem; align-items: center; padding: .2rem 0 1.25rem; }
       .photo-panel { flex: none; width: clamp(118px, 37vw, 180px); }
-      .photo-caption { display: grid; gap: 0; line-height: 1.4; font-size: .75rem; }
+      .photo-caption { font-size: .875rem; }
       .hero-links { display: grid; grid-template-columns: repeat(3, 40px); gap: .4rem; }
       .hero-body { grid-row: 3; }
       .section { padding: 2rem 0; }
@@ -207,9 +209,14 @@
       .paper { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
       .paper-number { display: none; }
     }
+    .combined-degree { letter-spacing: -.025em; }
+    @media (max-width: 400px) {
+      .combined-degree { margin-inline-start: -2.125rem; }
+    }
     @media (max-width: 360px) {
       .header-inner { gap: .35rem; }
       .brand { font-size: 1rem; }
+      .academic-item .combined-degree { margin-inline: -2.9375rem -.75rem; font-size: .875rem; letter-spacing: -.035em; }
       .photo-frame { gap: .7rem; }
     }
     .nav [aria-current], .mobile-pop [aria-current] { color: var(--accent); text-decoration: underline; text-underline-offset: .35em; }
@@ -277,7 +284,6 @@
   <main id="main" class="shell">
     <section id="top" class="hero" aria-labelledby="hero-title">
       <div class="hero-heading">
-        <div class="hero-label">Purdue University · Electrical and Computer Engineering</div>
         <h1 id="hero-title">Jingbo Jackie Yue</h1>
         <p class="hero-role">Computer Engineering Student &amp; Undergraduate Researcher</p>
       </div>
@@ -311,7 +317,7 @@
         </div>
         <aside class="about-side" aria-label="Education and academic affiliation">
           <strong>At a glance</strong>
-          <div class="academic-item"><svg class="icon" aria-hidden="true"><use href="#i-graduate"/></svg><span><b>M.S. · Electrical &amp; Computer Engineering</b><small>Purdue University · Combined-degree program · 2026–2027</small></span></div>
+          <div class="academic-item"><svg class="icon" aria-hidden="true"><use href="#i-graduate"/></svg><span><b>M.S. · Electrical &amp; Computer Engineering</b><small class="combined-degree">Purdue University · Combined-degree program<br>2026–2027</small></span></div>
           <div class="academic-item"><svg class="icon" aria-hidden="true"><use href="#i-graduate"/></svg><span><b>B.S. · Computer Engineering</b><small>Purdue University · 2023–2026</small></span></div>
           <div class="academic-divider"></div>
           <div class="academic-item"><svg class="icon" aria-hidden="true"><use href="#i-lab"/></svg><span><b>VIPER Laboratory</b><small>Undergraduate Researcher</small></span></div>
