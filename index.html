@@ -68,7 +68,7 @@
     .icon { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
     .icon-solid { fill: currentColor; }
     .icon-out { width: 15px; height: 15px; }
-    header { position: sticky; z-index: 2; top: 0; border-top: 4px solid var(--gold); border-bottom: 1px solid var(--line); background: var(--page); }
+    header { position: sticky; z-index: 2; top: 0; border-bottom: 1px solid var(--line); background: var(--page); }
     .header-inner, .brand, .nav, .theme-toggle, .mobile-menu > summary { display: flex; align-items: center; }
     .header-inner { min-height: 68px; gap: 1.4rem; }
     .brand { gap: .65rem; margin-right: auto; font: 1.25rem/1.1 var(--display); color: var(--ink); white-space: nowrap; }
@@ -90,7 +90,7 @@
     .mobile-pop > a, .mobile-others > summary { display: block; padding: .55rem; }
     .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(245px, 30%); column-gap: clamp(3rem, 6vw, 6rem); padding: clamp(3rem, 6vw, 5.25rem) 0 3.75rem; align-content: start; }
     .hero-heading, .hero-body { min-width: 0; }
-    .hero-label, .kicker, .interest-n, .project-type, .about-side > strong { font-size: .75rem; font-weight: 700; letter-spacing: .105em; text-transform: uppercase; color: var(--accent); }
+    .hero-label, .kicker, .project-type, .about-side > strong { font-size: .75rem; font-weight: 700; letter-spacing: .105em; text-transform: uppercase; color: var(--muted); }
     .hero-label { display: flex; align-items: center; gap: .7rem; }
     .hero-label::before { content: ''; width: 2rem; height: 2px; background: var(--gold); flex: none; }
     h1, h2, h3 { margin: 0; color: var(--ink); font-family: var(--display); font-weight: 400; }
@@ -98,19 +98,20 @@
     h1 { font-size: clamp(3.2rem, 5.25vw, 5rem); letter-spacing: -.055em; line-height: 1.04; margin: 1rem 0 .8rem; }
     h2 { font-size: clamp(2.35rem, 3.5vw, 3.2rem); line-height: 1.15; letter-spacing: -.04em; }
     h3 { font-size: 1.55rem; line-height: 1.24; letter-spacing: -.025em; }
-    .hero-role { color: var(--accent); font: italic 1.29rem/1.45 var(--display); margin: 0 0 1.35rem; }
+    .hero-role { color: var(--body); font: italic 1.29rem/1.45 var(--display); margin: 0 0 1.35rem; }
     .hero-desc { margin: 0; max-width: 46rem; }
     .hero-tags, .tech, .paper-links { display: flex; flex-wrap: wrap; gap: .45rem; }
-    .hero-tags, .tech { color: var(--accent); font-size: .79rem; }
+    .hero-tags, .tech { color: var(--muted); font-size: .79rem; }
     .hero-tags span, .tech span { padding: .15rem .55rem; background: var(--surface); border: 1px solid var(--line); }
     .hero-tags { margin: 1.4rem 0; }
     .button { display: inline-flex; gap: .65rem; align-items: center; padding: .62rem 1.15rem; background: #26251f; border: 1px solid var(--gold); color: #f2e3c4; font-size: .93rem; font-weight: 600; }
     .button:hover { background: #423c2e; }
     .photo-frame { grid-column: 2; grid-row: 1 / span 2; min-width: 0; align-self: start; }
-    .photo-panel { margin: 0; }
-    .photo-panel img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 4.6; object-fit: cover; object-position: center 30%; border-bottom: 4px solid var(--gold); }
-    .photo-caption { display: flex; justify-content: space-between; gap: .25rem 1rem; flex-wrap: wrap; margin: .65rem 0; color: var(--muted); font-size: .78rem; }
-    .photo-caption strong { color: var(--ink); }
+    .photo-panel { margin: 0; overflow: hidden; }
+    .photo-panel img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 4.6; object-fit: cover; object-position: center 30%; transform: scale(1.62); transform-origin: 50% 63%; }
+    @media (min-width: 701px) {
+      .photo-panel { border-bottom: 4px solid var(--gold); margin-bottom: .65rem; }
+    }
     .hero-links { display: flex; align-items: center; gap: .2rem; flex-wrap: wrap; }
     .hero-link { display: inline-grid; place-items: center; width: 40px; height: 40px; color: var(--icon-gray); }
     .hero-link:hover { color: var(--accent); background: var(--surface); text-decoration: none; }
@@ -124,14 +125,15 @@
     .about-card { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(235px, 1fr); gap: 3.75rem; }
     .about-text p { margin: 0 0 1rem; }
     .about-side { border-left: 2px solid var(--gold); padding-left: 1.4rem; }
-    .academic-item, .skill-card, .interest-top { display: flex; align-items: start; gap: .75rem; }
+    .academic-item, .skill-card { display: flex; align-items: start; gap: .75rem; }
     .academic-item { margin: .85rem 0; font-size: .91rem; }
-    .academic-item svg, .skill-icon, .interest-icon { color: var(--accent); }
+    .academic-item svg, .skill-icon { color: var(--muted); }
     .academic-item small { display: block; color: var(--muted); }
     .academic-divider, .paper + .paper { border-top: 1px solid var(--line); }
     .interest-grid, .project-grid, .skills-grid { display: grid; gap: 1.4rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .interest-card { border-top: 2px solid var(--gold); padding: 1.1rem .2rem 0; }
-    .interest-top { align-items: center; margin-bottom: .8rem; }
+    .interest-grid { column-gap: clamp(1.75rem, 3.2vw, 3rem); row-gap: 0; }
+    .interest-card { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+    .interest-card h3 { text-wrap: balance; }
     .interest-card p, .project-card p { margin: .75rem 0; }
     .paper { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .8rem; padding: 1.5rem 0; }
     .paper:first-child { padding-top: .2rem; }
@@ -192,11 +194,14 @@
       .hero-role { font-size: 1.1rem; }
       .photo-frame { grid-row: 2; grid-column: 1; display: flex; gap: 1rem; align-items: center; padding: .2rem 0 1.25rem; }
       .photo-panel { flex: none; width: clamp(118px, 37vw, 180px); }
-      .photo-caption { display: grid; gap: 0; line-height: 1.4; font-size: .75rem; }
       .hero-links { display: grid; grid-template-columns: repeat(3, 40px); gap: .4rem; }
       .hero-body { grid-row: 3; }
       .section { padding: 2rem 0; }
       .interest-grid, .project-grid, .skills-grid, .about-card { grid-template-columns: minmax(0, 1fr); }
+      .interest-grid { row-gap: 1.25rem; }
+      .interest-card { display: block; grid-row: auto; }
+      .interest-card + .interest-card { border-top: 1px solid var(--line); padding-top: 1.25rem; }
+      .interest-card p { margin-bottom: 0; }
       .about-side { padding-left: 1rem; }
       .project-card, .contact-strip { padding: 1.2rem; }
       .paper { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
@@ -208,6 +213,45 @@
       .photo-frame { gap: .7rem; }
     }
     .nav [aria-current], .mobile-pop [aria-current] { color: var(--accent); text-decoration: underline; text-underline-offset: .35em; }
+
+    /* Affiliation and publications use the same editorial hierarchy as the research section. */
+    .hero { align-items: start; padding-block: clamp(2.75rem, 5vw, 4.75rem) 3.25rem; }
+    .hero h1 { margin: 0 0 .7rem; font-size: clamp(3.6rem, 5.7vw, 5.6rem); line-height: .99; letter-spacing: -.052em; }
+    /* Align the photograph with the ink of the serif name inside its line box. */
+    .hero .photo-panel { margin-block-start: clamp(7px, .68vw, 11px); }
+    @media (min-width: 951px) {
+      .hero { min-height: calc(100svh - 11rem); align-content: center; }
+    }
+    .hero .name-pair { white-space: nowrap; }
+    .hero-role { font: 600 1.02rem/1.48 'DM Sans', Arial, sans-serif; color: var(--ink); margin: 0 0 .22rem; }
+    .hero-label { display: block; margin: 0; text-transform: none; letter-spacing: normal; font-weight: 400; font-size: .96rem; }
+    .hero-label::before { content: none; }
+    .hero-heading .hero-actions { margin-block: .65rem 1rem; }
+    .hero-actions .button-main { min-height: 44px; padding: .22rem .15rem .22rem 0; border: 0; background: transparent; color: var(--accent); font-size: 1.03rem; font-weight: 700; text-decoration: underline; text-underline-offset: .29em; }
+    .hero-actions .button-main:hover { color: var(--ink); }
+    .hero-desc { color: var(--body); line-height: 1.67; }
+    .hero-tags { gap: .25rem .6rem; margin: 1.1rem 0 0; }
+    .hero-tags span { border: 0; background: transparent; padding: 0; }
+    .hero-tags span + span::before { content: '·'; margin-right: .6rem; }
+    .hero-link { width: 44px; height: 44px; }
+    #research .section-heading { margin-bottom: 1.65rem; align-items: baseline; }
+    #research .section-heading h2 { font-weight: 400; letter-spacing: -.04em; }
+    @media (max-width: 700px) {
+      .header-inner { min-height: 56px; }
+      .theme-toggle, .mobile-menu > summary { border: 0; }
+      .hero { grid-template-columns: minmax(0, 1fr) clamp(88px, 29.3vw, 150px); column-gap: .7rem; padding-block: 2rem 2.3rem; }
+      .hero-heading, .photo-frame { display: contents; }
+      .hero h1 { grid-column: 1; grid-row: 1; align-self: start; font-size: clamp(2.75rem, 12.2vw, 4.6rem); line-height: .99; margin: 0 0 .65rem; }
+      .hero-role { grid-column: 1 / -1; grid-row: 2; font-size: .94rem; line-height: 1.4; margin: .75rem 0 0; }
+      .hero .photo-panel { grid-column: 2; grid-row: 1; width: 100%; align-self: start; margin-block-start: clamp(4px, 1.15vw, 7px); }
+      .photo-panel img { border: 0; aspect-ratio: 4 / 4.8; }
+      .hero-label { grid-column: 1 / -1; grid-row: 3; font-size: .9rem; line-height: 1.45; margin-top: .2rem; }
+      .hero-heading .hero-actions { grid-column: 1 / -1; grid-row: 4; margin: .4rem 0 .3rem; }
+      .hero-links { grid-column: 1 / -1; grid-row: 5; display: flex; gap: .12rem; padding-bottom: .55rem; border-bottom: 1px solid var(--line); }
+      .hero-body { grid-column: 1 / -1; grid-row: 6; margin-top: 1.05rem; }
+      .hero-desc { font-size: 1.01rem; line-height: 1.64; }
+      #research .section-heading { margin-bottom: 1.3rem; }
+    }
   </style>
 </head>
 <body>
@@ -272,12 +316,13 @@
   <main id="main" class="shell">
     <section id="top" class="hero" aria-labelledby="hero-title">
       <div class="hero-heading">
-        <div class="hero-label">Purdue University · Electrical and Computer Engineering</div>
-        <h1 id="hero-title">Jingbo Jackie Yue</h1>
-        <p class="hero-role">Computer Engineering Student &amp; Undergraduate Researcher</p>
+        <h1 id="hero-title">Jingbo <span class="name-pair">Jackie Yue</span></h1>
+        <p class="hero-role">Undergraduate Researcher, VIPER Laboratory</p>
+        <p class="hero-label">Computer Engineering · Purdue University</p>
+        <div class="hero-actions"><a class="button button-main" href="#publications">Explore publications <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       </div>
       <div class="photo-frame">
-        <figure class="photo-panel"><img src="assets/profile.jpg" alt="Portrait of Jingbo Jackie Yue" width="650" height="790" fetchpriority="high"><figcaption class="photo-caption"><strong>Purdue University</strong><span>West Lafayette, IN</span></figcaption></figure>
+        <figure class="photo-panel"><img src="assets/profile.jpg" alt="Portrait of Jingbo Jackie Yue" width="650" height="790" fetchpriority="high"></figure>
         <nav class="hero-links" aria-label="Academic and contact links">
           <a class="hero-link cv-link" href="cv.html" aria-label="Curriculum Vitae" title="Curriculum Vitae">CV</a>
           <a class="hero-link" href="https://scholar.google.com/citations?user=n-NPHf8AAAAJ&amp;hl=en" aria-label="Google Scholar" title="Google Scholar" target="_blank" rel="noopener noreferrer"><svg class="icon-solid" aria-hidden="true" focusable="false"><use href="#i-scholar"/></svg></a>
@@ -291,13 +336,12 @@
         <p class="hero-desc">My research focuses on recognizing objects and estimating their physical properties from images. I combine computer vision with multimodal learning and structured chain-of-thought reasoning. My current work applies these methods to dietary assessment: I verify food identities and image regions, recover missed food items, and use nutrition reference data to estimate portions and nutrient intake. I also investigate how recipe-informed supervision can improve ingredient inference when visual evidence is incomplete.</p>
         <div class="hero-topic-actions">
           <div class="hero-tags"><span>Computer Vision</span><span>Pattern Recognition</span><span>Multimodal AI</span></div>
-          <div class="hero-actions"><a class="button button-main" href="#publications">Explore publications <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
         </div>
       </div>
     </section>
 
     <section class="section" id="about" aria-labelledby="about-title">
-      <div class="section-heading"><div><span class="kicker">01 / Background</span><h2 id="about-title">About Me</h2></div></div>
+      <div class="section-heading"><div><h2 id="about-title">About Me</h2></div></div>
       <div class="about-card glass">
         <div class="about-text">
           <p>I am <strong>Jingbo Jackie Yue</strong>, a Computer Engineering student at Purdue University. I conduct undergraduate research in the <a href="https://engineering.purdue.edu/~ips/" target="_blank" rel="noopener noreferrer">Video and Image Processing Laboratory (VIPER)</a>, advised by <a href="https://engineering.purdue.edu/~zhu0/" target="_blank" rel="noopener noreferrer"><strong>Prof. Fengqing Zhu</strong></a>.</p>
@@ -316,16 +360,25 @@
     </section>
 
     <section class="section" id="research" aria-labelledby="research-title">
-      <div class="section-heading"><div><span class="kicker">02 / Research</span><h2 id="research-title">Research Interests</h2></div><span class="heading-note">Research questions and methods</span></div>
+      <div class="section-heading"><div><h2 id="research-title">Research Interests</h2></div></div>
       <div class="interest-grid">
-        <article class="interest-card glass"><div class="interest-top"><span class="interest-icon"><svg class="icon" aria-hidden="true"><use href="#i-vision"/></svg></span><span class="interest-n">01 · Visual perception</span></div><h3>Computer Vision &amp; Geometric Reasoning</h3><p>How can segmentation and spatial consistency help distinguish visible food items from false detections and recover missed items? This direction studies region-level evidence and object-centric recognition.</p></article>
-        <article class="interest-card glass"><div class="interest-top"><span class="interest-icon"><svg class="icon" aria-hidden="true"><use href="#i-graph"/></svg></span><span class="interest-n">02 · Reliable inference</span></div><h3>Multimodal Verification &amp; Recovery</h3><p>How can multimodal models check each proposed food item against the image? Our food-item verification work uses region checks and a targeted review of unresolved visual evidence, followed by independent re-verification of recovered items.</p></article>
-        <article class="interest-card glass"><div class="interest-top"><span class="interest-icon"><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg></span><span class="interest-n">03 · Grounded estimation</span></div><h3>Food Recognition &amp; Portion Estimation</h3><p>How do food identification, portion estimates, and reference-data selection affect the final nutrition estimate? Our Open-KNEAD work studies item-level retrieval from FNDDS and auditable portion estimation.</p></article>
+        <article class="interest-card">
+          <h3>Visual Measurement &amp; Spatial Reasoning</h3>
+          <p>I study how vision models use object boundaries, shape, and spatial context to estimate physical properties. My work examines which measurements can be inferred from a single image and when additional information, such as a reference for absolute scale, is needed.</p>
+        </article>
+        <article class="interest-card">
+          <h3>Multimodal Grounding &amp; Verification</h3>
+          <p>I develop dynamic verification loops in which vision-language agents check predictions against localized visual evidence, adapt their use of visual tools to address gaps, and re-verify revised predictions. I also study when structured knowledge retrieval complements visual evidence and improves downstream estimates.</p>
+        </article>
+        <article class="interest-card">
+          <h3>Model Adaptation &amp; Evaluation</h3>
+          <p>I analyze how training with explicit intermediate targets can improve what models infer from images alone at test time. In controlled comparisons, I test whether more accurate intermediate predictions reduce error in the final estimates. I also explore whether distillation can preserve these capabilities in smaller models.</p>
+        </article>
       </div>
     </section>
 
     <section class="section" id="publications" aria-labelledby="pub-title">
-      <div class="section-heading"><div><span class="kicker">03 / Scholarly work</span><h2 id="pub-title">Publications</h2></div><a class="heading-note" href="https://scholar.google.com/citations?user=n-NPHf8AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar <svg class="icon icon-out" aria-hidden="true"><use href="#i-external"/></svg></a></div>
+      <div class="section-heading"><div><h2 id="pub-title">Publications</h2></div><a class="heading-note" href="https://scholar.google.com/citations?user=n-NPHf8AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar <svg class="icon icon-out" aria-hidden="true"><use href="#i-external"/></svg></a></div>
       <div class="pub-panel glass">
         <article class="paper"><span class="paper-number">01</span><div>
           <div class="paper-top"><span class="paper-year">2026 · arXiv</span><span class="status status-submitted">Submitted · ICASSP 2027</span></div>
@@ -347,7 +400,7 @@
     </section>
 
     <section class="section" id="projects" aria-labelledby="projects-title">
-      <div class="section-heading"><div><span class="kicker">04 / Selected work</span><h2 id="projects-title">Projects</h2></div><a class="heading-note" href="https://github.com/JackiseY?tab=repositories" target="_blank" rel="noopener noreferrer">All GitHub repositories <svg class="icon icon-out" aria-hidden="true"><use href="#i-external"/></svg></a></div>
+      <div class="section-heading"><div><h2 id="projects-title">Projects</h2></div><a class="heading-note" href="https://github.com/JackiseY?tab=repositories" target="_blank" rel="noopener noreferrer">All GitHub repositories <svg class="icon icon-out" aria-hidden="true"><use href="#i-external"/></svg></a></div>
       <div class="project-grid">
         <article class="project-card glass"><div class="project-top"><span class="project-type">Research · Food vision</span><a class="project-action" href="https://arxiv.org/abs/2610.11144" aria-label="Read paper" title="Read paper" target="_blank" rel="noopener noreferrer"><svg class="icon-solid" aria-hidden="true" focusable="false"><use href="#i-arxiv"/></svg></a></div><h3>Food-Image Verification &amp; Recovery</h3><p>A training-free framework for single-image nutrition estimation that independently verifies food identity and whether each proposed region supports portion estimation. A whole-image review flags omissions and unresolved regions for a single targeted recovery pass, followed by independent re-verification.</p><div class="tech"><span>Visual Grounding</span><span>Region Verification</span><span>Targeted Recovery</span><span>Portion Estimation</span></div></article>
         <article class="project-card glass"><div class="project-top"><span class="project-type">Research · Knowledge grounding</span><a class="project-action" href="https://arxiv.org/html/2607.12911v1#A1.SS3" aria-label="DietAI24 reimplementation in Open-KNEAD (Appendix A.3)" title="DietAI24 reimplementation in Open-KNEAD (Appendix A.3)" target="_blank" rel="noopener noreferrer"><svg class="icon-solid" aria-hidden="true" focusable="false"><use href="#i-arxiv"/></svg></a></div><h3>DietAI24 Reimplementation with Open-Weight MLLMs</h3><p>An adapted reimplementation of DietAI24 for single-image nutrition estimation. The pipeline combines Gemma and Qwen vision-language models with BGE-based FNDDS retrieval, portion-to-gram conversion, and deterministic nutrient calculation. This work supported the DietAI24 baseline comparison in Open-KNEAD.</p><div class="tech"><span>Open-Weight MLLMs</span><span>Dense Retrieval</span><span>FNDDS</span><span>Portion Estimation</span></div></article>
@@ -357,7 +410,7 @@
     </section>
 
     <section class="section" id="skills" aria-labelledby="skills-title">
-      <div class="section-heading"><div><span class="kicker">05 / Toolbox</span><h2 id="skills-title">Technical Skills</h2></div><span class="heading-note">Algorithms, implementation and tools</span></div>
+      <div class="section-heading"><div><h2 id="skills-title">Technical Skills</h2></div><span class="heading-note">Algorithms, implementation and tools</span></div>
       <div class="skills-grid">
         <article class="skill-card glass"><span class="skill-icon"><svg class="icon" aria-hidden="true"><use href="#i-vision"/></svg></span><div><h3>Image Processing</h3><p>Morphology · Edge detection · HSV color space</p></div></article>
         <article class="skill-card glass"><span class="skill-icon"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg></span><div><h3>Feature Extraction</h3><p>HOG descriptors · ROI extraction · Image features</p></div></article>
