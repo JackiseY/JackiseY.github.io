@@ -118,7 +118,7 @@
     .hero-link svg { width: 20px; height: 20px; }
     .orcid-symbol { border-radius: 50%; background: var(--icon-gray); color: var(--page); width: 19px; line-height: 19px; text-align: center; font: bold 12px/19px Arial, sans-serif; }
     .cv-link { font: bold .92rem var(--display); }
-    .section, .contact-strip { border-top: 1px solid var(--line); padding: 2.75rem 0 3.35rem; }
+    .section { border-top: 1px solid var(--line); padding: 2.75rem 0 3.35rem; }
     .section-heading { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: .4rem 1.5rem; margin-bottom: 1.65rem; }
     .kicker { display: block; margin-bottom: .35rem; }
     .heading-note { color: var(--muted); font-size: .87rem; }
@@ -161,9 +161,11 @@
     .skill-card { border-top: 1px solid var(--line); padding-top: 1rem; }
     .skill-card h3 { font-size: 1.25rem; }
     .skill-card p { margin: .3rem 0; font-size: .92rem; }
-    .contact-strip { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; background: var(--surface); padding: 2rem; border-top: 2px solid var(--gold); }
-    .contact-strip p { margin: .6rem 0 0; }
-    footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; padding: 1.5rem 0; font-size: .82rem; color: var(--muted); }
+    .site-footer { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .45rem 1.4rem; padding: 1.25rem 0 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; line-height: 1.55; }
+    .footer-meta { display: inline-flex; align-items: baseline; gap: .38rem; max-width: 100%; }
+    .footer-top { color: inherit; text-decoration: none; white-space: nowrap; }
+    .footer-top:hover, .footer-top:focus-visible { color: var(--accent); text-decoration: underline; text-underline-offset: .17em; }
+    @media (max-width: 700px) { .site-footer { flex-direction: column; align-items: flex-start; } }
     @media (prefers-reduced-motion: no-preference) {
       .is-focus :is(h1, h2) { animation: title-focus 440ms ease-out forwards; }
       @keyframes title-focus {
@@ -205,7 +207,7 @@
       .interest-card + .interest-card { border-top: 1px solid var(--line); padding-top: 1.25rem; }
       .interest-card p { margin-bottom: 0; }
       .about-side { padding-left: 1rem; }
-      .project-card, .contact-strip { padding: 1.2rem; }
+      .project-card { padding: 1.2rem; }
       .paper { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
       .paper-number { display: none; }
     }
@@ -285,11 +287,10 @@
             <div class="future-entry"><svg class="icon" aria-hidden="true"><use href="#i-guitar"/></svg><div><b>Music</b><p>I have studied contemporary popular singing and received professional training in Complete Vocal Technique (CVT).</p><p class="more">More details coming soon.</p></div></div>
           </div>
         </details>
-         <a href="#contact" class="nav-contact">Contact <svg class="icon icon-out" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </nav>
       <button class="theme-toggle" type="button" aria-label="Switch to dark mode"><svg class="icon theme-icon" aria-hidden="true"><use href="#i-moon"/></svg><span class="theme-label">Dark</span></button>
       <details class="mobile-menu"><summary aria-label="Navigation menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></summary>
-        <nav class="mobile-pop" aria-label="Mobile navigation"><a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="cv.html">CV</a><a href="#contact">Contact</a><details class="mobile-others"><summary>Others</summary>
+        <nav class="mobile-pop" aria-label="Mobile navigation"><a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="cv.html">CV</a><details class="mobile-others"><summary>Others</summary>
           <div class="future-entry"><svg class="icon" aria-hidden="true"><use href="#i-cross"/></svg><div><b>Faith</b><p>Soli Deo Gloria — Glory to God Alone</p><blockquote>“…to do justice, and to love kindness, and to walk humbly with your God.”</blockquote><cite>Micah 6:8 · ESV</cite><p class="more">More coming soon.</p></div></div>
           <div class="future-entry"><svg class="icon" aria-hidden="true"><use href="#i-shuttle"/></svg><div><b>Badminton</b><p>Former professional youth badminton player and certified badminton racket stringer.</p><p class="more">More details coming soon.</p></div></div>
           <div class="future-entry"><svg class="icon" aria-hidden="true"><use href="#i-guitar"/></svg><div><b>Music</b><p>I have studied contemporary popular singing and received professional training in Complete Vocal Technique (CVT).</p><p class="more">More details coming soon.</p></div></div>
@@ -408,12 +409,12 @@
       </div>
     </section>
 
-    <section class="contact-strip" id="contact" aria-labelledby="contact-title">
-      <div><span class="kicker">Get in touch</span><h2 id="contact-title">Let's connect.</h2><p>Research collaborations, academic inquiries, and professional opportunities.</p></div>
-      <a class="button" href="mailto:jyue.scholar@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-envelope"/></svg>jyue.scholar@gmail.com</a>
-    </section>
   </main>
-  <footer class="shell"><span>© <span id="copyright-year">2026</span> Jingbo Jackie Yue · Purdue University</span><span>Research · Engineering · Beyond &nbsp;·&nbsp; <a href="#top">Back to top <svg class="icon icon-out" aria-hidden="true"><use href="#i-up"/></svg></a></span></footer>
+  <footer class="shell site-footer">
+    <span>© <span id="copyright-year">2026</span> Jingbo Jackie Yue · Purdue University</span>
+    <span>Research · Engineering · Beyond</span>
+    <span class="footer-meta"><span>Last updated <time datetime="2026-12">December 2026</time></span><span aria-hidden="true">·</span><a class="footer-top" href="#top">Back to top</a></span>
+  </footer>
   <script>
     (() => {
       const root = document.documentElement;
