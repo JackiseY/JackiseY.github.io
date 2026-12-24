@@ -512,6 +512,9 @@ header,.site-footer,.cv-tools,.skip{display:none!important}
   .hero-desc.past-lab a{font-weight:400;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.17em}
   .project-index{margin:1.65rem 0 0;font-size:1.08rem}
   .project-index a{text-underline-offset:.2em}
+  #cv .cv-emails,#cv .cv-profiles{display:flex;flex-wrap:wrap;column-gap:1.3em}
+  #cv .cv-emails a,#cv .cv-profiles a{overflow-wrap:anywhere}
+  @media(max-width:540px){#cv .cv-emails{flex-direction:column;align-items:flex-start}#cv .cv-profiles{column-gap:.95em}}
   #cv .cv-row{display:flex;justify-content:space-between;align-items:baseline;gap:.35rem 1.1rem;flex-wrap:wrap;margin:1.8rem 0 .4rem}
   #cv h2+.cv-row{margin-top:1rem}
   .cv-row h3{font-size:1.38rem;line-height:1.35;margin:0;letter-spacing:-.012em}
