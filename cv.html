@@ -23,7 +23,18 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/assets/fonts/dm-sans.css">
 
-  <link rel="stylesheet" href="/assets/academic.css">
+  <link rel="stylesheet" href="/assets/academic.css?v=4a7df61b">
+  <style>
+    #cv .cv-contact { margin: .75rem 0; }
+    #cv .cv-contact p { margin: 0; }
+    #cv .cv-contact .cv-emails, #cv .cv-contact .cv-profiles { column-gap: .7em; }
+    #cv .cv-contact span { color: var(--muted); }
+    #cv .cv-contact a { display: inline-block; max-width: 100%; }
+    @media (max-width: 540px) {
+      #cv .cv-contact span { display: none; }
+      #cv .cv-contact .cv-profiles { column-gap: 1.1em; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip" href="#cv">Skip to content</a>
@@ -86,9 +97,21 @@
 <div class="cv-tools"><a href="/#top">← Home</a></div>
 <div class="period">Curriculum vitae · December 2026</div>
 <h1>Jingbo (Jackie) Yue</h1>
-<p>Computer Engineering · Purdue University · West Lafayette, IN
-<span class="cv-emails"><a href="mailto:jyue.scholar@gmail.com">jyue.scholar@gmail.com</a><a href="mailto:yue53@purdue.edu">yue53@purdue.edu</a></span>
-<span class="cv-profiles"><a href="https://jingboyue.com/">jingboyue.com</a><a href="https://github.com/JackiseY">GitHub</a><a href="https://scholar.google.com/citations?user=n-NPHf8AAAAJ&amp;hl=en">Google Scholar</a></span></p>
+<div class="cv-contact">
+  <p>Computer Engineering · Purdue University · West Lafayette, IN</p>
+  <p class="cv-emails">
+    <a href="mailto:jyue.scholar@gmail.com">jyue.scholar@gmail.com</a>
+    <span aria-hidden="true">·</span>
+    <a href="mailto:yue53@purdue.edu">yue53@purdue.edu</a>
+  </p>
+  <p class="cv-profiles">
+    <a href="https://jingboyue.com/">jingboyue.com</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://github.com/JackiseY">GitHub</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://scholar.google.com/citations?user=n-NPHf8AAAAJ&amp;hl=en">Google Scholar</a>
+  </p>
+</div>
 <h2>Education</h2>
 <div class="cv-row"><h3>Purdue University</h3><span>West Lafayette, IN</span></div>
 <p>M.S. in Computer Engineering, combined B.S./M.S. program (expected 2027)</p>
