@@ -34,6 +34,40 @@
       #cv .cv-contact span { display: none; }
       #cv .cv-contact .cv-profiles { column-gap: 1.1em; }
     }
+    #cv .cv-more { border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
+    #cv .cv-more summary {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto 1.25rem;
+      gap: .25rem 1.2rem;
+      align-items: center;
+      padding: .95rem 0;
+      color: var(--ink);
+      font: 400 1.23rem/1.4 var(--display);
+    }
+    #cv .cv-more summary:hover, #cv .cv-more[open] summary { color: var(--accent); }
+    #cv .cv-more summary::after {
+      content: "";
+      width: .6rem;
+      height: .6rem;
+      border: solid var(--accent);
+      border-width: 0 1.7px 1.7px 0;
+      justify-self: center;
+      transform: translateY(-15%) rotate(45deg);
+    }
+    #cv .cv-more[open] summary::after { transform: translateY(15%) rotate(225deg); }
+    #cv .cv-more .course { color: var(--muted); font: 400 var(--meta, 1rem)/1.45 'DM Sans', Arial, sans-serif; }
+    #cv .cv-more p { margin: 0 0 1.1rem; }
+    @media (max-width: 780px) {
+      #cv .cv-more summary { grid-template-columns: minmax(0, 1fr) 1.25rem; column-gap: .65rem; }
+      #cv .cv-more .course { grid-column: 1; }
+      #cv .cv-more summary::after { grid-column: 2; grid-row: 1 / 3; }
+    }
+    @media print {
+      #cv .cv-more { break-inside: avoid; }
+      #cv .cv-more summary { padding: 4pt 0; font-size: 11pt; }
+      #cv .cv-more .course { font-size: 9pt; }
+      #cv .cv-more summary::after { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -133,37 +167,50 @@
 <div class="cv-row"><h3><a href="https://engineering.purdue.edu/ABEPlantSensorLab/research/leafspec" target="_blank" rel="noopener">ABE Plant Sensor Lab (LeafSpec), Purdue University</a></h3><span>Aug 2024 – May 2026</span></div>
 <p class="cv-meta">Undergraduate Researcher · Advised by Prof. Jian Jin</p>
 <ul><li>Prototyped an LED and UV light panel in SolidWorks for field imaging. Developed calibration, normalization, and SAM 2 leaf segmentation workflows for three image datasets.</li><li>Applied analysis of variance, partial least squares, and naïve Bayes to study treatment effects and classify plant stress from image features.</li><li>Evaluated GPT-4o, Gemini, Claude, and local Qwen models on single treatments, mixtures, and held-out sites of action. Scored symptom recognition separately from herbicide diagnosis.</li></ul>
-<h2 id="cv-projects">Selected Projects</h2>
-<div class="cv-row"><h3>Seed Image Classification Using Color and Shape Features</h3><span>ECE 50836  ·  Fall 2026</span></div>
-<p>Compared four classifiers on 400 seed observations from 16 RGB images across eight classes, splitting by source image. Gaussian naïve Bayes correctly classified 397 of 400 observations (99.25%) with 12 features. Accuracy fell to 90.25% with three principal components retaining at least 90% of training variance.</p>
-
-<div class="cv-row"><h3>Multirate Signal Processing and Filter Banks</h3><span>ECE 538  ·  Fall 2026</span></div>
-<p>Implemented eight-channel filter banks in MATLAB. After delay alignment, Haar reconstruction reached machine precision. Two truncated square-root raised-cosine designs yielded 0.58% and 0.70% relative error. Multiplexed and recovered five speech signals using single-sideband modulation.</p>
+<h2 id="cv-projects">Selected Research and Engineering Projects</h2>
 
 <div class="cv-row"><h3><a href="https://github.com/JackiseY/CATAN-Electronic-Game-System" target="_blank" rel="noopener">CATAN Digital Trading Game Edition</a></h3><span>ECE 49022  ·  Fall 2026</span></div>
 <p class="cv-meta">Systems Lead · Senior Design Team 27</p>
 <p>Ported a Python prototype to native OpenCV on iOS. The app rectifies a board photo with a homography, recognizes terrain and number tokens across 19 hexes, and transfers the layout over Bluetooth. Integrated dual ESP32 controllers, a touchscreen, NFC, and microSD storage. Added 86 on-device test scenarios.</p>
 
-<div class="cv-row"><h3>Classical Key Exchange in Post-Quantum-Capable TLS Servers</h3><span>ECE 50877  ·  Fall 2026</span></div>
-<p>Measured TLS 1.3 negotiation across web and mail services in the Tranco top 100,000. For HTTPS over TCP, the share of hybrid-capable domains accepting classical key exchange was 9.2% at each of two sites. On campus, 4,650 of 50,294 hybrid-capable domains did so (95% CI 9.0–9.5%).</p>
+<div class="cv-row"><h3>Seed Image Classification Using Color and Shape Features</h3><span>ECE 50836  ·  Fall 2026</span></div>
+<p>Compared four classifiers on 400 seed observations from 16 RGB images across eight classes, splitting by source image. Gaussian naïve Bayes correctly classified 397 of 400 observations (99.25%) with 12 features. Accuracy fell to 90.25% with three principal components retaining at least 90% of training variance.</p>
 
 <div class="cv-row"><h3><a href="https://github.com/JackiseY/ABE530-plantphenotyping-project" target="_blank" rel="noopener">Hyperspectral Plant Phenotyping and Reflectance Analysis</a></h3><span>ABE 530 · Fall 2025</span></div>
 <p>Analyzed 364 spectral bands from 40 corn leaves (20 per nitrogen treatment). Compared NDVI and OCAR for whole leaves and individual regions, including veins, mesophyll, and margins. Split the data by leaf, reduced pixel spectra to 10 principal components, and used logistic regression to map the probability of high-nitrogen treatment at each pixel. Also compared shape descriptors for classifying beans and lentils in RGB images.</p>
 
-<div class="cv-row"><h3>USB Mouse and Joystick Drawing Board</h3><span>ECE 362  ·  Fall 2025</span></div>
-<p>Implemented a USB HID mouse and joystick drawing interface on an RP2350. Integrated C firmware, GPIO inputs, and SPI peripherals on a custom PCB and verified device operation during hardware bring-up.</p>
+<div class="cv-row"><h3>Multirate Signal Processing and Filter Banks</h3><span>ECE 538  ·  Fall 2026</span></div>
+<p>Implemented eight-channel filter banks in MATLAB. After delay alignment, Haar reconstruction reached machine precision. Two truncated square-root raised-cosine designs yielded 0.58% and 0.70% relative error. Multiplexed and recovered five speech signals using single-sideband modulation.</p>
 
-<div class="cv-row"><h3>Full-Stack Web Applications</h3><span>ECE 30864  ·  Spring 2026</span></div>
-<p>Built Flask applications with REST APIs, database integration, and automated tests. Packaged the applications with Docker and validated deployments on Google Cloud Platform.</p>
+<div class="cv-row"><h3>Classical Key Exchange in Post-Quantum-Capable TLS Servers</h3><span>ECE 50877  ·  Fall 2026</span></div>
+<p>Measured TLS 1.3 negotiation across web and mail services in the Tranco top 100,000. For HTTPS over TCP, the share of hybrid-capable domains accepting classical key exchange was 9.2% at each of two sites. On campus, 4,650 of 50,294 hybrid-capable domains did so (95% CI 9.0–9.5%).</p>
 
-<div class="cv-row"><h3>Classifier Robustness to Noisy Training Data</h3><span>ECE 20875  ·  Spring 2026</span></div>
-<p>Compared Gaussian naïve Bayes, k-nearest neighbors, and a multilayer perceptron on handwritten digits. Training noise reduced k-NN accuracy from 95.5% to 60.5%. Kernel PCA did not consistently restore accuracy.</p>
+<h2 id="additional-projects">Additional Engineering Projects</h2>
 
-<div class="cv-row"><h3>FPGA-Based Digital System Design &amp; Lunar Lander</h3><span>ECE 270  ·  Spring 2025</span></div>
-<p>Implemented a finite-state lock and a lunar lander in SystemVerilog. Verified the lander’s BCD arithmetic, synchronous datapath, control logic, and display with Quartus and simulation testbenches.</p>
+<details class="cv-more" id="ece-362">
+  <summary><span>USB Mouse and Joystick Drawing Board</span><span class="course">ECE 362  ·  Fall 2025</span></summary>
+  <p>Implemented a USB HID mouse and joystick drawing interface on an RP2350. Integrated C firmware, GPIO inputs, and SPI peripherals on a custom PCB and verified device operation during hardware bring-up.</p>
+</details>
 
-<div class="cv-row"><h3>Analog Amplifier &amp; Filter Design</h3><span>ECE 20007  ·  Fall 2024</span></div>
-<p>Assembled and tested an analog amplifier and filter. Compared measured gain and frequency response with simulation, then isolated component and wiring faults on the bench.</p>
+<details class="cv-more" id="ece-30864">
+  <summary><span>Full-Stack Web Applications</span><span class="course">ECE 30864  ·  Spring 2026</span></summary>
+  <p>Built Flask applications with REST APIs, database integration, and automated tests. Packaged the applications with Docker and validated deployments on Google Cloud Platform.</p>
+</details>
+
+<details class="cv-more" id="ece-20875">
+  <summary><span>Classifier Robustness to Noisy Training Data</span><span class="course">ECE 20875  ·  Spring 2026</span></summary>
+  <p>Compared Gaussian naïve Bayes, k-nearest neighbors, and a multilayer perceptron on handwritten digits. Training noise reduced k-NN accuracy from 95.5% to 60.5%. Kernel PCA did not consistently restore accuracy.</p>
+</details>
+
+<details class="cv-more" id="ece-270">
+  <summary><span>FPGA-Based Digital System Design &amp; Lunar Lander</span><span class="course">ECE 270  ·  Spring 2025</span></summary>
+  <p>Implemented a finite-state lock and a lunar lander in SystemVerilog. Verified the lander’s BCD arithmetic, synchronous datapath, control logic, and display with Quartus and simulation testbenches.</p>
+</details>
+
+<details class="cv-more" id="ece-20007">
+  <summary><span>Analog Amplifier &amp; Filter Design</span><span class="course">ECE 20007  ·  Fall 2024</span></summary>
+  <p>Assembled and tested an analog amplifier and filter. Compared measured gain and frequency response with simulation, then isolated component and wiring faults on the bench.</p>
+</details>
 <h2 id="technical-skills">Technical Skills</h2>
 <p><strong>Languages</strong> &nbsp;Python, C, C++, MATLAB, SystemVerilog, RISC-V assembly, Bash</p>
 <p><strong>Vision and learning</strong> &nbsp;PyTorch, OpenCV, scikit-learn, Hugging Face Transformers, vLLM, SAM 2/3</p>
