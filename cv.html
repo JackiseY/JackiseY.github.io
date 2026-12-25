@@ -25,14 +25,41 @@
 
   <link rel="stylesheet" href="/assets/academic.css?v=4a7df61b">
   <style>
+    #cv .cv-degree { display:flex; justify-content:space-between; flex-wrap:wrap; align-items:baseline; gap:.15em 1em; }
+    #cv .cv-degree .years { color:var(--muted); font-size:var(--meta, 1rem); white-space:nowrap; }
+    #cv .cv-degree small { flex-basis:100%; color:var(--muted); font-size:var(--meta, 1rem); }
+    #cv .cv-focus { margin:1.35rem 0 .25rem; font:600 var(--copy, 1.1rem)/1.45 'DM Sans', sans-serif; color:var(--ink); break-after:avoid; }
+    #cv .cv-focus span { color:var(--muted); font-size:var(--meta, 1rem); font-weight:400; }
+    #cv .cv-focus + ul { margin-top:.35rem; }
+    #cv .cv-skills { display:grid; grid-template-columns:max-content minmax(0,1fr); gap:.6rem 1.65rem; font-size:var(--copy, 1.1rem); line-height:1.6; }
+    #cv .cv-skills dt { font-weight:600; color:var(--ink); }
+    #cv .cv-skills dd { margin:0; }
+    #cv .cv-status a { white-space:nowrap; }
+    #cv .cv-row, #cv .cv-focus, #cv .cv-paper { scroll-margin-top:1rem; }
+    @media (max-width:660px) {
+      #cv .cv-skills { grid-template-columns:1fr; row-gap:.1rem; }
+      #cv .cv-skills dd { margin-bottom:.75rem; }
+      #cv .cv-degree { display:grid; }
+      #cv .cv-focus span { display:block; margin-top:.12rem; }
+      #cv .cv-contact .cv-profiles span { display:none; }
+      #cv .cv-contact .cv-profiles { column-gap:1.1em; }
+    }
+    @media print {
+      #cv .cv-skills, #cv .cv-degree small, #cv .cv-degree .years, #cv .cv-focus, #cv .cv-focus span { font-size:10pt; line-height:1.3; }
+      #cv .cv-skills { gap:3pt 14pt; }
+      #cv .cv-focus { margin:6pt 0 2pt; }
+      #cv .cv-row { break-after:avoid; }
+      #cv #cv-projects { break-before:auto; }
+      #cv li { break-inside:avoid; }
+    }
     #cv .cv-contact { margin: .75rem 0; }
     #cv .cv-contact p { margin: 0; }
-    #cv .cv-contact .cv-emails, #cv .cv-contact .cv-profiles { column-gap: .7em; }
+    #cv .cv-contact .cv-emails, #cv .cv-contact .cv-profiles { display:flex; flex-wrap:wrap; align-items:baseline; gap:.15em .7em; }
     #cv .cv-contact span { color: var(--muted); }
     #cv .cv-contact a { display: inline-block; max-width: 100%; }
     @media (max-width: 540px) {
       #cv .cv-contact span { display: none; }
-      #cv .cv-contact .cv-profiles { column-gap: 1.1em; }
+      #cv .cv-contact .cv-emails { flex-direction:column; }
     }
     #cv .cv-more { border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
     #cv .cv-more summary {
@@ -129,10 +156,10 @@
   </header>
   <main id="cv" class="shell subpage" tabindex="-1">
 <div class="cv-tools"><a href="/#top">← Home</a></div>
-<div class="period">Curriculum vitae · December 2026</div>
+<div class="period">Curriculum vitae</div>
 <h1>Jingbo (Jackie) Yue</h1>
 <div class="cv-contact">
-  <p>Computer Engineering · Purdue University · West Lafayette, IN</p>
+  <p>Electrical and Computer Engineering · Purdue University · West Lafayette, IN</p>
   <p class="cv-emails">
     <a href="mailto:jyue.scholar@gmail.com">jyue.scholar@gmail.com</a>
     <span aria-hidden="true">·</span>
@@ -144,48 +171,72 @@
     <a href="https://github.com/JackiseY">GitHub</a>
     <span aria-hidden="true">·</span>
     <a href="https://scholar.google.com/citations?user=n-NPHf8AAAAJ&amp;hl=en">Google Scholar</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://orcid.org/0009-0001-4421-9560">ORCID</a>
   </p>
 </div>
 <h2>Education</h2>
 <div class="cv-row"><h3>Purdue University</h3><span>West Lafayette, IN</span></div>
-<p>M.S. in Computer Engineering, combined B.S./M.S. program (expected 2027)</p>
-<p>B.S. in Computer Engineering, December 2026</p>
-<p>Certificate in Semiconductor &amp; Microelectronics, December 2026</p>
+<p class="cv-degree"><strong>M.S. in Electrical and Computer Engineering</strong><span class="years">2027–Present</span><small>Combined B.S./M.S. program · Expected graduation in 2027</small></p>
+<p class="cv-degree"><strong>B.S. in Computer Engineering</strong><span class="years">2023–2026</span><small>Certificate in Semiconductor &amp; Microelectronics</small></p>
 <h2>Research Interests</h2>
-<p>I study spatial reasoning and visual measurement in vision-language models, focusing on how they verify predictions against image evidence and learn from intermediate supervision.</p>
+<p>I study visual measurement and compositional reasoning in vision-language models. My work examines how models verify predictions and infer physical quantities from incomplete visual evidence.</p>
 <h2>Publications</h2>
-<p class="cv-paper"><b><a href="https://arxiv.org/abs/2610.11144" target="_blank" rel="noopener">Improving Image-Based Nutrition Estimation Through Multimodal Food-Item Verification and Recovery</a></b><br><b>Jingbo Yue</b>, Bruce Coburn, Jinge Ma, Jui-Feng Chi, and Fengqing Zhu<br><span class="cv-status">Submitted to IEEE ICASSP 2027 · arXiv:2610.11144</span></p>
+<p class="cv-paper"><b><a href="https://arxiv.org/abs/2610.11144" target="_blank" rel="noopener">Improving Image-Based Nutrition Estimation Through Multimodal Food-Item Verification and Recovery</a></b><br><b>Jingbo Yue</b>, Bruce Coburn, Jinge Ma, Jui-Feng Chi, and Fengqing Zhu<br><span class="cv-status">Submitted to IEEE ICASSP 2027 · <a href="https://arxiv.org/abs/2610.11144" target="_blank" rel="noopener">arXiv:2610.11144</a> · <a href="/publications/verification-recovery.html">Paper overview</a></span></p>
 
-<p class="cv-paper"><b><a href="https://arxiv.org/abs/2607.12911" target="_blank" rel="noopener">Open-KNEAD: Knowledge-grounded Nutrition Estimation via Agentic Decomposition</a></b><br>Bruce Coburn, <b>Jingbo Yue</b>, Jinge Ma, Siddeshwar Raghavan, Gautham Vinod, and Fengqing Zhu<br><span class="cv-status">IEEE/CVF WACV 2027, accepted · arXiv:2607.12911</span></p>
-<h2>Manuscript in Preparation</h2>
+<p class="cv-paper"><b><a href="https://arxiv.org/abs/2607.12911" target="_blank" rel="noopener">Open-KNEAD: Knowledge-grounded Nutrition Estimation via Agentic Decomposition</a></b><br>Bruce Coburn, <b>Jingbo Yue</b>, Jinge Ma, Siddeshwar Raghavan, Gautham Vinod, and Fengqing Zhu<br><span class="cv-status"><strong>Accepted at IEEE/CVF WACV 2027</strong> · <a href="https://arxiv.org/abs/2607.12911" target="_blank" rel="noopener">arXiv:2607.12911</a> · <a href="/publications/open-knead.html">Paper overview</a></span></p>
+<h2 id="manuscript">Manuscript in Preparation</h2>
 <p class="cv-paper"><b>Can Multimodal Foundation Models Diagnose Herbicide Site of Action from Plant Phenotypes?</b><br>Z. Niu, <b>J. Yue</b>, W. Xu, T. Zhao, J. Young, K. Ji, and J. Jin</p>
 <h2>Research Experience</h2>
 <div class="cv-row"><h3><a href="https://engineering.purdue.edu/~ips/" target="_blank" rel="noopener">Video and Image Processing Laboratory (VIPER), Purdue University</a></h3><span>May 2026 – Present</span></div>
-<p class="cv-meta">Graduate Researcher, previously Undergraduate Researcher · Advised by Prof. Fengqing Zhu</p>
-<ul><li><strong>Hidden ingredient inference (ongoing).</strong> Designed an OmniFood8K pilot comparing two LoRA adapters for Qwen3-VL-4B. Both predict ingredients from images. One also learns to predict cooking steps from recipe annotations to test whether this helps identify ingredients with few visual cues, such as oil.</li><li><strong>Visual verification and recovery.</strong> Developed a training-free method to verify food identity and region coverage separately, then recheck the full image and recover missed items in a single pass.</li><li><strong>Mass and energy estimation.</strong> On matched meals, we reduced mean absolute error (MAE) in meal mass relative to direct prediction and adapted DietAI24 in all four model–dataset pairs. On ACETADA, energy error still rose for both models relative to direct prediction.</li><li><strong>Open-KNEAD.</strong> Reimplemented DietAI24 on NVIDIA DGX Spark with Qwen and Gemma, integrating FNDDS retrieval, portion conversion, and nutrient estimation across three datasets.</li><li><strong>Recipe priors.</strong> With Gemma-MoE, a recipe prior reduced energy MAE from 168.6 to 139.1 kcal on OmniFood8K but increased it on Nutrition5k and ACETADA.</li></ul>
+<p class="cv-meta">Graduate Researcher, previously Undergraduate Researcher · Advised by <a href="https://engineering.purdue.edu/~zhu0/" target="_blank" rel="noopener">Prof. Fengqing Zhu</a></p>
+<h4 class="cv-focus" id="verification-recovery">Multimodal verification and recovery <span> (First author, ICASSP 2027 submission)</span></h4>
+<ul>
+  <li>Designed a training-free method that checks food identity and mask coverage separately. A full-image review guides one targeted recovery pass, followed by independent verification of recovered regions.</li>
+  <li>Found that recovery mainly improved the evidence for foods already detected. Verifier-assessed support rose by 4.33–8.15 percentage points for food identity and 4.36–8.11 points for masks suitable for portion estimation.</li>
+  <li>Reduced mean absolute error (MAE) in meal mass by 8.4–35.5% over direct prediction on matched, visually complete meals. Energy MAE fell on Nutrition5k but rose on ACETADA. Both errors were lower than with the adapted retrieval-based DietAI24 baseline in all four model–dataset pairs.</li>
+</ul>
+<h4 class="cv-focus" id="open-knead">Open-KNEAD <span> (Comparative evaluation, WACV 2027)</span></h4>
+<ul>
+  <li>Designed the comparative evaluation and implemented direct prediction and adapted DietAI24 baselines. Cleaned and standardized 4,816 meal records across Nutrition5k, ACETADA, and OmniFood8K. Deployed and debugged Qwen and Gemma models with vLLM on NVIDIA DGX Spark.</li>
+  <li>Combined BM25 and dense retrieval over USDA’s Food and Nutrient Database for Dietary Studies (FNDDS). Retrieved ten candidates per food item (<i>K</i> = 10) and analyzed how food codes and portion sizes affected nutrient estimates.</li>
+  <li>Built a meal-level evaluation pipeline for mass, energy, and macronutrients. The Open-KNEAD variant that uses a vision-language model to select a retrieved record reduced portion and energy MAE versus adapted DietAI24 in all nine paired comparisons. All 95% bootstrap confidence intervals for the differences excluded zero.</li>
+</ul>
+<h4 class="cv-focus" id="compositional-reasoning">Compositional visual reasoning with auxiliary supervision <span> (Ongoing)</span></h4>
+<ul>
+  <li>Testing whether LoRA training on cooking steps helps Qwen3-VL-4B infer hidden ingredients such as oil from images alone. The pilot compares two adapters trained on ingredient labels, only one of which also learns to predict cooking steps.</li>
+  <li>Designing experiments on OmniFood8K to measure how dish-level and ingredient-level segmentation of mixed foods affect FNDDS retrieval and nutrient estimation error.</li>
+</ul>
 
-<div class="cv-row"><h3><a href="https://engineering.purdue.edu/ABEPlantSensorLab/research/leafspec" target="_blank" rel="noopener">ABE Plant Sensor Lab (LeafSpec), Purdue University</a></h3><span>Aug 2024 – May 2026</span></div>
-<p class="cv-meta">Undergraduate Researcher · Advised by Prof. Jian Jin</p>
-<ul><li>Prototyped an LED and UV light panel in SolidWorks for field imaging. Developed calibration, normalization, and SAM 2 leaf segmentation workflows for three image datasets.</li><li>Applied analysis of variance, partial least squares, and naïve Bayes to study treatment effects and classify plant stress from image features.</li><li>Evaluated GPT-4o, Gemini, Claude, and local Qwen models on single treatments, mixtures, and held-out sites of action. Scored symptom recognition separately from herbicide diagnosis.</li></ul>
+<div class="cv-row" id="leafspec"><h3><a href="https://engineering.purdue.edu/ABEPlantSensorLab/research/leafspec" target="_blank" rel="noopener">ABE Plant Sensor Lab (LeafSpec), Purdue University</a></h3><span>Aug 2024 – May 2026</span></div>
+<p class="cv-meta">Undergraduate Researcher · Advised by <a href="https://engineering.purdue.edu/~jinjian/Index.htm" target="_blank" rel="noopener">Prof. Jian Jin</a></p>
+<ul>
+  <li>Independently built and ran the full pipeline for herbicide injury diagnosis, from processing RGB images of waterhemp leaves to evaluating GPT-4o, Gemini, Claude, and Qwen.</li>
+  <li>Compared prompts for single herbicides and mixtures. Tested generalization to held-out sites of action using 89 leaf images spanning six herbicide treatments.</li>
+  <li>Analyzed blinded expert ratings of diagnostic reports from three of the four models. Classification accuracy did not consistently reflect the quality of the models’ explanations.</li>
+  <li>Calibrated images across three datasets and segmented leaves with SAM 2. Used ANOVA, partial least squares, and naïve Bayes to characterize treatment effects and classify plant stress.</li>
+  <li>Designed an LED/UV illumination panel in SolidWorks and tested prototypes for field imaging.</li>
+</ul>
 <h2 id="cv-projects">Selected Research and Engineering Projects</h2>
 
-<div class="cv-row"><h3><a href="https://github.com/JackiseY/CATAN-Electronic-Game-System" target="_blank" rel="noopener">CATAN Digital Trading Game Edition</a></h3><span>ECE 49022  ·  Fall 2026</span></div>
-<p class="cv-meta">Systems Lead · Senior Design Team 27</p>
-<p>Ported a Python prototype to native OpenCV on iOS. The app rectifies a board photo with a homography, recognizes terrain and number tokens across 19 hexes, and transfers the layout over Bluetooth. Integrated dual ESP32 controllers, a touchscreen, NFC, and microSD storage. Added 86 on-device test scenarios.</p>
-
-<div class="cv-row"><h3>Seed Image Classification Using Color and Shape Features</h3><span>ECE 50836  ·  Fall 2026</span></div>
-<p>Compared four classifiers on 400 seed observations from 16 RGB images across eight classes, splitting by source image. Gaussian naïve Bayes correctly classified 397 of 400 observations (99.25%) with 12 features. Accuracy fell to 90.25% with three principal components retaining at least 90% of training variance.</p>
+<div class="cv-row"><h3><a href="https://github.com/JackiseY/CATAN-Electronic-Game-System" target="_blank" rel="noopener">Single-Image Board Reconstruction and Embedded Game System</a></h3><span>ECE 49022  ·  Fall 2026</span></div>
+<p class="cv-meta">CATAN · Systems Lead · Senior Design Team 27</p>
+<p>Ported a Python prototype to native OpenCV on iOS. The app rectifies a board photo with a homography, recognizes terrain and number tokens across 19 hexes, and transfers the layout over Bluetooth. Integrated dual ESP32 controllers, a touchscreen, NFC, and microSD storage.</p>
 
 <div class="cv-row"><h3><a href="https://github.com/JackiseY/ABE530-plantphenotyping-project" target="_blank" rel="noopener">Hyperspectral Plant Phenotyping and Reflectance Analysis</a></h3><span>ABE 530 · Fall 2025</span></div>
-<p>Analyzed 364 spectral bands from 40 corn leaves (20 per nitrogen treatment). Compared NDVI and OCAR for whole leaves and individual regions, including veins, mesophyll, and margins. Split the data by leaf, reduced pixel spectra to 10 principal components, and used logistic regression to map the probability of high-nitrogen treatment at each pixel. Also compared shape descriptors for classifying beans and lentils in RGB images.</p>
+<p>Analyzed 364 spectral bands from 40 corn leaves, 20 per nitrogen treatment. A random forest using five spectral features distinguished the treatments with 80% mean accuracy in five-fold cross-validation by leaf. Used ten principal components and logistic regression to map treatment probabilities at the pixel level.</p>
+
+<div class="cv-row"><h3>Seed Classification with Color and Shape Features</h3><span>ECE 50836  ·  Fall 2026</span></div>
+<p>Compared four classifiers on 400 seed observations from 16 RGB images across eight classes, splitting by source image. Gaussian naïve Bayes correctly classified 397 of 400 observations (99.25%) with 12 features. Accuracy fell to 90.25% with three principal components retaining at least 90% of training variance.</p>
 
 <div class="cv-row"><h3>Multirate Signal Processing and Filter Banks</h3><span>ECE 538  ·  Fall 2026</span></div>
 <p>Implemented eight-channel filter banks in MATLAB. After delay alignment, Haar reconstruction reached machine precision. Two truncated square-root raised-cosine designs yielded 0.58% and 0.70% relative error. Multiplexed and recovered five speech signals using single-sideband modulation.</p>
 
-<div class="cv-row"><h3>Classical Key Exchange in Post-Quantum-Capable TLS Servers</h3><span>ECE 50877  ·  Fall 2026</span></div>
-<p>Measured TLS 1.3 negotiation across web and mail services in the Tranco top 100,000. For HTTPS over TCP, the share of hybrid-capable domains accepting classical key exchange was 9.2% at each of two sites. On campus, 4,650 of 50,294 hybrid-capable domains did so (95% CI 9.0–9.5%).</p>
-
 <h2 id="additional-projects">Additional Engineering Projects</h2>
+<details class="cv-more" id="ece-50877">
+  <summary><span>Classical Key Exchange in Post-Quantum-Capable TLS Servers</span><span class="course">ECE 50877  ·  Fall 2026</span></summary>
+  <p>Measured TLS 1.3 negotiation across web and mail services in the Tranco top 100,000. For HTTPS over TCP, the share of hybrid-capable domains accepting classical key exchange was 9.2% at each of two sites. On campus, 4,650 of 50,294 hybrid-capable domains did so (95% CI 9.0–9.5%).</p>
+</details>
 
 <details class="cv-more" id="ece-362">
   <summary><span>USB Mouse and Joystick Drawing Board</span><span class="course">ECE 362  ·  Fall 2025</span></summary>
@@ -212,16 +263,23 @@
   <p>Assembled and tested an analog amplifier and filter. Compared measured gain and frequency response with simulation, then isolated component and wiring faults on the bench.</p>
 </details>
 <h2 id="technical-skills">Technical Skills</h2>
-<p><strong>Languages</strong> &nbsp;Python, C, C++, MATLAB, SystemVerilog, RISC-V assembly, Bash</p>
-<p><strong>Vision and learning</strong> &nbsp;PyTorch, OpenCV, scikit-learn, Hugging Face Transformers, vLLM, SAM 2/3</p>
-<p><strong>Retrieval and computing</strong> &nbsp;FAISS, BM25, BGE embeddings, CUDA, Linux, Docker, Git, NVIDIA DGX Spark</p>
-<p><strong>Hardware and design</strong> &nbsp;ESP32, RP2350, SolidWorks, KiCad, PlatformIO, Quartus, LTspice</p>
-<h2>Honors and Service</h2>
-<p><strong>Academic honors</strong> &nbsp;Dean’s List and Semester Honors, Purdue University</p>
-<p><strong>Purdue Badminton Club</strong> &nbsp;Officer and training instructor, 2024–2025. Certified racket stringer.</p>
-<p><strong>Badminton</strong> &nbsp;National Level II Athlete, China. Men’s doubles bronze, 10th Hebei Provincial Games, 2017.</p>
-<p><strong>Purdue Chinese Christian Fellowship</strong> &nbsp;Core member and Bible study leader, 2025–present.</p>
-<p><strong>Greater Lafayette Chinese Alliance Church</strong> &nbsp;Worship choir tenor, 2025–present.</p><div class="cv-end"><a href="#cv">Back to CV top ↑</a><a href="/#projects">Homepage projects →</a></div></main>
+<dl class="cv-skills">
+  <dt>Programming</dt><dd>Python, C, C++, MATLAB, SystemVerilog, Bash</dd>
+  <dt>Computer Vision</dt><dd>PyTorch, OpenCV, scikit-learn, SAM 2, SAM 3</dd>
+  <dt>Multimodal Learning</dt><dd>Hugging Face Transformers, vLLM, LoRA</dd>
+  <dt>Retrieval &amp; Computing</dt><dd>FAISS, BM25, BGE embeddings, CUDA, Linux, Docker, Git</dd>
+  <dt>Embedded Systems</dt><dd>ESP32, RP2350, I²C, SPI, UART, PWM, ADC, DAC</dd>
+  <dt>Hardware Design</dt><dd>SolidWorks, KiCad, Quartus, LTspice</dd>
+</dl>
+<h2>Honors and Awards</h2>
+<p><strong>Dean’s List and Semester Honors</strong>, Purdue University</p>
+<p><strong>National Level II Badminton Athlete</strong>, China</p>
+<p><strong>Men’s Doubles Bronze Medal</strong>, 10th Hebei Provincial Games, 2017</p>
+<h2>Leadership and Service</h2>
+<p><strong>Purdue Badminton Club</strong> · Officer and training instructor, 2024–2025. Certified racket stringer.</p>
+<p><strong>Purdue Chinese Christian Fellowship</strong> · Core member and Bible study leader, 2025–Present.</p>
+<p><strong>Greater Lafayette Chinese Alliance Church</strong> · Worship choir tenor, 2025–Present.</p>
+<div class="cv-end"><a href="#cv">Back to CV top ↑</a><a href="/#projects">Homepage projects →</a></div></main>
   <footer class="shell site-footer">
     <span>© <span id="copyright-year">2026</span> Jingbo (Jackie) Yue · Purdue University</span>
     
