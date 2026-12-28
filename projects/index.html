@@ -22,7 +22,7 @@
   <meta property="og:image" content="https://jingboyue.com/assets/projects/catan-poster.png">
   <link rel="stylesheet" href="/assets/fonts/dm-sans.css">
   <link rel="stylesheet" href="/assets/academic.css?v=9262367a">
-  <link rel="stylesheet" href="/assets/projects.css">
+  <link rel="stylesheet" href="/assets/projects.css?v=27c1">
 </head>
 <body>
   <a class="skip" href="#catalog">Skip to content</a>
@@ -103,16 +103,19 @@
     </div>
   </article>
   <article id="catan">
-    <a class="project-visual" data-enlarge href="/assets/projects/catan-paired-full.webp" aria-label="Enlarge CATAN app and console animation" title="Enlarge animation">
-      <picture>
-        <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="/assets/projects/catan-paired.webp">
-        <img src="/assets/projects/catan-poster.png" width="960" height="640" loading="lazy" decoding="async" alt="CATAN app and console">
-      </picture>
-    </a>
+    <figure class="catan-demo">
+      <a class="project-visual" data-enlarge aria-describedby="catan-caption" href="/assets/projects/catan-paired-full.webp" aria-label="Enlarge CATAN app and console animation" title="Enlarge animation">
+        <picture>
+          <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="/assets/projects/catan-paired.webp">
+          <img src="/assets/projects/catan-poster.png" width="960" height="640" loading="lazy" decoding="async" alt="CATAN app and console">
+        </picture>
+      </a>
+      <figcaption id="catan-caption">The two panels run independently. The iPhone recording includes a labeled UI replay. The console sequence uses prototype photographs.</figcaption>
+    </figure>
     <div class="project-copy">
       <div class="period">ECE 49022 · Senior design · Fall 2026</div>
       <h3>CATAN Electronic Game System</h3>
-      <div class="project-description"><p>The board recognition pipeline was ported from Python to native OpenCV on iOS. A homography corrects perspective in a single photograph, allowing the app to identify terrain and number tokens across all 19 hexes.</p><p>The app transfers the confirmed layout over Bluetooth. The console integrates two ESP32 controllers in a custom enclosure and loads the layout from a microSD card for touchscreen play.</p><div class="project-actions"><a href="/assets/projects/catan-team27.pdf" target="_blank" rel="noopener">Poster (PDF)</a><a href="https://github.com/JackiseY/CATAN-Electronic-Game-System" target="_blank" rel="noopener">GitHub</a></div></div>
+      <div class="project-description"><p>A SwiftUI app reconstructs a board from a single photograph. The original Python pipeline was ported to C++ with OpenCV and connected to Swift through an Objective-C++ bridge. After perspective correction, the pipeline classifies terrain across 19 hexes and reads number tokens where present. An optional Gemini multimodal model provides a second recognition method. Both workflows support manual review and correction.</p><p>The app sends the confirmed layout over Bluetooth Low Energy to an ESP32-WROOM-32 for storage on microSD. An ESP32-S3 runs the touchscreen interface and exchanges commands and events with the WROOM over bidirectional UART. The console identifies players by NFC and can save and resume a game.</p><p>System integration progressed from a breadboard to a custom PCB. Moving the PN532 reader from SPI to I²C freed the SPI bus for microSD. Debugging missed scans involved tracing card IDs across both controllers and measuring the I²C lines. The firmware distinguishes an empty scan from a communication fault.</p><div class="project-actions"><a href="/assets/projects/catan-team27.pdf" target="_blank" rel="noopener">Poster (PDF)</a><a href="https://github.com/JackiseY/CATAN-Electronic-Game-System" target="_blank" rel="noopener">GitHub</a></div></div>
     </div>
   </article>
   <article id="ece-50836">
@@ -179,7 +182,7 @@
     <div class="project-copy">
       <div class="period">ECE 362 · Fall 2025</div>
       <h3>USB Mouse and Joystick Drawing Board</h3>
-      <div class="project-description"><p>Two C applications on an RP2350 microcontroller share a joystick and two buttons. The USB HID application controls a desktop cursor. The drawing application supports cursor movement, drawing in 12 colors and clearing the TFT display.</p><p>The video demonstrates mouse control on a breadboard prototype. Hardware testing also covered the controls and peripherals on a custom PCB.</p><div class="project-actions"><a href="/assets/projects/joystick.mp4" data-video>Full demo (29 s)</a><a href="/assets/projects/joystick-team57.pdf" target="_blank" rel="noopener">Poster (PDF)</a><a href="https://github.com/JackiseY/joystick-hid-controller" target="_blank" rel="noopener">GitHub</a></div></div>
+      <div class="project-description"><p>Two C applications on an RP2350 microcontroller share a joystick and two buttons. The USB HID application controls a desktop cursor. The drawing application stores a 12-color canvas separately from the cursor. A debounced joystick press switches between moving the cursor and drawing. The two buttons select the next color and clear the canvas.</p><p>The video shows USB mouse control on a breadboard. The original hardware tests also covered the controls and peripherals on a custom PCB. Host tests cover the revised drawing logic.</p><div class="project-actions"><a href="/assets/projects/joystick.mp4" data-video>Full demo (29 s)</a><a href="/assets/projects/joystick-team57.pdf" target="_blank" rel="noopener">Poster (PDF)</a><a href="https://github.com/JackiseY/joystick-hid-controller" target="_blank" rel="noopener">GitHub</a></div></div>
     </div>
   </article>
 </div>

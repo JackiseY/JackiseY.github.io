@@ -26,7 +26,7 @@
   {"@context":"https://schema.org","@type":"Person","name":"Jingbo Yue","alternateName":"Jackie Yue","url":"https://jingboyue.com/","image":"https://jingboyue.com/assets/profile.jpg","affiliation":{"@type":"CollegeOrUniversity","name":"Purdue University","url":"https://www.purdue.edu/"},"jobTitle":"Graduate Researcher","email":"mailto:jyue.scholar@gmail.com","knowsAbout":["Computer vision","Multimodal learning","Spatial reasoning","Visual measurement","Compositional reasoning","Pattern recognition","Image segmentation","Visual grounding","Portion estimation","Retrieval-augmented generation"],"sameAs":["https://github.com/JackiseY","https://www.linkedin.com/in/jingbo-yue-aa01a1311/","https://scholar.google.com/citations?user=n-NPHf8AAAAJ&hl=en","https://orcid.org/0009-0001-4421-9560"]}
   </script>
   <link rel="stylesheet" href="/assets/academic.css?v=9262367a">
-  <link rel="stylesheet" href="/assets/projects.css">
+  <link rel="stylesheet" href="/assets/projects.css?v=27c1">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -167,16 +167,19 @@ SOFTWARE.
     </div>
   </article>
   <article>
-    <a class="project-visual" data-enlarge href="/assets/projects/catan-paired-full.webp" aria-label="Enlarge CATAN app and console animation" title="Enlarge animation">
-      <picture>
-        <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="/assets/projects/catan-paired.webp">
-        <img src="/assets/projects/catan-poster.png" width="960" height="640" loading="lazy" decoding="async" alt="CATAN app and console">
-      </picture>
-    </a>
+    <figure class="catan-demo">
+      <a class="project-visual" data-enlarge aria-describedby="catan-caption" href="/assets/projects/catan-paired-full.webp" aria-label="Enlarge CATAN app and console animation" title="Enlarge animation">
+        <picture>
+          <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="/assets/projects/catan-paired.webp">
+          <img src="/assets/projects/catan-poster.png" width="960" height="640" loading="lazy" decoding="async" alt="CATAN app and console">
+        </picture>
+      </a>
+      <figcaption id="catan-caption">iPhone recordings with a labeled UI replay (left) and a separate sequence of prototype photos (right).</figcaption>
+    </figure>
     <div class="project-copy">
       <div class="period">ECE 49022 · Senior design · Fall 2026</div>
       <h3><a href="/projects/#catan">CATAN Electronic Game System</a></h3>
-      <div class="project-description"><p>An iOS app uses OpenCV to identify terrain and number tokens across 19 hexes from a single photograph. The app sends the board layout over Bluetooth to a touchscreen console with two ESP32 controllers.</p><div class="project-actions"><a href="/assets/projects/catan-team27.pdf" target="_blank" rel="noopener">Poster (PDF)</a><a href="https://github.com/JackiseY/CATAN-Electronic-Game-System" target="_blank" rel="noopener">GitHub</a></div></div>
+      <div class="project-description"><p>A SwiftUI app uses on-device OpenCV or Gemini to reconstruct a board from one photo. After manual review, the app sends the layout over Bluetooth Low Energy to a dual-ESP32 console with a touchscreen, NFC and microSD storage.</p><div class="project-actions"><a href="/assets/projects/catan-team27.pdf" target="_blank" rel="noopener">Poster (PDF)</a><a href="https://github.com/JackiseY/CATAN-Electronic-Game-System" target="_blank" rel="noopener">GitHub</a></div></div>
     </div>
   </article>
   <article>
@@ -228,7 +231,7 @@ SOFTWARE.
     <div class="project-copy">
       <div class="period">ECE 362 · Fall 2025</div>
       <h3><a href="/projects/#ece-362">USB Mouse and Joystick Drawing Board</a></h3>
-      <div class="project-description"><p>C firmware on an RP2350 microcontroller enables a joystick to function as either a USB HID mouse or a drawing tool for a TFT display. Hardware testing covered the controls and peripherals on a custom PCB.</p><div class="project-actions"><a href="/assets/projects/joystick.mp4" data-video>Full demo (29 s)</a><a href="/assets/projects/joystick-team57.pdf" target="_blank" rel="noopener">Poster (PDF)</a><a href="https://github.com/JackiseY/joystick-hid-controller" target="_blank" rel="noopener">GitHub</a></div></div>
+      <div class="project-description"><p>Two C applications use the same RP2350 joystick hardware. One controls a desktop pointer over USB HID. The other supports drawing in 12 colors on a TFT display.</p><div class="project-actions"><a href="/assets/projects/joystick.mp4" data-video>Full demo (29 s)</a><a href="/assets/projects/joystick-team57.pdf" target="_blank" rel="noopener">Poster (PDF)</a><a href="https://github.com/JackiseY/joystick-hid-controller" target="_blank" rel="noopener">GitHub</a></div></div>
     </div>
   </article>
 </div>

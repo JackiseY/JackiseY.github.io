@@ -45,3 +45,9 @@
 @media(max-width:700px){
   .portfolio-list .project-visual{justify-self:center}
 }
+.portfolio-list .catan-demo{margin:0;min-width:0;align-self:start}
+.portfolio-list .catan-demo figcaption{margin-top:.6rem;color:var(--muted);font-size:.85rem;line-height:1.45}
+#catalog .catan-demo{align-self:center}
+@media(max-width:700px){
+  .portfolio-list .catan-demo{grid-column:1/-1;grid-row:3;justify-self:center;width:min(100%,24rem)}
+}
