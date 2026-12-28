@@ -273,6 +273,7 @@ time,.period{font-variant-numeric:tabular-nums;color:var(--muted)}
   align-self:center;
 }
 .work-list .project-visual img{display:block;width:100%;height:100%;object-fit:contain}
+.work-list .project-visual[data-enlarge]{cursor:zoom-in}
 .work-list a.project-visual:is(:hover,:focus-visible){border-color:var(--accent);outline:2px solid var(--accent);outline-offset:3px}
 .work-list .repo-icon{justify-self:end;font-size:.9rem;font-weight:600}
 .edu div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.25rem 1rem}

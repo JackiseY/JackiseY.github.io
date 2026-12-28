@@ -107,7 +107,7 @@
       const enlarged = document.getElementById('publication-figure-image');
       const original = document.getElementById('publication-figure-original');
       let trigger;
-      document.querySelectorAll('.paper-figure').forEach(link => {
+      document.querySelectorAll('.paper-figure, [data-enlarge]').forEach(link => {
         link.setAttribute('aria-haspopup', 'dialog');
         link.addEventListener('click', event => {
           if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -116,8 +116,15 @@
           const label = link.querySelector('img').alt;
           document.getElementById('publication-figure-heading').textContent = label;
           enlarged.alt = label;
-          enlarged.src = link.querySelector("img").src;
-          original.href = enlarged.src; original.download = link.dataset.name;
+          enlarged.src = link.href;
+          original.href = link.href;
+          if (link.dataset.name) {
+            original.download = link.dataset.name;
+            original.textContent = 'Download figure';
+          } else {
+            original.removeAttribute('download');
+            original.textContent = 'Full size ↗';
+          }
           dialog.showModal();
         });
       });
@@ -126,5 +133,8 @@
         const bounds = dialog.getBoundingClientRect();
         if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
       });
-      dialog.addEventListener('close', () => trigger?.focus());
+      dialog.addEventListener('close', () => {
+        enlarged.removeAttribute('src');
+        trigger?.focus();
+      });
     })();
