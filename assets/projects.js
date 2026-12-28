@@ -19,3 +19,29 @@
     video.load();
   });
 })();
+
+// Re-align a deep link once after web fonts and the initial layout settle.
+// Respect history restoration and any interaction during loading.
+(() => {
+  const hash = location.hash;
+  const project = document.getElementById(hash.slice(1));
+  if (!project?.matches('#catalog article') ||
+      performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
+
+  const controller = new AbortController();
+  const cancel = () => controller.abort();
+  for (const name of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'hashchange']) {
+    window.addEventListener(name, cancel, {passive: true, signal: controller.signal});
+  }
+  window.addEventListener('load', async () => {
+    await document.fonts.ready;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (controller.signal.aborted || location.hash !== hash) return;
+      cancel();
+      const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      if (Math.abs(project.getBoundingClientRect().top - inset) > 2) {
+        project.scrollIntoView({block: 'start', behavior: 'instant'});
+      }
+    }));
+  }, {once: true, signal: controller.signal});
+})();
