@@ -99,7 +99,7 @@
     <div class="project-copy">
       <div class="period">LeafSpec · Research</div>
       <h3>Herbicide Injury Analysis</h3>
-      <div class="project-description"><p>I evaluated GPT-4o, Gemini, Claude and Qwen on 89 waterhemp leaf images spanning six herbicides. I tested whether the models could identify a herbicide’s site of action from symptoms alone, including sites of action held out of the examples.</p><p>Experts reviewed reports from three models without knowing which model wrote each one. Classification accuracy did not consistently reflect the quality of the models’ explanations.</p><div class="project-actions"><a href="/cv.html#leafspec">Lab experience</a></div></div>
+      <div class="project-description"><p>The study evaluated whether GPT-4o, Gemini, Claude and Qwen could identify a herbicide’s site of action from visible injury symptoms alone. The evaluation covered 89 waterhemp leaf images, six herbicides and sites of action absent from the examples provided to the models.</p><p>Experts assessed reports from three models without knowing which model generated each report. Classification accuracy did not consistently reflect explanation quality.</p><div class="project-actions"><a href="/cv.html#leafspec">Lab experience</a></div></div>
     </div>
   </article>
   <article id="catan">
@@ -112,7 +112,7 @@
     <div class="project-copy">
       <div class="period">ECE 49022 · Senior design · Fall 2026</div>
       <h3>CATAN Electronic Game System</h3>
-      <div class="project-description"><p>For our senior design project, I ported the board recognition pipeline from Python to native OpenCV on iOS. A homography corrects perspective so the app can read terrain and number tokens across all 19 hexes.</p><p>I designed the enclosure and integrated two ESP32 controllers. The phone sends the confirmed layout over Bluetooth, and the console loads it from microSD for play on the touchscreen.</p><div class="project-actions"><a href="/assets/projects/catan-team27.pdf" target="_blank" rel="noopener">Poster (PDF)</a><a href="https://github.com/JackiseY/CATAN-Electronic-Game-System" target="_blank" rel="noopener">GitHub</a></div></div>
+      <div class="project-description"><p>The board recognition pipeline was ported from Python to native OpenCV on iOS. A homography corrects perspective in a single photograph, allowing the app to identify terrain and number tokens across all 19 hexes.</p><p>The app transfers the confirmed layout over Bluetooth. The console integrates two ESP32 controllers in a custom enclosure and loads the layout from a microSD card for touchscreen play.</p><div class="project-actions"><a href="/assets/projects/catan-team27.pdf" target="_blank" rel="noopener">Poster (PDF)</a><a href="https://github.com/JackiseY/CATAN-Electronic-Game-System" target="_blank" rel="noopener">GitHub</a></div></div>
     </div>
   </article>
   <article id="ece-50836">
@@ -125,7 +125,7 @@
     <div class="project-copy">
       <div class="period">ECE 50836 · Fall 2026</div>
       <h3>Seed Classification with Color and Shape Features</h3>
-      <div class="project-description"><p>I segmented 400 seed observations across eight classes. Each class had two photographs. I trained four classifiers on one photograph per class, tested on the other and then reversed the split.</p><p>Gaussian naïve Bayes classified 397 of 400 observations correctly with 12 color and shape features. Three principal components retained at least 90% of the training variance but yielded only 361 correct predictions. The repository includes the measurements needed to repeat all 32 fits.</p><div class="project-actions"><a href="https://github.com/JackiseY/seed-image-classification" target="_blank" rel="noopener">GitHub</a><a href="/assets/projects/seed-classification.pdf" target="_blank" rel="noopener">Report (PDF)</a></div></div>
+      <div class="project-description"><p>Segmentation yielded 400 seed observations across eight classes, with two photographs per class. Each of four classifiers was trained on one photograph per class and tested on the other. A second run reversed the split.</p><p>Gaussian naïve Bayes correctly classified 397 of 400 observations using 12 color and shape features. Three principal components retained at least 90% of the training variance, yet accuracy fell from 99.25% to 90.25% (361 of 400). The published feature table supports replication of all 32 model fits.</p><div class="project-actions"><a href="https://github.com/JackiseY/seed-image-classification" target="_blank" rel="noopener">GitHub</a><a href="/assets/projects/seed-classification.pdf" target="_blank" rel="noopener">Report (PDF)</a></div></div>
     </div>
   </article>
 </div>
@@ -148,7 +148,7 @@
     <div class="project-copy">
       <div class="period">ABE 530 · Fall 2025</div>
       <h3>Hyperspectral Plant Phenotyping</h3>
-      <div class="project-description"><p>Sourav Mohapatra and I analyzed 40 corn leaves, 20 per nitrogen treatment. We compared five whole-leaf features with a pixel-level model that reduced 364 spectral bands to ten principal components before logistic regression.</p><p>We kept entire leaves together in the train–test split. The maps show where pixel spectra resembled those of the N2 group. Each pixel inherited its leaf’s treatment label, so the maps cannot establish local nitrogen concentrations.</p><div class="project-actions"><a href="https://github.com/JackiseY/ABE530-plantphenotyping-project" target="_blank" rel="noopener">GitHub</a><a href="/assets/projects/leaf-comparison.png" target="_blank" rel="noopener">Comparison figure</a></div></div>
+      <div class="project-description"><p>The dataset comprises 364-band hyperspectral images of 40 corn leaves, 20 per nitrogen treatment. The analysis compared five whole-leaf features with a pixel-level classifier that used ten principal components and logistic regression.</p><p>Training and test sets contained separate leaves. Each pixel inherited the treatment label of its source leaf. The maps show how closely local spectra resemble those of the N2 group. Estimating local nitrogen concentrations would require independent measurements.</p><div class="project-actions"><a href="https://github.com/JackiseY/ABE530-plantphenotyping-project" target="_blank" rel="noopener">GitHub</a><a href="/assets/projects/leaf-comparison.png" target="_blank" rel="noopener">Comparison figure</a></div></div>
     </div>
   </article>
   <article id="ece-538">
@@ -161,7 +161,7 @@
     <div class="project-copy">
       <div class="period">ECE 538 · Fall 2026</div>
       <h3>Multirate Signal Processing and Filter Banks</h3>
-      <div class="project-description"><p>I traced the eight paths through a three-stage analysis tree and verified their frequency responses in NumPy against the original MATLAB plots. Each path selects two mirrored passbands between zero and π radians per sample.</p><p>In a separate MATLAB experiment, I aligned the reconstructed signal with the input. Haar filters recovered it to machine precision. Two truncated square-root raised-cosine designs had relative errors of 0.58% and 0.70%.</p><p>I also used single-sideband modulation to combine five speech signals into one waveform and recover them from separate frequency bands.</p><div class="project-actions"><a href="https://github.com/JackiseY/multirate-filter-banks" target="_blank" rel="noopener">GitHub</a><a href="/assets/projects/filter-banks.pdf" target="_blank" rel="noopener">Technical brief (PDF)</a></div></div>
+      <div class="project-description"><p>Each of the eight paths through a three-stage analysis tree selects two mirrored passbands between 0 and π radians per sample. Frequency responses computed independently in NumPy matched the original MATLAB curves to within 10⁻¹⁵ in absolute magnitude.</p><p>In a separate MATLAB experiment, Haar filters reconstructed the input to machine precision after delay compensation. The 32-tap and 48-tap truncated square-root raised-cosine designs yielded relative reconstruction errors of 0.58% and 0.70%, respectively.</p><p>A single-sideband modulation experiment combined five speech signals into one waveform and recovered each signal from a separate frequency band.</p><div class="project-actions"><a href="https://github.com/JackiseY/multirate-filter-banks" target="_blank" rel="noopener">GitHub</a><a href="/assets/projects/filter-banks.pdf" target="_blank" rel="noopener">Technical brief (PDF)</a></div></div>
     </div>
   </article>
 </div>
@@ -179,7 +179,7 @@
     <div class="project-copy">
       <div class="period">ECE 362 · Fall 2025</div>
       <h3>USB Mouse and Joystick Drawing Board</h3>
-      <div class="project-description"><p>Our team built two applications for a joystick and two buttons. I implemented USB HID mouse control and a drawing interface on the RP2350, then tested the hardware on a custom PCB.</p><p>The video shows the breadboard prototype controlling a desktop. The separate drawing application lets the user move the cursor, draw in 12 colors and clear the TFT display.</p><div class="project-actions"><a href="/assets/projects/joystick.mp4" data-video>Full demo (29 s)</a><a href="/assets/projects/joystick-team57.pdf" target="_blank" rel="noopener">Poster (PDF)</a><a href="https://github.com/JackiseY/joystick-hid-controller" target="_blank" rel="noopener">GitHub</a></div></div>
+      <div class="project-description"><p>Two C applications on an RP2350 microcontroller share a joystick and two buttons. The USB HID application controls a desktop cursor. The drawing application supports cursor movement, drawing in 12 colors and clearing the TFT display.</p><p>The video demonstrates mouse control on a breadboard prototype. Hardware testing also covered the controls and peripherals on a custom PCB.</p><div class="project-actions"><a href="/assets/projects/joystick.mp4" data-video>Full demo (29 s)</a><a href="/assets/projects/joystick-team57.pdf" target="_blank" rel="noopener">Poster (PDF)</a><a href="https://github.com/JackiseY/joystick-hid-controller" target="_blank" rel="noopener">GitHub</a></div></div>
     </div>
   </article>
 </div>
