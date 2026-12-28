@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 280" width="840" height="560" role="img">
+<title>Nitrogen treatment classification</title>
+<rect width="420" height="280" fill="#f8f7f2"/>
+<g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="24" y="38" font-size="22" fill="#233e3d" font-weight="600" text-anchor="start">Nitrogen treatment classification</text>
+<path d="M24 55L396 55" stroke="#cbcabc" stroke-width="1"/>
+<text x="24" y="91" font-size="24" fill="#233e3d" font-weight="600" text-anchor="start">40 leaves</text>
+<text x="396" y="91" font-size="24" fill="#21685c" font-weight="600" text-anchor="end">364 bands</text>
+<rect x="24" y="117" width="14" height="20" fill="#21685c"/>
+<rect x="41" y="117" width="14" height="20" fill="#21685c"/>
+<rect x="58" y="117" width="14" height="20" fill="#21685c"/>
+<rect x="75" y="117" width="14" height="20" fill="#21685c"/>
+<rect x="24" y="142" width="14" height="20" fill="#21685c"/>
+<rect x="41" y="142" width="14" height="20" fill="#21685c"/>
+<rect x="58" y="142" width="14" height="20" fill="#21685c"/>
+<rect x="75" y="142" width="14" height="20" fill="#21685c"/>
+<rect x="100" y="117" width="14" height="20" fill="#becbc2"/>
+<rect x="117" y="117" width="14" height="20" fill="#becbc2"/>
+<rect x="134" y="117" width="14" height="20" fill="#becbc2"/>
+<rect x="151" y="117" width="14" height="20" fill="#becbc2"/>
+<rect x="100" y="142" width="14" height="20" fill="#becbc2"/>
+<rect x="117" y="142" width="14" height="20" fill="#becbc2"/>
+<rect x="134" y="142" width="14" height="20" fill="#becbc2"/>
+<rect x="151" y="142" width="14" height="20" fill="#becbc2"/>
+<rect x="176" y="117" width="14" height="20" fill="#becbc2"/>
+<rect x="193" y="117" width="14" height="20" fill="#becbc2"/>
+<rect x="210" y="117" width="14" height="20" fill="#becbc2"/>
+<rect x="227" y="117" width="14" height="20" fill="#becbc2"/>
+<rect x="176" y="142" width="14" height="20" fill="#becbc2"/>
+<rect x="193" y="142" width="14" height="20" fill="#becbc2"/>
+<rect x="210" y="142" width="14" height="20" fill="#becbc2"/>
+<rect x="227" y="142" width="14" height="20" fill="#becbc2"/>
+<rect x="252" y="117" width="14" height="20" fill="#becbc2"/>
+<rect x="269" y="117" width="14" height="20" fill="#becbc2"/>
+<rect x="286" y="117" width="14" height="20" fill="#becbc2"/>
+<rect x="303" y="117" width="14" height="20" fill="#becbc2"/>
+<rect x="252" y="142" width="14" height="20" fill="#becbc2"/>
+<rect x="269" y="142" width="14" height="20" fill="#becbc2"/>
+<rect x="286" y="142" width="14" height="20" fill="#becbc2"/>
+<rect x="303" y="142" width="14" height="20" fill="#becbc2"/>
+<rect x="328" y="117" width="14" height="20" fill="#becbc2"/>
+<rect x="345" y="117" width="14" height="20" fill="#becbc2"/>
+<rect x="362" y="117" width="14" height="20" fill="#becbc2"/>
+<rect x="379" y="117" width="14" height="20" fill="#becbc2"/>
+<rect x="328" y="142" width="14" height="20" fill="#becbc2"/>
+<rect x="345" y="142" width="14" height="20" fill="#becbc2"/>
+<rect x="362" y="142" width="14" height="20" fill="#becbc2"/>
+<rect x="379" y="142" width="14" height="20" fill="#becbc2"/>
+<path d="M24 174L89 174" stroke="#21685c" stroke-width="2"/>
+<path d="M100 174L393 174" stroke="#78948c" stroke-width="2"/>
+<text x="56" y="197" font-size="17" fill="#21685c" font-weight="600" text-anchor="middle">Test</text>
+<text x="246" y="197" font-size="17" fill="#565e5b" font-weight="600" text-anchor="middle">Train</text>
+<path d="M24 218L396 218" stroke="#cbcabc" stroke-width="1"/>
+<text x="24" y="253" font-size="18" fill="#233e3d" font-weight="500" text-anchor="start">5-fold CV by leaf</text>
+<text x="396" y="253" font-size="18" fill="#21685c" font-weight="600" text-anchor="end">80% mean accuracy</text>
+</g></svg>
