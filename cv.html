@@ -25,6 +25,9 @@
 
   <link rel="stylesheet" href="/assets/academic.css?v=4a7df61b">
   <style>
+    #cv #cv-projects ~ .cv-row h3 { text-wrap: balance; }
+    #cv #cv-projects ~ .cv-row + p { text-wrap: pretty; }
+    #cv #cv-projects ~ .cv-row span { white-space: nowrap; }
     #cv .cv-degree { display:flex; justify-content:space-between; flex-wrap:wrap; align-items:baseline; gap:.15em 1em; }
     #cv .cv-degree .years { color:var(--muted); font-size:var(--meta, 1rem); white-space:nowrap; }
     #cv .cv-degree small { flex-basis:100%; color:var(--muted); font-size:var(--meta, 1rem); }
@@ -125,7 +128,7 @@
 <div class="period">Curriculum vitae</div>
 <h1>Jingbo (Jackie) Yue</h1>
 <div class="cv-contact">
-  <p>Electrical and Computer Engineering · Purdue University · West Lafayette, IN</p>
+  <p>Computer Engineering · Purdue University · West Lafayette, IN</p>
   <p class="cv-emails">
     <a href="mailto:jyue.scholar@gmail.com">jyue.scholar@gmail.com</a>
     <span aria-hidden="true">·</span>
@@ -143,7 +146,7 @@
 </div>
 <h2>Education</h2>
 <div class="cv-row"><h3>Purdue University</h3><span>West Lafayette, IN</span></div>
-<p class="cv-degree"><strong>M.S. in Electrical and Computer Engineering</strong><span class="years">2027–Present</span><small>Combined B.S./M.S. program · Expected graduation in 2027</small></p>
+<p class="cv-degree"><strong>M.S. in Computer Engineering</strong><span class="years">Expected 2027</span><small>Combined B.S./M.S. program · Starting January 2027</small></p>
 <p class="cv-degree"><strong>B.S. in Computer Engineering</strong><span class="years">2023–2026</span><small>Certificate in Semiconductor &amp; Microelectronics</small></p>
 <h2>Research Interests</h2>
 <p>I study visual measurement and compositional reasoning in vision-language models. My work examines how models verify predictions and infer physical quantities from incomplete visual evidence.</p>
@@ -184,14 +187,14 @@
   <li>Designed an LED/UV illumination panel in SolidWorks and tested prototypes for field imaging.</li>
 </ul>
 <h2 id="cv-projects">Selected Projects</h2>
-<div class="cv-row"><h3><a href="/projects/#catan">Single-Image Board Reconstruction and Embedded Game System</a></h3><span>ECE 49022 · Fall 2026</span></div>
-<p>Ported CATAN board recognition to iOS with OpenCV. Integrated Bluetooth transfer, two ESP32 controllers, a touchscreen and NFC as systems lead for Senior Design Team 27.</p>
-<div class="cv-row"><h3><a href="/projects/#abe-530">Hyperspectral Plant Phenotyping and Reflectance Analysis</a></h3><span>ABE 530 · Fall 2025</span></div>
-<p>Compared four whole-leaf classifiers using 364-band images of 40 corn leaves. Mapped treatment scores with PCA and logistic regression, holding out ten leaves for pixel-level evaluation.</p>
 <div class="cv-row"><h3><a href="/projects/#ece-50836">Seed Classification with Color and Shape Features</a></h3><span>ECE 50836 · Fall 2026</span></div>
-<p>Compared a decision tree, 5-NN, Gaussian naïve Bayes and an RBF SVM across eight seed classes. Combining color and shape yielded 97.50–99.25% accuracy across 400 observations from 16 photographs with image-level splits.</p>
+<p>Compared a decision tree, 5-NN, Gaussian naïve Bayes and an RBF SVM on 400 observations from 16 images of eight seed classes. Combining color and shape yielded 97.50–99.25% accuracy on held-out images. Three principal components retained over 90% of training variance but reduced accuracy by 7.75–16.25 percentage points.</p>
+<div class="cv-row"><h3><a href="/projects/#abe-530">Hyperspectral Plant Phenotyping and Reflectance Analysis</a></h3><span>ABE 530 · Fall 2025</span></div>
+<p>Compared four classifiers using five spectral features from 364-band images of 40 corn leaves. A random forest distinguished two nitrogen treatments with 80% mean accuracy in the original five-fold cross-validation across leaves. Used PCA, K-means and an autoencoder to explore spectral variation, and logistic regression to map pixel-level treatment scores.</p>
+<div class="cv-row"><h3><a href="/projects/#catan">Single-Image Board Reconstruction and Embedded Game System</a></h3><span>ECE 49022 · Fall 2026</span></div>
+<p>Led systems integration for Senior Design Team 27. Ported CATAN board recognition to iOS using OpenCV to identify terrain and number tokens across 19 hexes. The app sends the layout over Bluetooth to a console with two ESP32 controllers, a touchscreen and NFC.</p>
 <div class="cv-row"><h3><a href="/projects/#ece-538">Multirate Signal Processing and Filter Banks</a></h3><span>ECE 538 · Fall 2026</span></div>
-<p>Implemented multirate filter banks in MATLAB and verified the frequency responses in NumPy. After delay alignment, Haar reconstruction reached machine precision. Two truncated square-root raised-cosine designs yielded 0.58% and 0.70% relative error in MATLAB.</p>
+<p>Implemented multirate filter banks in MATLAB and independently verified 14 magnitude responses in NumPy to within 10⁻¹⁵. Verified alias cancellation in a four-channel bank. In a separate eight-channel experiment, Haar filters reconstructed the input to machine precision after delay compensation.</p>
 <p id="additional-projects"><a href="/projects/">All projects, demos and posters →</a></p>
 <h2 id="technical-skills">Technical Skills</h2>
 <dl class="cv-skills">
