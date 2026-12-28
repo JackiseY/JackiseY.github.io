@@ -84,6 +84,25 @@
     #cv .cv-more[open] summary::after { transform: translateY(15%) rotate(225deg); }
     #cv .cv-more .course { color: var(--muted); font: 400 var(--meta, 1rem)/1.45 'DM Sans', Arial, sans-serif; }
     #cv .cv-more p { margin: 0 0 1.1rem; }
+    .project-media { display:grid; grid-template-columns:minmax(0,1fr) min(36%,21rem); align-items:center; gap:1.6rem; margin:.5rem 0 1.25rem; }
+    #cv .project-media p { margin:0; }
+    .project-media img { display:block; width:100%; height:auto; border-radius:.4rem; }
+    .project-poster { display:grid; gap:.4rem; justify-items:center; font-size:var(--meta,1rem); }
+    .project-links { display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; margin-top:1rem; font-size:var(--meta,1rem); }
+    .project-links a, .project-poster { text-underline-offset:.2em; }
+    .joystick-preview { position:relative; min-width:0; }
+    .joystick-preview button { position:absolute; bottom:.5rem; right:.5rem; color:white; background:#161616e8; border:1px solid #ffffff73; border-radius:.3rem; padding:.4rem .7rem; font:inherit; font-size:.85rem; cursor:pointer; }
+    .joystick-preview button:focus-visible { outline:3px solid white; outline-offset:2px; }
+    #joystick-player { width:min(94vw,56rem); }
+    #joystick-player video { width:100%; max-height:72vh; display:block; background:black; }
+    @media screen and (max-width:700px) {
+      .project-media { grid-template-columns:minmax(0,1fr); gap:1rem; }
+      .project-poster, .joystick-preview { width:100%; max-width:28rem; justify-self:center; }
+    }
+    @media print {
+      .project-media { display:contents; }
+      .project-poster, .joystick-preview, .project-links, #joystick-player { display:none; }
+    }
     @media (max-width: 780px) {
       #cv .cv-more summary { grid-template-columns: minmax(0, 1fr) 1.25rem; column-gap: .65rem; }
       #cv .cv-more .course { grid-column: 1; }
@@ -221,7 +240,13 @@
 
 <div class="cv-row"><h3><a href="https://github.com/JackiseY/CATAN-Electronic-Game-System" target="_blank" rel="noopener">Single-Image Board Reconstruction and Embedded Game System</a></h3><span>ECE 49022  ·  Fall 2026</span></div>
 <p class="cv-meta">CATAN · Systems Lead · Senior Design Team 27</p>
-<p>Ported a Python prototype to native OpenCV on iOS. The app rectifies a board photo with a homography, recognizes terrain and number tokens across 19 hexes, and transfers the layout over Bluetooth. Integrated dual ESP32 controllers, a touchscreen, NFC, and microSD storage.</p>
+<div class="project-media">
+  <p>Ported a Python prototype to native OpenCV on iOS. The app rectifies a board photo with a homography, recognizes terrain and number tokens across 19 hexes, and transfers the layout over Bluetooth. Integrated dual ESP32 controllers, a touchscreen, NFC, and microSD storage.</p>
+  <a class="project-poster" href="/assets/projects/catan-team27.pdf" target="_blank" rel="noopener">
+    <img src="/assets/projects/catan-poster.png" alt="CATAN Digital Trading Game Edition, Senior Design Team 27" width="960" height="641" loading="lazy">
+    Project poster (PDF)
+  </a>
+</div>
 
 <div class="cv-row"><h3><a href="https://github.com/JackiseY/ABE530-plantphenotyping-project" target="_blank" rel="noopener">Hyperspectral Plant Phenotyping and Reflectance Analysis</a></h3><span>ABE 530 · Fall 2025</span></div>
 <p>Analyzed 364 spectral bands from 40 corn leaves, 20 per nitrogen treatment. A random forest using five spectral features distinguished the treatments with 80% mean accuracy in five-fold cross-validation by leaf. Used ten principal components and logistic regression to map treatment probabilities at the pixel level.</p>
@@ -240,7 +265,20 @@
 
 <details class="cv-more" id="ece-362">
   <summary><span>USB Mouse and Joystick Drawing Board</span><span class="course">ECE 362  ·  Fall 2025</span></summary>
-  <p>Implemented a USB HID mouse and joystick drawing interface on an RP2350. Integrated C firmware, GPIO inputs, and SPI peripherals on a custom PCB and verified device operation during hardware bring-up.</p>
+  <div class="project-media">
+    <div>
+      <p>Implemented a USB HID mouse and joystick drawing interface on an RP2350. Integrated C firmware, GPIO inputs, and SPI peripherals on a custom PCB and verified device operation during hardware bring-up.</p>
+      <div class="project-links">
+        <a href="/assets/projects/joystick.mp4" id="joystick-video-link">Full demo (29 s)</a>
+        <a href="/assets/projects/joystick-team57.pdf" target="_blank" rel="noopener">Poster (PDF)</a>
+        <a href="https://github.com/JackiseY/joystick-hid-controller" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="joystick-preview">
+      <img src="/assets/projects/joystick.jpg" width="448" height="320" loading="lazy" alt="A joystick on the breadboard controls the mouse pointer and opens Firefox.">
+      <button type="button" hidden>Play preview</button>
+    </div>
+  </div>
 </details>
 
 <details class="cv-more" id="ece-30864">
@@ -286,6 +324,59 @@
     <span class="footer-meta"><span>Last updated <time datetime="2026-12">December 2026</time></span><span aria-hidden="true">·</span><a class="footer-top" href="#cv">Back to top</a></span>
   </footer>
   
+  <dialog id="joystick-player" class="figure-dialog" aria-labelledby="joystick-title">
+    <div class="figure-tools">
+      <strong id="joystick-title">USB mouse demo</strong>
+      <form method="dialog"><button type="submit">Close</button></form>
+    </div>
+    <video controls playsinline preload="none" width="854" aria-label="Using the joystick to move the pointer and open Firefox"></video>
+  </dialog>
+  <script>
+    (() => {
+      const item = document.getElementById('ece-362');
+      const preview = item.querySelector('.joystick-preview img');
+      const toggle = item.querySelector('.joystick-preview button');
+      const link = document.getElementById('joystick-video-link');
+      const dialog = document.getElementById('joystick-player');
+      const video = dialog.querySelector('video');
+      const still = preview.src;
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      let animate = !motion.matches;
+
+      function updatePreview() {
+        preview.src = item.open && animate && !dialog.open ? '/assets/projects/joystick.gif' : still;
+        toggle.textContent = animate ? 'Stop preview' : 'Play preview';
+      }
+      item.addEventListener('toggle', updatePreview);
+      toggle.addEventListener('click', () => {
+        animate = !animate;
+        updatePreview();
+      });
+      toggle.hidden = false;
+      updatePreview();
+      motion.addEventListener('change', () => {
+        animate = !motion.matches;
+        updatePreview();
+      });
+
+      if (typeof dialog.showModal !== 'function') return;
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', event => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        dialog.showModal();
+        updatePreview();
+        video.src = link.href;
+        video.play().catch(() => { /* Native controls remain available. */ });
+      });
+      dialog.addEventListener('close', () => {
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+        updatePreview();
+      });
+    })();
+  </script>
   <script src="/assets/academic.js"></script>
 </body>
 </html>
