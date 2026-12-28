@@ -20,5 +20,5 @@
 <rect x="98" y="199" width="210" height="18" fill="#e5e5dc"/>
 <rect x="98" y="199" width="189.525" height="18" fill="#976321"/>
 <text x="396" y="214" font-size="19" fill="#233e3d" font-weight="600" text-anchor="end">90.25%</text>
-<text x="24" y="254" font-size="17" fill="#565e5b" font-weight="500" text-anchor="start">Gaussian naïve Bayes  ·  400 seeds</text>
+<text x="24" y="254" font-size="17" fill="#565e5b" font-weight="500" text-anchor="start">Gaussian naïve Bayes  ·  400 observations</text>
 </g></svg>

@@ -28,7 +28,10 @@
       const th = document.createElement("th")
       th.scope = "col"
       th.textContent = v
-      if(i) th.title = labels[i-1]
+      if(i) {
+        th.title = labels[i-1]
+        th.setAttribute("aria-label", "Predicted " + labels[i-1])
+      }
       header.append(th)
     }
     const body = matrix.createTBody()
