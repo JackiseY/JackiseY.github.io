@@ -116,11 +116,16 @@
     </div>
   </article>
   <article id="ece-50836">
-    <a class="project-visual" data-enlarge href="/assets/projects/seed-accuracy.svg" aria-label="Enlarge chart — Seed classification accuracy with color, shape, combined features and PCA"><img src="/assets/projects/seed-accuracy.svg" width="420" height="280" loading="lazy" alt="Seed classification accuracy with color, shape, combined features and PCA"></a>
+    <a class="project-visual" data-enlarge href="/assets/projects/seed-masks.gif" aria-label="Enlarge animation — Seed masks and correct predictions for each held-out photograph" title="Enlarge animation">
+      <picture>
+        <source media="(prefers-reduced-motion: no-preference)" type="image/gif" srcset="/assets/projects/seed-masks.gif">
+        <img src="/assets/projects/seed-masks.png" width="840" height="560" loading="lazy" decoding="async" alt="Seed masks and correct predictions for each held-out photograph">
+      </picture>
+    </a>
     <div class="project-copy">
       <div class="period">ECE 50836 · Fall 2026</div>
       <h3>Seed Classification with Color and Shape Features</h3>
-      <div class="project-description"><p>I segmented 400 seeds from 16 RGB images across eight classes and compared four classifiers. I split the data by source image so seeds from the same photograph stayed together.</p><p>Gaussian naïve Bayes classified 397 of 400 seeds correctly using 12 color and shape features. Three principal components retained over 90% of the training variance, yet accuracy fell from 99.25% to 90.25%.</p></div>
+      <div class="project-description"><p>I segmented 400 seed observations across eight classes. Each class had two photographs. I trained four classifiers on one photograph per class, tested on the other and then reversed the split.</p><p>Gaussian naïve Bayes classified 397 of 400 observations correctly with 12 color and shape features. Three principal components retained at least 90% of the training variance but yielded only 361 correct predictions. The repository includes the measurements needed to repeat all 32 fits.</p><div class="project-actions"><a href="https://github.com/JackiseY/seed-image-classification" target="_blank" rel="noopener">GitHub</a><a href="/assets/projects/seed-classification.pdf" target="_blank" rel="noopener">Report (PDF)</a></div></div>
     </div>
   </article>
 </div>
@@ -134,19 +139,29 @@
       <h2>Imaging &amp; signal processing</h2>
       <div class="work-list portfolio-list">
   <article id="abe-530">
-    <a class="project-visual" data-enlarge href="/assets/projects/abe530-validation.svg" aria-label="Enlarge chart — Five-fold validation on 40 corn leaves with 364 spectral bands per image"><img src="/assets/projects/abe530-validation.svg" width="420" height="280" loading="lazy" alt="Five-fold validation on 40 corn leaves with 364 spectral bands per image"></a>
+    <a class="project-visual" data-enlarge href="/assets/projects/leaf-maps.gif" aria-label="Enlarge animation — Two corn leaves shown by spectral band, cluster and N2 treatment score" title="Enlarge animation">
+      <picture>
+        <source media="(prefers-reduced-motion: no-preference)" type="image/gif" srcset="/assets/projects/leaf-maps.gif">
+        <img src="/assets/projects/leaf-maps.png" width="840" height="560" loading="lazy" decoding="async" alt="Two corn leaves shown by spectral band, cluster and N2 treatment score">
+      </picture>
+    </a>
     <div class="project-copy">
       <div class="period">ABE 530 · Fall 2025</div>
       <h3>Hyperspectral Plant Phenotyping</h3>
-      <div class="project-description"><p>I analyzed 40 corn leaves, 20 per nitrogen treatment, across 364 spectral bands. A random forest using five spectral features distinguished the treatments with 80% mean accuracy in five-fold cross-validation, keeping each leaf in a single fold.</p><p>To see how predictions varied within a leaf, I used ten principal components and logistic regression to map the probability of each treatment at the pixel level.</p><div class="project-actions"><a href="https://github.com/JackiseY/ABE530-plantphenotyping-project" target="_blank" rel="noopener">GitHub</a></div></div>
+      <div class="project-description"><p>Sourav Mohapatra and I analyzed 40 corn leaves, 20 per nitrogen treatment. We compared five whole-leaf features with a pixel-level model that reduced 364 spectral bands to ten principal components before logistic regression.</p><p>We kept entire leaves together in the train–test split. The maps show where pixel spectra resembled those of the N2 group. Each pixel inherited its leaf’s treatment label, so the maps cannot establish local nitrogen concentrations.</p><div class="project-actions"><a href="https://github.com/JackiseY/ABE530-plantphenotyping-project" target="_blank" rel="noopener">GitHub</a><a href="/assets/projects/leaf-comparison.png" target="_blank" rel="noopener">Comparison figure</a></div></div>
     </div>
   </article>
   <article id="ece-538">
-    <a class="project-visual" data-enlarge href="/assets/projects/filter-bank-error.svg" aria-label="Enlarge chart — Reconstruction error for Haar and two truncated square-root raised-cosine filter banks"><img src="/assets/projects/filter-bank-error.svg" width="420" height="280" loading="lazy" alt="Reconstruction error for Haar and two truncated square-root raised-cosine filter banks"></a>
+    <a class="project-visual" data-enlarge href="/assets/projects/filter-banks.gif" aria-label="Enlarge animation — Mirrored passbands of eight paths through a three-stage filter bank" title="Enlarge animation">
+      <picture>
+        <source media="(prefers-reduced-motion: no-preference)" type="image/gif" srcset="/assets/projects/filter-banks.gif">
+        <img src="/assets/projects/filter-banks.png" width="840" height="560" loading="lazy" decoding="async" alt="Mirrored passbands of eight paths through a three-stage filter bank">
+      </picture>
+    </a>
     <div class="project-copy">
       <div class="period">ECE 538 · Fall 2026</div>
       <h3>Multirate Signal Processing and Filter Banks</h3>
-      <div class="project-description"><p>I compared three eight-channel filter banks in MATLAB. After compensating for a seven-sample delay, the Haar bank reconstructed the input to machine precision. Two truncated square-root raised-cosine designs separated the bands more sharply, with relative errors of 0.58% and 0.70%.</p><p>In a separate experiment, I used single-sideband modulation to combine five speech signals into one waveform and recover each signal from its assigned frequency band.</p></div>
+      <div class="project-description"><p>I traced the eight paths through a three-stage analysis tree and verified their frequency responses in NumPy against the original MATLAB plots. Each path selects two mirrored passbands between zero and π radians per sample.</p><p>In a separate MATLAB experiment, I aligned the reconstructed signal with the input. Haar filters recovered it to machine precision. Two truncated square-root raised-cosine designs had relative errors of 0.58% and 0.70%.</p><p>I also used single-sideband modulation to combine five speech signals into one waveform and recover them from separate frequency bands.</p><div class="project-actions"><a href="https://github.com/JackiseY/multirate-filter-banks" target="_blank" rel="noopener">GitHub</a><a href="/assets/projects/filter-banks.pdf" target="_blank" rel="noopener">Technical brief (PDF)</a></div></div>
     </div>
   </article>
 </div>
