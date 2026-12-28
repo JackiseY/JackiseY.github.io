@@ -16,7 +16,6 @@
 #catalog h2{font-size:clamp(1.7rem,3.1vw,2.18rem);margin:0 0 2rem}
 #catalog .portfolio-list article{grid-template-columns:31% minmax(0,1fr)}
 #catalog .project-visual{align-self:center}
-#catalog article:target h3{color:var(--accent);border-left:3px solid var(--gold);padding-left:.7rem}
 .project-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem}
 .portfolio-list+.project-notes{border-top:1px solid var(--line);margin-top:2.1rem;padding-top:2rem}
 .project-notes article:only-child{grid-column:1/-1}
