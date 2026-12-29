@@ -95,11 +95,20 @@
       <h2>Computer vision &amp; machine learning</h2>
       <div class="work-list portfolio-list">
   <article id="leafspec">
-    <a class="project-visual" data-enlarge href="/assets/projects/leafspec-evaluation.svg" aria-label="Enlarge chart — Four models classified leaf injuries. Experts reviewed reports from three."><img src="/assets/projects/leafspec-evaluation.svg" width="420" height="280" loading="lazy" alt="Four models classified leaf injuries. Experts reviewed reports from three."></a>
+    <a class="project-visual" data-enlarge href="/assets/projects/leafspec/workflow.webp" aria-label="Enlarge the leaf comparison animation">
+      <picture>
+        <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="/assets/projects/leafspec/workflow.webp">
+        <img src="/assets/projects/leafspec/leaf-panel.webp" width="1080" height="720" loading="lazy" decoding="async" alt="Six reference leaves and a test leaf from a treatment omitted from the panel">
+      </picture>
+    </a>
     <div class="project-copy">
-      <div class="period">LeafSpec · Research</div>
+      <div class="period">LeafSpec · Undergraduate research</div>
       <h3>Herbicide Injury Analysis</h3>
-      <div class="project-description"><p>The study evaluated whether GPT-4o, Gemini, Claude and Qwen could identify a herbicide’s site of action from visible injury symptoms alone. The evaluation covered 89 waterhemp leaf images, six herbicides and sites of action absent from the examples provided to the models.</p><p>Experts assessed reports from three models without knowing which model generated each report. Classification accuracy did not consistently reflect explanation quality.</p><div class="project-actions"><a href="/cv.html#leafspec">Lab experience</a></div></div>
+      <div class="project-description">
+        <p>This study compared zero-shot, one-shot and guided one-shot prompts for identifying single herbicide treatments. A separate experiment tested whether models could tell the effects of a mixture apart from those of each herbicide alone.</p>
+        <p>In a reference-based evaluation, GPT-4o, Gemini, Claude and Qwen predicted the herbicide’s site of action from 89 RGB images of waterhemp leaves across six treatments. Each reference panel excluded the treatment applied to the test leaf. Two reviewers scored the symptom descriptions in 267 reports from GPT-4o, Gemini and Claude on a scale of 0 to 2.</p>
+        <div class="project-actions"><a href="/cv.html#leafspec">Lab experience</a><a href="https://github.com/JackiseY/JackiseY.github.io/tree/main/assets/projects/leafspec" target="_blank" rel="noopener">Code example</a></div>
+      </div>
     </div>
   </article>
   <article id="catan">
