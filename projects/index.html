@@ -23,6 +23,16 @@
   <link rel="stylesheet" href="/assets/fonts/dm-sans.css">
   <link rel="stylesheet" href="/assets/academic.css?v=9262367a">
   <link rel="stylesheet" href="/assets/projects.css?v=ea1b1a9d">
+  <style>
+    #ece-270 .lander-media{min-width:0;align-self:center}
+    #ece-270 .lander-waves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem .75rem;margin-top:.8rem}
+    #ece-270 .lander-waves a{display:block;cursor:zoom-in;color:var(--accent);font-size:.9rem;text-align:center;line-height:1.35}
+    #ece-270 .lander-waves img{display:block;width:100%;height:auto;margin-bottom:.22rem;border:1px solid var(--line)}
+    #ece-270 .lander-waves a:is(:hover,:focus-visible) img{outline:2px solid var(--accent);outline-offset:2px}
+    @media(max-width:700px){
+      #ece-270 .lander-media{grid-column:1/-1;grid-row:3;justify-self:center;width:min(100%,24rem);margin-bottom:.4rem}
+    }
+  </style>
 </head>
 <body>
   <a class="skip" href="#catalog">Skip to content</a>
@@ -208,19 +218,27 @@
     </div>
   </article>
   <article id="ece-270">
-    <a class="project-visual" data-enlarge href="/assets/projects/lander.gif" aria-label="Enlarge the lunar descent animation" title="Enlarge animation">
-      <picture>
-        <source media="(prefers-reduced-motion: no-preference)" type="image/gif" srcset="/assets/projects/lander.gif">
-        <img src="/assets/projects/lander.png" width="960" height="640" loading="lazy" decoding="async" alt="Simulated lunar descents with incoming velocities of −22 and −210 ft/s">
-      </picture>
-    </a>
+    <div class="lander-media">
+      <a class="project-visual" data-enlarge href="/assets/projects/lander.gif?v=2" aria-label="Enlarge the lunar descent animation" title="Enlarge animation">
+        <picture>
+          <source media="(prefers-reduced-motion: no-preference)" type="image/gif" srcset="/assets/projects/lander.gif?v=2">
+          <img src="/assets/projects/lander.png" width="960" height="640" loading="lazy" decoding="async" alt="Simulated lunar descents with incoming velocities of −22 and −210 ft/s">
+        </picture>
+      </a>
+      <div class="lander-waves" role="group" aria-label="Simulation waveforms">
+        <a href="/assets/projects/lander-braking.png" data-enlarge aria-label="Enlarge waveform for braking"><img src="/assets/projects/lander-braking.png" alt="Thrust changes at update 27 and the descent slows at update 28" width="1800" height="937" loading="lazy" decoding="async"><span>Braking</span></a>
+        <a href="/assets/projects/lander-depletion.png" data-enlarge aria-label="Enlarge waveform for fuel depletion"><img src="/assets/projects/lander-depletion.png" alt="Fuel reaches zero at update 160 and velocity falls on the next update" width="1800" height="937" loading="lazy" decoding="async"><span>Fuel depletion</span></a>
+        <a href="/assets/projects/lander-contact-pair.png" data-enlarge aria-label="Enlarge waveform for touchdown"><img src="/assets/projects/lander-contact-pair.png" alt="Incoming velocities of −22 and −210 ft/s produce different outcomes" width="1800" height="937" loading="lazy" decoding="async"><span>Touchdown</span></a>
+        <a href="/assets/projects/lander-lock.png" data-enlarge aria-label="Enlarge waveform for sequence lock"><img src="/assets/projects/lander-lock.png" alt="A fourth-bit mismatch triggers the alarm at 153 ns" width="1800" height="937" loading="lazy" decoding="async"><span>Sequence lock</span></a>
+      </div>
+    </div>
     <div class="project-copy">
-      <div class="period">ECE 270 · Spring 2025</div>
+      <div class="period">ECE 270 · Spring–Summer 2025</div>
       <h3>FPGA Design for a Lunar Lander and Sequence Lock</h3>
       <div class="project-description">
-        <p>Two SystemVerilog designs target the iCE40 FPGA. The lunar lander tracks altitude, velocity, fuel and thrust in binary-coded decimal. Starting from 4,500 ft, one simulated descent landed at −22 ft/s. The other exhausted its fuel and struck the surface at −210 ft/s.</p>
-        <p>An extended simulation exposed a controller error 50 clock cycles after impact. The revised controller holds the crash signal until reset. Separate tests of the eight-bit lock accepted all 256 correct codes and rejected all 2,048 single-bit variants.</p>
-        <p>The design workflow used Verilator for linting, GTKWave for waveform inspection and Yosys for synthesis. Course policy restricts sharing solution code, so the RTL and testbenches remain private.</p>
+        <p>Two SystemVerilog designs target the iCE40 FPGA. The lunar lander tracks altitude, velocity, fuel and thrust in binary-coded decimal. Two simulations start at 4,500 ft. A controlled descent reaches the surface at −22 ft/s. A constant thrust command exhausts the fuel and leads to impact at −210 ft/s.</p>
+        <p>In an extended replay, the original circuit changed its verdict from crash to landing 50 clock cycles after impact. The revised controller holds the result until reset. The revised lock accepted all 256 eight-bit codes and rejected all 2,048 single-bit errors.</p>
+        <p>The workflow used Verilator for linting, GTKWave for waveform inspection and Yosys for synthesis. The four timing plots use Icarus Verilog simulation data. Course policy restricts sharing solution code, so the RTL and testbenches remain private.</p>
         <div class="project-actions"><a href="https://github.com/JackiseY/fpga-lunar-lander" target="_blank" rel="noopener">GitHub</a><a href="/assets/projects/lander-traces.png" target="_blank" rel="noopener">Trajectories</a><a href="/assets/projects/lander-contact.png" target="_blank" rel="noopener">Timing</a><a href="https://github.com/JackiseY/fpga-lunar-lander/blob/main/docs/verification.md" target="_blank" rel="noopener">Verification</a></div>
       </div>
     </div>
