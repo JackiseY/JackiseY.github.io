@@ -32,30 +32,6 @@
     @media(max-width:700px){
       #ece-270 .lander-media{grid-column:1/-1;grid-row:3;justify-self:center;width:min(100%,24rem);margin-bottom:.4rem}
     }
-    #catalog #ece-20007{row-gap:.9rem}
-    #ece-20007 .eq-media{align-self:center;min-width:0}
-    #ece-20007 .eq-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-    #ece-20007 .eq-media .eq-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin-top:.75rem}
-    #ece-20007 [data-enlarge]{display:block;cursor:zoom-in;color:var(--accent);font-size:.9rem;text-align:center;line-height:1.4}
-    #ece-20007 img{display:block;width:100%;height:auto;border:1px solid var(--line);margin-bottom:.25rem}
-    #ece-20007 a:is(:hover,:focus-visible) img{outline:2px solid var(--accent);outline-offset:2px}
-    #ece-20007 details{grid-column:1/-1;min-width:0;border-block:1px solid var(--line)}
-    #ece-20007 summary{cursor:pointer;color:var(--accent);padding:.8rem 0;font-weight:600;line-height:1.5}
-    #ece-20007 summary::before{content:"+";display:inline-block;width:1.25em}
-    #ece-20007 details[open] summary::before{content:"−"}
-    #ece-20007 summary:hover{text-decoration:underline}
-    #ece-20007 .eq-set{margin:.5rem 0 1.4rem}
-    #ece-20007 h4{font-size:1rem;font-weight:600;line-height:1.4;margin:0 0 .65rem;color:var(--ink)}
-    #ece-20007 .eq-controls{grid-template-columns:repeat(4,minmax(0,1fr))}
-    #ece-20007 .eq-bench{grid-template-columns:repeat(2,minmax(0,1fr))}
-    #ece-20007 .eq-bench img{aspect-ratio:1.53;object-fit:contain;background:white}
-    @media(max-width:700px){
-      #catalog #ece-20007{row-gap:.6rem}
-      #ece-20007 .eq-media{grid-column:1/-1;grid-row:3;justify-self:center;width:min(100%,24rem);margin-bottom:.4rem}
-      #ece-20007 details{grid-row:5}
-      #ece-20007 .eq-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem .6rem}
-      #ece-20007 .eq-tones{grid-auto-flow:column;grid-template-rows:repeat(3,auto)}
-    }
   </style>
 </head>
 <body>
@@ -268,61 +244,17 @@
     </div>
   </article>
   <article id="ece-20007">
-    <div class="eq-media">
-      <a href="/assets/projects/equalizer/breadboard.png" data-enlarge aria-label="Enlarge Equalizer breadboard with level controls and test probes"><img src="/assets/projects/equalizer/breadboard.png" alt="Equalizer breadboard with level controls and test probes" width="1263" height="711" loading="lazy" decoding="async"></a>
-      <div class="eq-grid">
-        <a href="/assets/projects/equalizer/band-pass.png" data-enlarge aria-label="Enlarge Band-pass sweep showing −2.97 dB at 316.2 Hz and −3.24 dB at 3.162 kHz"><img src="/assets/projects/equalizer/band-pass.png" alt="Band-pass sweep showing −2.97 dB at 316.2 Hz and −3.24 dB at 3.162 kHz" width="799" height="513" loading="lazy" decoding="async"><span>Midrange sweep</span></a>
-        <a href="/assets/projects/equalizer/max-100-hz.png" data-enlarge aria-label="Enlarge 100 Hz at the maximum setting"><img src="/assets/projects/equalizer/max-100-hz.png" alt="100 Hz at the maximum setting" width="807" height="513" loading="lazy" decoding="async"><span>100 Hz trace</span></a>
-      </div>
-    </div>
+    <a class="project-visual" data-enlarge href="/assets/projects/equalizer/breadboard.png" aria-label="Enlarge the audio equalizer prototype" style="aspect-ratio:1263/711">
+      <img src="/assets/projects/equalizer/breadboard.png" width="1263" height="711" loading="lazy" decoding="async" alt="Three-band audio equalizer on a breadboard with test probes attached">
+    </a>
     <div class="project-copy">
       <div class="period">ECE 20007 · Fall 2024</div>
       <h3>Three-Band Analog Audio Equalizer</h3>
       <div class="project-description">
-        <p>This breadboard prototype routes audio through parallel low-pass, band-pass and high-pass RC filters. Potentiometers adjust each band independently. A summing amplifier recombines the signals before an LM386 drives the speaker.</p>
-        <p>The design targeted band edges of 320 Hz and 3.2 kHz. The midrange sweep measured −2.97 dB at 316.2 Hz and −3.24 dB at 3.162 kHz. Oscilloscope traces compare the maximum and minimum settings at 100 Hz, 1 kHz and 10 kHz.</p>
-        <div class="project-actions"><a href="https://github.com/JackiseY/analog-audio-equalizer" target="_blank" rel="noopener">GitHub</a><a href="/assets/projects/equalizer/schematic.png" target="_blank" rel="noopener">Schematic</a></div>
+        <p>Three RC filter paths provide independent bass, midrange and treble controls ahead of an LM386 speaker amplifier. Oscilloscope measurements document each filter’s frequency response and the effect of volume adjustments.</p>
+        <div class="project-actions"><a href="https://github.com/JackiseY/analog-audio-equalizer" target="_blank" rel="noopener">GitHub</a><a href="/assets/projects/equalizer/schematic.png" target="_blank" rel="noopener">Schematic</a><a href="https://github.com/JackiseY/analog-audio-equalizer#oscilloscope-waveforms" target="_blank" rel="noopener">Waveforms</a></div>
       </div>
     </div>
-    <details>
-      <summary>14 oscilloscope captures &amp; test setup</summary>
-      <div class="eq-set">
-        <h4>Frequency response and 500 Hz RMS check</h4>
-        <div class="eq-grid eq-controls">
-          <a href="/assets/projects/equalizer/low-pass.png" data-enlarge aria-label="Enlarge Low-pass sweep showing −2.85 dB at 316.2 Hz"><img src="/assets/projects/equalizer/low-pass.png" alt="Low-pass sweep showing −2.85 dB at 316.2 Hz" width="810" height="513" loading="lazy" decoding="async"><span>Low-pass</span></a>
-          <a href="/assets/projects/equalizer/band-pass.png" data-enlarge aria-label="Enlarge Band-pass sweep showing −2.97 dB at 316.2 Hz and −3.24 dB at 3.162 kHz"><img src="/assets/projects/equalizer/band-pass.png" alt="Band-pass sweep showing −2.97 dB at 316.2 Hz and −3.24 dB at 3.162 kHz" width="799" height="513" loading="lazy" decoding="async"><span>Band-pass</span></a>
-          <a href="/assets/projects/equalizer/high-pass.png" data-enlarge aria-label="Enlarge High-pass sweep showing −3.23 dB at 3.162 kHz"><img src="/assets/projects/equalizer/high-pass.png" alt="High-pass sweep showing −3.23 dB at 3.162 kHz" width="803" height="520" loading="lazy" decoding="async"><span>High-pass</span></a>
-          <a href="/assets/projects/equalizer/rms-500-hz.png" data-enlarge aria-label="Enlarge 500 Hz traces with 1.7486 V and 1.7482 V AC RMS readings"><img src="/assets/projects/equalizer/rms-500-hz.png" alt="500 Hz traces with 1.7486 V and 1.7482 V AC RMS readings" width="805" height="509" loading="lazy" decoding="async"><span>500 Hz · RMS</span></a>
-        </div>
-      </div>
-      <div class="eq-set">
-        <h4>Individual band controls</h4>
-        <div class="eq-grid eq-controls">
-          <a href="/assets/projects/equalizer/low-control.png" data-enlarge aria-label="Enlarge Bass control with a smoother second trace"><img src="/assets/projects/equalizer/low-control.png" alt="Bass control with a smoother second trace" width="803" height="516" loading="lazy" decoding="async"><span>Bass</span></a>
-          <a href="/assets/projects/equalizer/mid-control-a.png" data-enlarge aria-label="Enlarge Midrange control showing a burst on both channels"><img src="/assets/projects/equalizer/mid-control-a.png" alt="Midrange control showing a burst on both channels" width="798" height="513" loading="lazy" decoding="async"><span>Midrange A</span></a>
-          <a href="/assets/projects/equalizer/mid-control-b.png" data-enlarge aria-label="Enlarge Midrange control with a change in the second trace"><img src="/assets/projects/equalizer/mid-control-b.png" alt="Midrange control with a change in the second trace" width="803" height="515" loading="lazy" decoding="async"><span>Midrange B</span></a>
-          <a href="/assets/projects/equalizer/high-control.png" data-enlarge aria-label="Enlarge Treble control with a nearly flat second trace"><img src="/assets/projects/equalizer/high-control.png" alt="Treble control with a nearly flat second trace" width="804" height="516" loading="lazy" decoding="async"><span>Treble</span></a>
-        </div>
-      </div>
-      <div class="eq-set">
-        <h4>Test tones at maximum and minimum settings</h4>
-        <div class="eq-grid eq-tones">
-          <a href="/assets/projects/equalizer/max-100-hz.png" data-enlarge aria-label="Enlarge 100 Hz at the maximum setting"><img src="/assets/projects/equalizer/max-100-hz.png" alt="100 Hz at the maximum setting" width="807" height="513" loading="lazy" decoding="async"><span>100 Hz · Max</span></a>
-          <a href="/assets/projects/equalizer/max-1-khz.png" data-enlarge aria-label="Enlarge 1 kHz at the maximum setting"><img src="/assets/projects/equalizer/max-1-khz.png" alt="1 kHz at the maximum setting" width="801" height="512" loading="lazy" decoding="async"><span>1 kHz · Max</span></a>
-          <a href="/assets/projects/equalizer/max-10-khz.png" data-enlarge aria-label="Enlarge 10 kHz at the maximum setting"><img src="/assets/projects/equalizer/max-10-khz.png" alt="10 kHz at the maximum setting" width="814" height="522" loading="lazy" decoding="async"><span>10 kHz · Max</span></a>
-          <a href="/assets/projects/equalizer/min-100-hz.png" data-enlarge aria-label="Enlarge 100 Hz at the minimum setting"><img src="/assets/projects/equalizer/min-100-hz.png" alt="100 Hz at the minimum setting" width="802" height="516" loading="lazy" decoding="async"><span>100 Hz · Min</span></a>
-          <a href="/assets/projects/equalizer/min-1-khz.png" data-enlarge aria-label="Enlarge 1 kHz at the minimum setting"><img src="/assets/projects/equalizer/min-1-khz.png" alt="1 kHz at the minimum setting" width="805" height="518" loading="lazy" decoding="async"><span>1 kHz · Min</span></a>
-          <a href="/assets/projects/equalizer/min-10-khz.png" data-enlarge aria-label="Enlarge 10 kHz at the minimum setting"><img src="/assets/projects/equalizer/min-10-khz.png" alt="10 kHz at the minimum setting" width="805" height="519" loading="lazy" decoding="async"><span>10 kHz · Min</span></a>
-        </div>
-      </div>
-      <div class="eq-set">
-        <h4>Speaker test and original schematic</h4>
-        <div class="eq-grid eq-bench">
-          <a href="/assets/projects/equalizer/speaker-test.png" data-enlarge aria-label="Enlarge Loudspeaker assembly connected to the breadboard on the lab bench"><img src="/assets/projects/equalizer/speaker-test.png" alt="Loudspeaker assembly connected to the breadboard on the lab bench" width="1202" height="786" loading="lazy" decoding="async"><span>Speaker test</span></a>
-          <a href="/assets/projects/equalizer/schematic.png" data-enlarge aria-label="Enlarge Original equalizer schematic with three RC filter paths and an LM386 speaker stage"><img src="/assets/projects/equalizer/schematic.png" alt="Original equalizer schematic with three RC filter paths and an LM386 speaker stage" width="1824" height="998" loading="lazy" decoding="async"><span>Circuit schematic</span></a>
-        </div>
-      </div>
-    </details>
   </article>
 </div>
     </section>
