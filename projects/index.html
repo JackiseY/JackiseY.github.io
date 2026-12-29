@@ -207,13 +207,26 @@
       <div class="project-description"><p>Two C applications on an RP2350 microcontroller share a joystick and two buttons. The USB HID application controls a desktop cursor. The drawing application stores a 12-color canvas separately from the cursor. A debounced joystick press switches between moving the cursor and drawing. The two buttons select the next color and clear the canvas.</p><p>The video shows USB mouse control on a breadboard. The original hardware tests also covered the controls and peripherals on a custom PCB. Host tests cover the revised drawing logic.</p><div class="project-actions"><a href="/assets/projects/joystick.mp4" data-video>Full demo (29 s)</a><a href="/assets/projects/joystick-team57.pdf" target="_blank" rel="noopener">Poster (PDF)</a><a href="https://github.com/JackiseY/joystick-hid-controller" target="_blank" rel="noopener">GitHub</a></div></div>
     </div>
   </article>
+  <article id="ece-270">
+    <a class="project-visual" data-enlarge href="/assets/projects/lander.gif" aria-label="Enlarge the lunar descent animation" title="Enlarge animation">
+      <picture>
+        <source media="(prefers-reduced-motion: no-preference)" type="image/gif" srcset="/assets/projects/lander.gif">
+        <img src="/assets/projects/lander.png" width="960" height="640" loading="lazy" decoding="async" alt="Simulated lunar descents with incoming velocities of −22 and −210 ft/s">
+      </picture>
+    </a>
+    <div class="project-copy">
+      <div class="period">ECE 270 · Spring 2025</div>
+      <h3>FPGA Design for a Lunar Lander and Sequence Lock</h3>
+      <div class="project-description">
+        <p>Two SystemVerilog designs target the iCE40 FPGA. The lunar lander tracks altitude, velocity, fuel and thrust in binary-coded decimal. Starting from 4,500 ft, one simulated descent landed at −22 ft/s. The other exhausted its fuel and struck the surface at −210 ft/s.</p>
+        <p>An extended simulation exposed a controller error 50 clock cycles after impact. The revised controller holds the crash signal until reset. Separate tests of the eight-bit lock accepted all 256 correct codes and rejected all 2,048 single-bit variants.</p>
+        <p>The design workflow used Verilator for linting, GTKWave for waveform inspection and Yosys for synthesis. Course policy restricts sharing solution code, so the RTL and testbenches remain private.</p>
+        <div class="project-actions"><a href="https://github.com/JackiseY/fpga-lunar-lander" target="_blank" rel="noopener">GitHub</a><a href="/assets/projects/lander-traces.png" target="_blank" rel="noopener">Trajectories</a><a href="/assets/projects/lander-contact.png" target="_blank" rel="noopener">Timing</a><a href="https://github.com/JackiseY/fpga-lunar-lander/blob/main/docs/verification.md" target="_blank" rel="noopener">Verification</a></div>
+      </div>
+    </div>
+  </article>
 </div>
-      <div class="project-notes"><article id="ece-270">
-  <div class="period">ECE 270  ·  Spring 2025</div>
-  <h3>FPGA-Based Digital System Design &amp; Lunar Lander</h3>
-  <p>Implemented a finite-state lock and a lunar lander in SystemVerilog. Ran testbenches with Verilator and inspected waveforms in GTKWave to verify the lander’s BCD arithmetic, datapath, control logic, and display. Used Yosys for FPGA synthesis.</p>
-</article>
-<article id="ece-20007">
+      <div class="project-notes"><article id="ece-20007">
   <div class="period">ECE 20007  ·  Fall 2024</div>
   <h3>Analog Amplifier &amp; Filter Design</h3>
   <p>Assembled and tested an analog amplifier and filter. Compared measured gain and frequency response with simulation, then isolated component and wiring faults on the bench.</p>
