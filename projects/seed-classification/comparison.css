@@ -1,8 +1,7 @@
-.seed-study{--good:#155c50;--wrong:#a33b1f;--goodfill:#c1e0d5;--badfill:#f9d1bf;padding:2.4rem 0 3rem}
-:root[data-theme=dark] .seed-study{--good:#9fdfcb;--wrong:#ffb698;--goodfill:#24544b;--badfill:#763c28}
+.seed-study{--good:#1f5480;--wrong:#a33b1f;--goodfill:#cbdeeb;--badfill:#f6d5ca}
+:root[data-theme=dark] .seed-study{--good:#b4d8f2;--wrong:#ffb9a6;--goodfill:#274b6b;--badfill:#6b3529}
 .trail,.controls,.resources,.legend{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap}
 .trail{color:var(--muted);font-size:.92rem}
-.seed-study h1{font-size:clamp(2.6rem,5vw,4.25rem)}
 .seed-study h2{font-size:clamp(1.65rem,2.5vw,2.05rem)}
 .seed-study h3{font-size:1.45rem;line-height:1.25}
 .seed-study p{margin:.6rem 0 1.15rem;line-height:1.58}
@@ -21,7 +20,7 @@
 #scores button:hover{border-color:var(--good)}
 #scores button[aria-pressed=true]{background:var(--good);color:var(--page);border-color:var(--good);font-weight:600}
 .seed-study .hint,.legend{font-size:.88rem;color:var(--muted)}
-.reading{border-left:3px solid var(--good);padding-left:1rem;margin:1.4rem 0 .25rem}
+.reading{background:var(--tint);border-radius:4px;padding:1rem 1.2rem;margin:1.4rem 0 .25rem}
 #measures{font-variant-numeric:tabular-nums;font-weight:500;color:var(--ink);margin:.45rem 0}
 #mistakes{color:var(--muted);line-height:1.5}
 #matrix th:first-child{width:29%}
@@ -32,8 +31,8 @@
 .legend{margin-top:.6rem;gap:1rem}
 .legend i{display:inline-block;width:.87em;height:.87em;margin-right:.45em}
 @media(max-width:1120px){.seed-study table{font-size:.82rem}.seed-study th:first-child{width:25%}}
-@media(max-width:960px){.results-layout,.findings{grid-template-columns:minmax(0,1fr)}.seed-study{max-width:720px}.seed-study table{font-size:1rem}.findings{gap:.7rem}}
-@media(max-width:560px){.seed-study{padding-top:1.4rem}.seed-study table{font-size:clamp(.7rem,3.25vw,.91rem);border-spacing:2px}.controls{gap:.4rem}.controls select{width:100%;font-size:.88rem}.legend{gap:.62rem;font-size:.78rem}.seed-study .intro{font-size:1rem}#matrix td{height:2.05rem}.resources{gap:.7rem 1rem}}
+@media(max-width:960px){.results-layout,.findings{grid-template-columns:minmax(0,1fr)}.seed-study table{font-size:1rem}.findings{gap:.7rem}}
+@media(max-width:560px){.seed-study table{font-size:clamp(.7rem,3.25vw,.91rem);border-spacing:2px}.controls{gap:.4rem}.controls select{width:100%;font-size:.88rem}.legend{gap:.62rem;font-size:.78rem}.seed-study .intro{font-size:1rem}#matrix td{height:2.05rem}.resources{gap:.7rem 1rem}}
 .seed-study table{border-collapse:separate}
 .seed-study td,.seed-study th{border:0;background:transparent;text-align:center;font-size:inherit}
 .seed-study td{font-weight:400}
@@ -42,7 +41,6 @@
 #scores button{font:inherit;font-variant-numeric:tabular-nums;cursor:pointer}
 #scores button:focus-visible,.controls select:focus-visible{outline:2px solid var(--good);outline-offset:1px}
 @media(max-width:560px){
- .seed-study h1{font-size:clamp(2rem,8.4vw,2.6rem)}
  .controls select{min-height:44px;font-size:1rem}
  .seed-study table{font-size:clamp(.735rem,3.48vw,.94rem)}
  .seed-study #matrix tbody th{overflow-wrap:anywhere}
