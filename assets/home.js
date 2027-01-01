@@ -306,7 +306,7 @@
     const foot = clamp(peak.x + side * peak.width * .95, 40, W - 40);
     let top = peak.x;                                         // the highest point of this profile near the peak
     for (let x = peak.x - 50; x <= peak.x + 50; x += 4) if (lineY(peak.k, x) < lineY(peak.k, top)) top = x;
-    return [sink(1.1), now(() => moveTo(peak.k, foot)), sink(0), walk(top, .8), now(() => crab.classList.add('is-waving')), rest(2200),
+    return [sink(1.1), now(() => moveTo(peak.k, foot)), sink(some()), rest(2400), sink(0), walk(top, .8), now(() => crab.classList.add('is-waving')), rest(2200),
       now(() => crab.classList.remove('is-waving')), walk(foot, 1.1), sink(1.1), now(() => moveTo(FRONT, foot)), sink(0), rest(300)];
   }
 
@@ -316,13 +316,17 @@
     const r = measure(links[Math.floor(Math.random() * links.length)]);
     const isButton = r.height > 40, ledge = { y: r.top - box.top + (isButton ? 0 : 5) };
     const spot = () => r.left - box.left + 26 + Math.random() * (r.width - 52);
-    const peeks = Array.from({ length: 3 }, () => [now(() => moveTo(FRONT, spot(), ledge)), sink(.35 + Math.random() * .25), rest(2100), sink(1.1), rest(450)]).flat();
+    const peeks = Array.from({ length: 3 }, () => [now(() => moveTo(FRONT, spot(), ledge)), sink(.35 + Math.random() * .25), rest(2900), sink(1.1), rest(350)]).flat();
     const back = clamp(r.left - box.left + r.width / 2, 40, W - 40);
     return [sink(1.1), ...peeks, now(() => moveTo(FRONT, back)), sink(0), rest(300)];
   }
 
-  const half = () => [sink(.3 + Math.random() * .4), rest(4200), sink(0), rest(300)];
-  const story = [stroll, climb, stroll, hide, stroll, half, stroll];
+  const some = () => .35 + Math.random() * .3;                // how deep it hides
+  const half = () => [sink(some()), rest(4500), sink(0), rest(300)];
+  // Walk on half hidden, so the box follows it and the number keeps changing.
+  const sneak = () => [sink(some()), rest(1000), ...stroll().slice(0, 1), sink(some()), rest(2200), sink(0), rest(300)];
+  // It hides far more often than it strolls in the open: that is when the detection box shows.
+  const story = [hide, sneak, stroll, half, climb, sneak, hide, stroll, half];
 
   function moveCrab(dt) {
     if (!steps.length) steps = story[scene++ % story.length]();
@@ -398,7 +402,7 @@
     crab.classList.remove('is-waving', 'is-hitting');
     moveTo(FRONT, W < 760 ? W * .62 : W / 2 + 200);
     me.dig = calm.matches ? .45 : 1.1;                         // the still picture shows the idea too
-    steps = [sink(0)];                                        // climb out from behind the hill
+    steps = [sink(some()), rest(3600), sink(0), rest(600)];   // the first thing it does is peek out, box and all
     placeCrab();
     draw(); run();
   }
