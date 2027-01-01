@@ -7,7 +7,9 @@ const peaks = [[-1180, 250, 250, 3], [-860, 190, 190, 6], [-640, 120, 150, 8], [
 
   // Lines of equal height, traced with marching squares.
   function drawContours() {
-    const w = map.clientWidth, h = map.clientHeight, step = 7;
+    const unit = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;   // grows with the page
+    const w = map.clientWidth / unit, h = map.clientHeight / unit, step = 7;
+    map.setAttribute('viewBox', `0 0 ${w} ${h}`);
     const narrow = w < 760 ? .5 : 1;
     const height = (x, y) => {
       const dx = (x - w / 2) / narrow, k = y / h * 12 - 1;

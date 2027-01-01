@@ -8,7 +8,8 @@
   const root = document.documentElement;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
-  let W = 0, H = 0;
+  let W = 0, H = 0, unit = 1;                                 // the scene is measured in units of 1/16 rem, so it grows with the page
+  const measure = el => { const r = el.getBoundingClientRect(); return { left: r.left / unit, right: r.right / unit, top: r.top / unit, bottom: r.bottom / unit, width: r.width / unit, height: r.height / unit }; };
 
   // ---------- Header name ----------
   const title = hero.querySelector('h1'), bar = document.querySelector('header');
@@ -51,7 +52,8 @@
   let cover = [];                                             // cover[k][x]: the highest edge of profile k and everything in front of it
 
   function drawRidge() {
-    const h = ridge.clientHeight;
+    const h = ridge.clientHeight / unit;
+    ridge.setAttribute('viewBox', `0 0 ${W} ${h}`);
     off = H - h;
     hills.forEach((path, k) => {
       let d = `M-5 ${h + 5}`;
@@ -90,13 +92,13 @@
 
   // Draw one word off screen and read the first inked pixel of every column.
   function letterTops(span, box) {
-    const style = getComputedStyle(span), r = span.getBoundingClientRect();
-    const size = parseFloat(style.fontSize);
+    const style = getComputedStyle(span), r = measure(span);
+    const size = parseFloat(style.fontSize) / unit;
     const c = document.createElement('canvas');
     c.width = Math.ceil(r.width) + 8; c.height = Math.ceil(r.height) + 40;
     const g = c.getContext('2d', { willReadFrequently: true });
     g.font = `${size}px ${style.fontFamily}`;
-    g.letterSpacing = style.letterSpacing;
+    g.letterSpacing = `${parseFloat(style.letterSpacing) / unit}px`;
     const m = g.measureText(span.textContent);
     // The glyph box is centred in the line box, so the baseline follows from the font metrics.
     const base = (r.height - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent;
@@ -112,7 +114,7 @@
   }
 
   function archTop(el, box, depth) {
-    const r = el.getBoundingClientRect(), R = r.width / 2;
+    const r = measure(el), R = r.width / 2;
     const top = Float32Array.from({ length: Math.round(r.width) }, (_, i) => r.top - box.top + R - Math.sqrt(Math.max(0, R * R - (i - R) ** 2)));
     return makeSurface(r.left - box.left, top, depth);
   }
@@ -123,14 +125,15 @@
   }
 
   function layout() {
-    const box = hero.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    unit = parseFloat(getComputedStyle(root).fontSize) / 16;
+    const box = measure(hero), dpr = Math.min(2, devicePixelRatio || 1) * unit;
     W = box.width; H = box.height;
     canvas.width = W * dpr; canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     drawRidge();
     surfaces = [...hero.querySelectorAll('h1 span')].map(s => letterTops(s, box));
     surfaces.push(archTop(hero.querySelector('.photo-panel img'), box, 9));
-    const body = hero.querySelector('.hero-body').getBoundingClientRect(), role = hero.querySelector('.hero-role').getBoundingClientRect();
+    const body = measure(hero.querySelector('.hero-body')), role = measure(hero.querySelector('.hero-role'));
     copy = { left: body.left - box.left - 6, right: body.right - box.left, top: role.top - box.top, bottom: body.bottom - box.top };
     flakes = Array.from({ length: Math.round(clamp(W * H / 14000, 28, 120)) }, () => newFlake(true));
     draw();
@@ -198,7 +201,7 @@
   // Sweep the pointer across the name or the photo to brush the snow off.
   hero.addEventListener('pointermove', event => {
     if (!winter) return;
-    const box = hero.getBoundingClientRect(), x = event.clientX - box.left, y = event.clientY - box.top;
+    const box = measure(hero), x = event.clientX / unit - box.left, y = event.clientY / unit - box.top;
     pointer = { x, y };
     for (const s of surfaces) {
       const c = Math.round(x - s.x0);
@@ -215,8 +218,8 @@
 
   const forget = () => { pointer = { x: -999, y: -999 }; };
   hero.addEventListener('pointerdown', event => {              // a tap has no hover, so it points at the spot for a moment
-    const box = hero.getBoundingClientRect();
-    pointer = { x: event.clientX - box.left, y: event.clientY - box.top };
+    const box = measure(hero);
+    pointer = { x: event.clientX / unit - box.left, y: event.clientY / unit - box.top };
   });
   hero.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') forget(); else setTimeout(forget, 1800); });
 
@@ -309,8 +312,8 @@
 
   // Hide behind the button or the e-mail address and peek over it, each time from another spot.
   function hide() {
-    const box = hero.getBoundingClientRect(), links = hero.querySelectorAll('.hero-actions a');
-    const r = links[Math.floor(Math.random() * links.length)].getBoundingClientRect();
+    const box = measure(hero), links = hero.querySelectorAll('.hero-actions a');
+    const r = measure(links[Math.floor(Math.random() * links.length)]);
     const isButton = r.height > 40, ledge = { y: r.top - box.top + (isButton ? 0 : 5) };
     const spot = () => r.left - box.left + 26 + Math.random() * (r.width - 52);
     const peeks = Array.from({ length: 3 }, () => [now(() => moveTo(FRONT, spot(), ledge)), sink(.35 + Math.random() * .25), rest(2100), sink(1.1), rest(450)]).flat();
@@ -359,7 +362,7 @@
       s.vx -= s.vx * drag * dt; s.vy += (.24 - s.vy * drag) * dt;
       s.x += s.vx * dt; s.y += s.vy * dt;
       const landed = s.y > groundY(clamp(s.x, 0, W)) - 5;
-      s.el.style.transform = `translate(${s.x - 7}px, ${s.y - 6}px) rotate(${Math.atan2(s.vy, s.vx) * 57.3 + 180}deg)`;
+      s.el.style.transform = `translate(${(s.x - 7) * unit}px, ${(s.y - 6) * unit}px) rotate(${Math.atan2(s.vy, s.vx) * 57.3 + 180}deg)`;
       if (landed) { setTimeout(() => { s.el.style.opacity = 0; }, 1600); setTimeout(() => s.el.remove(), 2600); }
       return !landed;
     });
@@ -407,7 +410,7 @@
     ready = true; applyWinter();
     let width = W;
     new ResizeObserver(() => {
-      if (hero.clientWidth === width && Math.abs(hero.clientHeight - H) < 1) return;
+      if (hero.clientWidth === width && Math.abs(hero.clientHeight - H * unit) < 1) return;
       width = hero.clientWidth; layout(); applyWinter();
     }).observe(hero);
   });
