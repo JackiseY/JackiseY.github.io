@@ -25,7 +25,7 @@
       function applyTheme(theme) {
         const dark = theme === 'dark';
         root.dataset.theme = theme;
-        themeMeta.content = dark ? '#141413' : '#ffffff';
+        themeMeta.content = dark ? '#111a29' : '#ffffff';
         toggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
         toggle.querySelector('use').setAttribute('href', dark ? '#i-sun' : '#i-moon');
         toggle.querySelector('.theme-label').textContent = dark ? 'Light' : 'Dark';
