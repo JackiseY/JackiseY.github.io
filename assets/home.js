@@ -39,23 +39,31 @@
   const lineY = (k, x) => H - 26 - (LINES - 1 - k) * gap() - profile(k, x - W / 2);
   const groundY = x => lineY(LINES - 1, x);
 
+  // One filled path per profile, far to near, so nearer hills cover whatever stands behind them.
+  const hills = Array.from({ length: LINES }, (_, k) => {
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('class', 'hill');
+    path.setAttribute('stroke-opacity', (.28 + .72 * k / (LINES - 1)).toFixed(2));
+    ridge.append(path);
+    return path;
+  });
+  let off = 0;                                                // top of the ridge drawing inside the hero
+
   function drawRidge() {
-    const h = ridge.clientHeight, off = H - h;
-    let out = '';
-    for (let k = 0; k < LINES; k++) {
+    const h = ridge.clientHeight;
+    off = H - h;
+    hills.forEach((path, k) => {
       let d = `M-5 ${h + 5}`;
       for (let x = -5; x <= W + 5; x += 4) d += `L${x} ${(lineY(k, x) - off).toFixed(1)}`;
-      out += `<path d="${d}V${h + 5}Z" stroke-opacity="${(.28 + .72 * k / (LINES - 1)).toFixed(2)}"/>`;
-    }
-    ridge.innerHTML = out;
+      path.setAttribute('d', `${d}V${h + 5}Z`);
+    });
   }
 
   // ---------- Snow ----------
   // A surface is an edge that holds snow: for each pixel column, where the edge is (top),
   // how deep snow may get there (cap) and how full it is now (fill, 0..1).
   let surfaces = [], flakes = [], dust = [], copy = null;
-  let winter = false;
-  try { winter = localStorage.getItem('winter') === 'on'; } catch (_) { /* Storage can be disabled. */ }
+  let winter = root.dataset.winter === 'on';
 
   function makeSurface(x0, top, depth) {
     const n = top.length;
@@ -188,8 +196,7 @@
   hero.addEventListener('pointermove', event => {
     if (!winter) return;
     const box = hero.getBoundingClientRect(), x = event.clientX - box.left, y = event.clientY - box.top;
-    const dx = x - me.x, dy = y - groundY(me.x) + 24, away = Math.hypot(dx, dy) || 1;
-    pupils.setAttribute('transform', `translate(${(dx / away * 3).toFixed(1)} ${(dy / away * 3).toFixed(1)})`);   // the crab watches the pointer
+    pointer = { x, y };
     for (const s of surfaces) {
       const c = Math.round(x - s.x0);
       for (let i = Math.max(0, c - 14); i < Math.min(s.top.length, c + 14); i++) {
@@ -203,65 +210,125 @@
     if (calm.matches) draw();
   });
 
-  // ---------- Crab: walks the front ridge, sometimes sinks behind it ----------
-  const crab = hero.querySelector('.crab');
-  const label = crab.querySelector('.reading span');
-  const pupils = crab.querySelector('.pupils');
-  const me = { x: 0, goal: 0, dig: 0, digGoal: 0, wait: 0, walked: true };
+  // ---------- Crab ----------
+  // It stands on one profile (k) and is drawn just behind it, so sinking hides it in the hill.
+  // On a ledge (the button or the e-mail address) a clip hides everything below the ledge.
+  const crab = ridge.querySelector('.crab'), body = crab.querySelector('.body'), pupils = crab.querySelector('.pupils');
+  const reading = ridge.querySelector('.reading'), label = reading.querySelector('text');
+  const clip = ridge.querySelector('#ledge rect');
+  ridge.append(reading);                                      // always on top of the hills
+  const SIZE = .38, TALL = 84 * SIZE, FRONT = LINES - 1;       // drawing units to pixels; feet are at y = 84
+  const me = { x: 0, k: FRONT, ledge: null, dig: 0, angle: 0, reading: false };
+  let pointer = { x: -999, y: -999 }, steps = [], scene = 0;
 
-  // Share of the outline above each row, so the label reports the true visible area.
-  const above = (() => {
-    const c = document.createElement('canvas'); c.width = 126; c.height = 86;
-    const g = c.getContext('2d');
-    g.fill(new Path2D(crab.querySelector('.reading path').getAttribute('d')));
-    const px = g.getImageData(0, 0, 126, 86).data, rows = [0];
-    for (let y = 0; y < 86; y++) {
-      let n = 0;
-      for (let x = 0; x < 126; x++) n += px[(y * 126 + x) * 4 + 3] > 127;
-      rows.push(rows[y] + n);
-    }
-    return rows.map(n => n / rows[86]);
+  // Points inside the outline, used to measure how much of the crab is really visible.
+  const points = (() => {
+    const c = document.createElement('canvas'), g = c.getContext('2d'), list = [];
+    const shape = new Path2D(reading.querySelector('path').getAttribute('d'));
+    for (let y = 2; y < 86; y += 4) for (let x = 2; x < 126; x += 4) if (g.isPointInPath(shape, x, y)) list.push([x - 60, y - 84]);
+    return list;
   })();
 
+  const hillSlope = x => Math.atan2(lineY(me.k, x + 9) - lineY(me.k, x - 9), 18);
+
   function placeCrab() {
-    const w = crab.offsetWidth, h = crab.offsetHeight;
-    crab.style.transform = `translate(${me.x - w / 2}px, ${groundY(me.x) - h + 1}px)`;
-    crab.style.setProperty('--dig', `${me.dig * h}px`);
-    crab.classList.toggle('is-hidden', me.dig > .3);
-    label.textContent = `crab, ${Math.round(above[Math.round((1 - me.dig) * 86)] * 100)}% visible`;
+    const y = (me.ledge ? me.ledge.y : lineY(me.k, me.x)) + me.dig * TALL + 1.5 - off;
+    const at = `translate(${me.x.toFixed(1)} ${y.toFixed(1)}) rotate(${(me.angle * 57.3).toFixed(1)}) scale(${SIZE}) translate(-60 -84)`;
+    body.setAttribute('transform', at);
+    const dx = pointer.x - me.x, dy = pointer.y - (y + off - 26), d = Math.hypot(dx, dy) || 1;
+    pupils.setAttribute('transform', `translate(${(dx / d * 3).toFixed(1)} ${(dy / d * 3).toFixed(1)})`);
+    reading.classList.toggle('is-on', me.reading);
+    if (me.reading) {
+      const sin = Math.sin(me.angle) * SIZE, cos = Math.cos(me.angle) * SIZE;
+      const seen = points.filter(([px, py]) => y + off + px * sin + py * cos < lineY(me.k, me.x + px * cos - py * sin)).length;
+      reading.setAttribute('transform', at);
+      label.textContent = `crab, ${Math.round(seen / points.length * 100)}% visible`;
+    }
   }
 
-  function moveCrab(dt, now) {
-    const left = me.goal - me.x;
-    const walking = Math.abs(left) > 1 && me.dig < .02;
-    crab.classList.toggle('is-walking', walking);
-    if (walking) me.x += Math.sign(left) * .6 * dt;
-    me.dig += (me.digGoal - me.dig) * Math.min(1, .06 * dt);
-    if (Math.abs(me.digGoal - me.dig) < .004) me.dig = me.digGoal;
-    if (!walking && now > me.wait) {                          // pick the next thing to do
-      if (me.digGoal) { me.digGoal = 0; me.wait = now + 3000; }
-      else if (me.walked) { me.digGoal = .42 + Math.random() * .16; me.wait = now + 6000; me.walked = false; }
-      else {
-        me.goal = clamp(me.x + (Math.random() * 2 - 1) * Math.min(W * .25, 260), 50, W - 80);
-        me.wait = now + 2500; me.walked = true;
-      }
-    }
+  // Put the crab somewhere else while it is out of sight.
+  function moveTo(k, x, ledge = null) {
+    me.k = k; me.x = x; me.ledge = ledge; me.angle = 0;
+    ridge.insertBefore(crab, ledge ? reading : hills[k]);
+    if (ledge) clip.setAttribute('height', ledge.y - off + 1000);
+    crab.setAttribute('clip-path', ledge ? 'url(#ledge)' : 'none');
+  }
+
+  // Steps return true when they are finished.
+  const walk = (x, pace = 1) => dt => {
+    const gap = x - me.x;
+    if (Math.abs(gap) < 1.5) return true;
+    me.x += Math.sign(gap) * Math.min(Math.abs(gap), pace * Math.cos(me.angle) * dt);
+  };
+  const sink = to => dt => {
+    me.dig += clamp(to - me.dig, -.045 * dt, .045 * dt);
+    return Math.abs(to - me.dig) < .001;
+  };
+  const rest = ms => { let left = ms; return dt => (left -= dt * 16.7) <= 0; };
+  const now = action => () => { action(); return true; };
+  // Peek over a ledge, but duck as soon as the pointer comes close.
+  const watch = ms => { let left = ms; return dt => (left -= dt * 16.7) <= 0 || Math.hypot(pointer.x - me.x, pointer.y - me.ledge.y) < 70; };
+
+  const stroll = () => {
+    const far = Math.min(W * .32, 420), dir = me.x < W * .25 ? 1 : me.x > W * .75 ? -1 : Math.random() < .5 ? -1 : 1;
+    return [walk(clamp(me.x + dir * (far * .5 + Math.random() * far * .5), 40, W - 40)), rest(500)];
+  };
+
+  // Slip behind the front hill, come out at the foot of a mountain, climb it, look around, and come down.
+  function climb() {
+    const narrow = W < 760 ? .5 : 1;
+    const near = peaks.map(([px, height, width, depth]) => ({ x: W / 2 + px * narrow, height, width: width * narrow, k: depth + 1 }))
+      .filter(p => p.x > 50 && p.x < W - 50 && p.height > 50);
+    const peak = near[Math.floor(Math.random() * near.length)], side = peak.x > W / 2 ? -1 : 1;
+    const foot = clamp(peak.x + side * peak.width * .95, 40, W - 40);
+    let top = peak.x;                                         // the highest point of this profile near the peak
+    for (let x = peak.x - 50; x <= peak.x + 50; x += 4) if (lineY(peak.k, x) < lineY(peak.k, top)) top = x;
+    return [sink(1.1), now(() => moveTo(peak.k, foot)), sink(0), walk(top, .8), now(() => crab.classList.add('is-waving')), rest(2200),
+      now(() => crab.classList.remove('is-waving')), walk(foot, 1.1), sink(1.1), now(() => moveTo(FRONT, foot)), sink(0), rest(300)];
+  }
+
+  // Hide behind the button or the e-mail address and peek over it, each time from another spot.
+  function hide() {
+    const box = hero.getBoundingClientRect(), links = hero.querySelectorAll('.hero-actions a');
+    const r = links[Math.floor(Math.random() * links.length)].getBoundingClientRect();
+    const isButton = r.height > 40, ledge = { y: r.top - box.top + (isButton ? 0 : 5) };
+    const spot = () => r.left - box.left + 26 + Math.random() * (r.width - 52);
+    const peeks = Array.from({ length: 3 }, () => [now(() => moveTo(FRONT, spot(), ledge)), sink(.5), watch(1900), sink(1.1), rest(450)]).flat();
+    const back = clamp(r.left - box.left + r.width / 2, 40, W - 40);
+    return [sink(1.1), ...peeks, now(() => moveTo(FRONT, back)), sink(0), rest(300)];
+  }
+
+  const half = () => [sink(.5), now(() => { me.reading = true; }), rest(4200), now(() => { me.reading = false; }), sink(0), rest(300)];
+  const story = [stroll, climb, stroll, hide, stroll, half, stroll];
+
+  function moveCrab(dt) {
+    if (!steps.length) steps = story[scene++ % story.length]();
+    const before = me.x;
+    if (steps[0](dt)) steps.shift();
+    const slope = me.ledge ? 0 : clamp(hillSlope(me.x), -.75, .75);
+    me.angle += (slope - me.angle) * Math.min(1, .14 * dt);
+    crab.classList.toggle('is-walking', Math.abs(me.x - before) > .05 && Math.abs(me.x - before) < 20);
     placeCrab();
   }
 
   // ---------- Shuttlecock: quadratic drag gives the steep drop a real one has ----------
   let shuttles = [];
-  crab.querySelector('button').addEventListener('click', () => {
-    me.digGoal = 0; me.goal = me.x; me.wait = performance.now() + 2500;
-    if (calm.matches) { me.dig = 0; placeCrab(); return; }
-    crab.classList.remove('is-hitting'); void crab.offsetWidth; crab.classList.add('is-hitting');
+  function strike() {
+    if (calm.matches) return;
+    me.reading = false;
+    crab.classList.remove('is-hitting'); void body.getBoundingClientRect(); crab.classList.add('is-hitting');
+    setTimeout(() => crab.classList.remove('is-hitting'), 700);
+    if (!me.ledge) steps = [sink(0), rest(700), ...(me.k === FRONT ? [] : [sink(1.1), now(() => moveTo(FRONT, me.x)), sink(0)])];
     const el = document.createElement('div');
     el.className = 'shuttle';
     el.innerHTML = '<svg viewBox="0 0 30 24"><path d="M9 7 29 1V23L9 17ZM10 10 28 7.500M10 14 28 16.500" fill="var(--page)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 6.500V17.500H7A5.500 5.500 0 0 1 7 6.500Z" fill="currentColor"/></svg>';
     hero.querySelector('.scene').append(el);
     const dir = me.x > W / 2 ? -1 : 1;
-    shuttles.push({ el, x: me.x + 14, y: groundY(me.x) - 28, vx: dir * (9 + Math.random() * 4), vy: -11 - Math.random() * 3 });
-  });
+    const y = me.ledge ? me.ledge.y : lineY(me.k, me.x);
+    shuttles.push({ el, x: me.x + 14, y: y - 30, vx: dir * (9 + Math.random() * 4), vy: -11 - Math.random() * 3 });
+  }
+  crab.addEventListener('click', strike);
+  crab.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); strike(); } });
 
   function moveShuttles(dt) {
     shuttles = shuttles.filter(s => {
@@ -280,7 +347,7 @@
   function tick(now) {
     const dt = Math.min(3, (now - last) / 16.7); last = now;
     moveSnow(dt); draw();
-    moveCrab(dt, now); moveShuttles(dt);
+    moveCrab(dt); moveShuttles(dt);
     frame = requestAnimationFrame(tick);
   }
   function run() {
@@ -294,32 +361,30 @@
   const seen = new IntersectionObserver(list => list.forEach(e => e.target.classList.toggle('is-seen', e.isIntersecting)), { threshold: .4 });
   document.querySelectorAll('.figure').forEach(f => seen.observe(f));
 
-  const winterToggle = document.querySelector('.snow-toggle');
   function applyWinter() {
-    winterToggle.setAttribute('aria-pressed', winter);
-    canvas.hidden = crab.hidden = !winter;
-    if (!winter) { shuttles.forEach(s => s.el.remove()); shuttles = []; }
-    else if (calm.matches) me.dig = .45;                      // the still picture shows the idea too
-    else { me.dig = 1; me.digGoal = 0; me.walked = true; me.wait = performance.now() + 4500; }   // climb out from behind the ridge
-    if (winter) placeCrab();
+    winter = root.dataset.winter === 'on';
+    canvas.hidden = !winter;
+    crab.toggleAttribute('hidden', !winter);
+    reading.toggleAttribute('hidden', !winter);
+    shuttles.forEach(s => s.el.remove()); shuttles = [];
+    me.reading = calm.matches; scene = 0;
+    crab.classList.remove('is-waving', 'is-hitting');
+    moveTo(FRONT, W < 760 ? W * .62 : W / 2 + 200);
+    me.dig = calm.matches ? .45 : 1.1;                         // the still picture shows the idea too
+    steps = [sink(0)];                                        // climb out from behind the hill
+    placeCrab();
     draw(); run();
   }
-  winterToggle.addEventListener('click', () => {
-    winter = !winter;
-    applyWinter();
-    try { localStorage.setItem('winter', winter ? 'on' : 'off'); } catch (_) { /* Storage can be disabled. */ }
-  });
+  document.addEventListener('winterchange', applyWinter);
   new MutationObserver(draw).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 
   document.fonts.load('72px Newsreader').finally(() => {
     layout();
-    me.x = me.goal = W < 760 ? W * .62 : W / 2 + 200;
     ready = true; applyWinter();
     let width = W;
     new ResizeObserver(() => {
       if (hero.clientWidth === width && Math.abs(hero.clientHeight - H) < 1) return;
-      me.x = me.goal = clamp(me.x * hero.clientWidth / width, 50, hero.clientWidth - 80);
-      width = hero.clientWidth; layout(); placeCrab();
+      width = hero.clientWidth; layout(); applyWinter();
     }).observe(hero);
   });
 })();
