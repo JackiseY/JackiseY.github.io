@@ -188,6 +188,8 @@
   hero.addEventListener('pointermove', event => {
     if (!winter) return;
     const box = hero.getBoundingClientRect(), x = event.clientX - box.left, y = event.clientY - box.top;
+    const dx = x - me.x, dy = y - groundY(me.x) + 24, away = Math.hypot(dx, dy) || 1;
+    pupils.setAttribute('transform', `translate(${(dx / away * 3).toFixed(1)} ${(dy / away * 3).toFixed(1)})`);   // the crab watches the pointer
     for (const s of surfaces) {
       const c = Math.round(x - s.x0);
       for (let i = Math.max(0, c - 14); i < Math.min(s.top.length, c + 14); i++) {
@@ -204,6 +206,7 @@
   // ---------- Crab: walks the front ridge, sometimes sinks behind it ----------
   const crab = hero.querySelector('.crab');
   const label = crab.querySelector('.reading span');
+  const pupils = crab.querySelector('.pupils');
   const me = { x: 0, goal: 0, dig: 0, digGoal: 0, wait: 0, walked: true };
 
   // Share of the outline above each row, so the label reports the true visible area.
