@@ -1,0 +1,28 @@
+Copyright (c) 2026-2027 Jingbo Yue. All rights reserved.
+
+This repository holds the personal academic website at https://jingboyue.com.
+It is public so that people can read it. It is not open-source software, and no
+license to use it is granted.
+
+You may
+- visit the website, and view this repository on GitHub;
+- link to either of them;
+- quote short passages with credit and a link.
+
+Without written permission you may not
+- copy, adapt, redistribute or redeploy the website or a substantial part of it;
+- use its code, page design, seal, illustrations, text, photographs, or research
+  and project material in another website, template, publication or product.
+
+Nothing here limits rights that GitHub's Terms of Service give to GitHub users,
+or rights that the law gives to everyone.
+
+Exceptions
+- assets/projects/leafspec/compare_leaves.py is under the MIT License in the same
+  folder.
+- The DM Sans and Newsreader fonts are under the SIL Open Font License in
+  assets/fonts/.
+- Third-party icons and logos belong to their owners and keep their own terms.
+- Paper figures are shared with the co-authors, and publishers' terms may apply.
+
+To ask for permission: jyue.scholar@gmail.com
