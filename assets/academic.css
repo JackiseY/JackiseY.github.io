@@ -144,11 +144,11 @@ body > header { position: sticky; z-index: 5; top: 0; background: var(--page); f
 :is(.crab, .court) .leg { transform-box: fill-box; transform-origin: 50% 0; }
 .crab .arm { transform-origin: 88px 50px; }
 .eyes { transform-box: fill-box; transform-origin: center; }
-.reading { color: var(--accent); opacity: 0; transition: opacity .4s; pointer-events: none; }
-.reading.is-on { opacity: 1; }
-.reading :is(rect, path) { fill: none; stroke: currentColor; stroke-width: 2.6; }
-.reading path { stroke-dasharray: 5 5; }
-.reading text { fill: currentColor; stroke: var(--page); stroke-width: 9px; paint-order: stroke; font: 33px 'DM Sans', sans-serif; }
+.ridge .reading { color: var(--accent); opacity: 0; transition: opacity .4s; pointer-events: none; }
+.ridge .reading.is-on { opacity: 1; }
+.ridge .reading :is(rect, path) { fill: none; stroke: currentColor; stroke-width: 2.6; }
+.ridge .reading path { stroke-dasharray: 5 5; }
+.ridge .reading text { fill: currentColor; stroke: var(--page); stroke-width: 9px; paint-order: stroke; font: 33px 'DM Sans', sans-serif; }
 .shuttle { left: 0; top: 0; width: 15px; color: var(--ink); pointer-events: none; transition: opacity .8s; }
 .shuttle svg { display: block; width: 100%; }
 @media (prefers-reduced-motion: no-preference) {
