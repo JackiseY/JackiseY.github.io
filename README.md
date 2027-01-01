@@ -60,9 +60,11 @@ The site is plain HTML, CSS and JavaScript on GitHub Pages, written for this sit
 
 **© 2026–2027 Jingbo Yue. All rights reserved.** See [LICENSE](LICENSE).
 
-This is a personal website, not a template. You are welcome to visit it, read how it works and link to it. Please do not copy, adapt or redeploy it. That covers the code, the page design, the seal, the crabs and other illustrations, the text, the photographs, and the research and project material.
+You are welcome to explore the code, try the demos, link to the site and quote short passages of my writing with credit and a link.
 
-If you would like to use something, write to [jyue.scholar@gmail.com](mailto:jyue.scholar@gmail.com) and ask first.
+Please ask for written permission before reusing my original work, even if you plan to give credit. This includes individual crab illustrations, badminton animations, mountain and contour drawings, research visualizations, and the original graphic elements I added to the seal. The same terms apply to adapting the site or its protected elements into a personal, academic, institutional or commercial template.
+
+The [full terms](LICENSE) preserve the rights granted by GitHub and applicable law, including fair use. For permission, contact [jyue.scholar@gmail.com](mailto:jyue.scholar@gmail.com).
 
 Some parts belong to others or have their own terms:
 

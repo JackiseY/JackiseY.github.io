@@ -1,21 +1,35 @@
 Copyright (c) 2026-2027 Jingbo Yue. All rights reserved.
 
-This repository holds the personal academic website at https://jingboyue.com.
-It is public so that people can read it. It is not open-source software, and no
-license to use it is granted.
+This repository contains the personal academic website at https://jingboyue.com.
+It is public for viewing. No open-source license applies to the site as a whole.
 
-You may
-- visit the website, and view this repository on GitHub;
-- link to either of them;
-- quote short passages with credit and a link.
+Permitted uses
+- Visit the website, interact with its demonstrations and view the repository.
+- Link to the website or the repository.
+- Quote short passages of my text with credit and a link to the source.
 
-Without written permission you may not
-- copy, adapt, redistribute or redeploy the website or a substantial part of it;
-- use its code, page design, seal, illustrations, text, photographs, or research
-  and project material in another website, template, publication or product.
+Original artwork and interactive experiences
+Jingbo Yue reserves all rights in the original work he authored for this site,
+including the crab character designs, badminton animations, mountain and
+contour illustrations, research visualizations, and the creative selection
+and arrangement of these elements. For the personal seal, this notice covers
+only the original graphic elements added to the historical calligraphy.
 
-Nothing here limits rights that GitHub's Terms of Service give to GitHub users,
-or rights that the law gives to everyone.
+Reuse and templates
+Except as permitted here, you need prior written permission to copy, adapt,
+redistribute or redeploy the site or any of its protected elements, including
+individual illustrations, animations, code, text, photographs, and research
+or project materials.
+
+This includes using those elements in another website, template, publication
+or product for personal, academic, institutional or commercial purposes.
+Giving credit, changing the name or colors, or using only one protected
+element does not by itself grant permission.
+
+Nothing here limits rights granted by GitHub's Terms of Service, applicable
+law (including fair use), or separate licenses for specific materials.
+This notice does not claim exclusive rights to ideas, research methods,
+general page layouts or third-party materials.
 
 Exceptions
 - assets/projects/leafspec/compare_leaves.py is under the MIT License in the same
@@ -25,4 +39,4 @@ Exceptions
 - Third-party icons and logos belong to their owners and keep their own terms.
 - Paper figures are shared with the co-authors, and publishers' terms may apply.
 
-To ask for permission: jyue.scholar@gmail.com
+For permission, contact jyue.scholar@gmail.com.
