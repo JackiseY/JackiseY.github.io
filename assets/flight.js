@@ -1,3 +1,4 @@
+/* (c) 2026-2027 Jingbo Yue. All rights reserved. https://jingboyue.com */
 // Shuttle flight (gravity plus quadratic drag, terminal speed 6.8 m/s) and the small estimator behind the footer demo.
 // Everything is in metres and seconds; a path has one sample every 1/60 s.
 const flight = (() => {

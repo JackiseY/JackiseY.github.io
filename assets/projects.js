@@ -1,3 +1,4 @@
+/* (c) 2026-2027 Jingbo Yue. All rights reserved. https://jingboyue.com */
 // The preview opens the animation. Only the full-demo link starts the video.
 (() => {
   const player = document.getElementById('joystick-player');

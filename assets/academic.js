@@ -1,3 +1,4 @@
+/* (c) 2026-2027 Jingbo Yue. All rights reserved. https://jingboyue.com */
 (() => {
   // Keep earlier section links working when readers open a saved URL.
   const aliases = new Map([

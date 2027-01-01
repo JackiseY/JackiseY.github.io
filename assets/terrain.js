@@ -1,3 +1,4 @@
+/* (c) 2026-2027 Jingbo Yue. All rights reserved. https://jingboyue.com */
 // Mountains shared by two drawings: the ridgeline on the homepage and the contour map in every footer.
 // [offset from the page centre, height, half width, depth]. Low behind the text, high in the margins.
 const peaks = [[-1180, 250, 250, 3], [-860, 190, 190, 6], [-640, 120, 150, 8], [-300, 34, 170, 5], [90, 72, 190, 3], [330, 58, 150, 7], [640, 135, 160, 7], [890, 235, 210, 4], [1230, 210, 260, 6]];

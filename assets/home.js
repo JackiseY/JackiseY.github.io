@@ -1,3 +1,4 @@
+/* (c) 2026-2027 Jingbo Yue. All rights reserved. https://jingboyue.com */
 // The ridgeline under the introduction (peaks come from terrain.js) and an optional winter mode
 // (snow that settles on the name, and one small crab) behind the snowflake button.
 (() => {

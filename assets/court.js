@@ -1,3 +1,4 @@
+/* (c) 2026-2027 Jingbo Yue. All rights reserved. https://jingboyue.com */
 // Footer court, shown in winter mode: two crabs play badminton on a court drawn to scale (30 px per metre).
 // Click a crab to annoy it. Drag the net up to confuse them both. The buttons beside the court run three
 // short demos of the research questions on the homepage; the flight and the estimates come from flight.js.
