@@ -14,15 +14,16 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --page: #111a29; --tint: #162134; --line: #293850;
-  --ink: #edf2f8; --body: #c3cedc; --muted: #93a2b7; --accent: #9ac4e6;
+  --ink: #edf2f8; --body: #cbd0d7; --muted: #9aa4b2; --accent: #9ac4e6;
   --ridge: #6684a3; --snow: #e4edf6; --cap: #86aecf; --warm: #ee8265; --rival: #6fa9d6; --seal: #c4432d; --gold: #ecce8e;
   --soft: #22334b; --solid: #3a5674;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: 5.5rem; }
-/* Wide windows enlarge the whole page together: every layout size is in rem, so the text and the drawings keep their proportions. */
-@media screen and (min-width: 1520px) { html { font-size: min(100vw / 95, 150%); } }
+/* Large windows enlarge the whole page together: every layout size is in rem, so the text and the drawings keep their proportions.
+   70rem is the height of the homepage down to the Publications heading, so that heading just shows at the bottom of a tall screen. */
+@media screen and (min-width: 1520px) { html { font-size: min(100vw / 95, clamp(112.5%, 100vh / 70, 150%)); } }
 body { margin: 0; overflow-x: clip; background: var(--page); color: var(--body); font: 1.0625rem/1.7 'DM Sans', system-ui, sans-serif; }
 ::selection { background: var(--solid); color: var(--ink); }
 [hidden] { display: none !important; }
@@ -114,10 +115,10 @@ body > header { position: sticky; z-index: 5; top: 0; background: var(--page); f
 .snow { inset: 0; width: 100%; height: 100%; }
 .ridge { bottom: 0; left: 0; width: 100%; height: 18.75rem; }
 .ridge .hill { fill: var(--page); stroke: var(--ridge); stroke-width: 1; stroke-linejoin: round; }
-.hero h1 { font-size: clamp(2.9rem, 5.4vw, 4.5rem); line-height: 1.06; letter-spacing: -.028em; }
+.hero h1 { font-size: clamp(2.8rem, 5vw, 4.125rem); line-height: 1.06; letter-spacing: -.028em; }
 .hero h1 span { display: inline-block; }
-.hero-role { margin: .7rem 0 0; color: var(--ink); font: clamp(1.15rem, 1.8vw, 1.4rem)/1.4 var(--serif); }
-.topics { display: flex; flex-wrap: wrap; gap: .2rem 0; margin: .4rem 0 1.25rem; padding: 0; list-style: none; color: var(--accent); font-weight: 500; }
+.hero-role { margin: .7rem 0 0; color: var(--ink); font: clamp(1.15rem, 1.8vw, 1.47rem)/1.4 var(--serif); }
+.topics { display: flex; flex-wrap: wrap; gap: .2rem 0; margin: .4rem 0 1.25rem; padding: 0; list-style: none; color: var(--accent); font-size: 1.09rem; font-weight: 500; }
 .topics a { color: inherit; text-decoration: none; }
 .topics a:hover { color: var(--ink); }
 .topics li + li { margin-left: .9rem; padding-left: .9rem; background: linear-gradient(var(--ridge), var(--ridge)) 0 55% / 1px .95em no-repeat; }
@@ -225,6 +226,8 @@ body > header { position: sticky; z-index: 5; top: 0; background: var(--page); f
 .research-lines article { display: grid; grid-template-columns: 16.875rem minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.4rem); align-items: center; }
 .research-lines article + article { margin-top: 2.2rem; padding-top: 2.2rem; border-top: 1px solid var(--line); }
 .research-lines br { display: none; }
+.research-lines article { scroll-margin-top: 1.5rem; }
+.research-lines article:first-child { scroll-margin-top: 7.5rem; }   /* keeps the section title in view */
 .research-lines p { max-width: 42rem; margin: .6rem 0 0; }
 .figure { display: block; width: 100%; height: auto; overflow: visible; }
 .figure :is(path, circle) { stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
@@ -364,6 +367,8 @@ body > header { position: sticky; z-index: 5; top: 0; background: var(--page); f
   .hero { --scene: 7.375rem; grid-template: auto / minmax(0, 1fr); padding-top: 1.4rem; }
   .ridge { height: 12.5rem; }
   .hero h1 { font-size: clamp(2.3rem, 11vw, 3.4rem); }
+  .hero-role > span { display: block; }
+  .hero-role > .dot { display: none; }
   .topics { margin-bottom: 1.3rem; font-size: .97rem; }
   .topics li + li { margin-left: .6rem; padding-left: .6rem; }
   .photo-frame { grid-area: auto; display: grid; grid-template-columns: 40% minmax(0, 1fr); gap: 1.2rem; align-items: end; margin: 0 0 1.4rem; }
