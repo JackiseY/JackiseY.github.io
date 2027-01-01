@@ -48,6 +48,7 @@
     return path;
   });
   let off = 0;                                                // top of the ridge drawing inside the hero
+  let cover = [];                                             // cover[k][x]: the highest edge of profile k and everything in front of it
 
   function drawRidge() {
     const h = ridge.clientHeight;
@@ -57,6 +58,8 @@
       for (let x = -5; x <= W + 5; x += 4) d += `L${x} ${(lineY(k, x) - off).toFixed(1)}`;
       path.setAttribute('d', `${d}V${h + 5}Z`);
     });
+    cover = [];
+    for (let k = LINES - 1; k >= 0; k--) cover[k] = Float32Array.from({ length: Math.ceil(W) + 1 }, (_, x) => Math.min(lineY(k, x), k < LINES - 1 ? cover[k + 1][x] : Infinity));
   }
 
   // ---------- Snow ----------
@@ -210,16 +213,23 @@
     if (calm.matches) draw();
   });
 
+  const forget = () => { pointer = { x: -999, y: -999 }; };
+  hero.addEventListener('pointerdown', event => {              // a tap has no hover, so it points at the spot for a moment
+    const box = hero.getBoundingClientRect();
+    pointer = { x: event.clientX - box.left, y: event.clientY - box.top };
+  });
+  hero.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') forget(); else setTimeout(forget, 1800); });
+
   // ---------- Crab ----------
   // It stands on one profile (k) and is drawn just behind it, so sinking hides it in the hill.
   // On a ledge (the button or the e-mail address) a clip hides everything below the ledge.
   const crab = ridge.querySelector('.crab'), body = crab.querySelector('.body'), pupils = crab.querySelector('.pupils');
-  const reading = ridge.querySelector('.reading'), label = reading.querySelector('text');
+  const reading = ridge.querySelector('.reading'), label = reading.querySelector('.label'), words = label.querySelector('text'), plate = label.querySelector('rect');
   const clip = ridge.querySelector('#ledge rect');
   ridge.append(reading);                                      // always on top of the hills
   const SIZE = .38, TALL = 84 * SIZE, FRONT = LINES - 1;       // drawing units to pixels; feet are at y = 84
-  const me = { x: 0, k: FRONT, ledge: null, dig: 0, angle: 0, reading: false };
-  let pointer = { x: -999, y: -999 }, steps = [], scene = 0;
+  const me = { x: 0, k: FRONT, ledge: null, dig: 0, angle: 0, seen: 1, partly: 0, held: false };
+  let pointer = { x: -999, y: -999 }, steps = [], scene = 0, playing = 0;
 
   // Points inside the outline, used to measure how much of the crab is really visible.
   const points = (() => {
@@ -237,13 +247,25 @@
     body.setAttribute('transform', at);
     const dx = pointer.x - me.x, dy = pointer.y - (y + off - 26), d = Math.hypot(dx, dy) || 1;
     pupils.setAttribute('transform', `translate(${(dx / d * 3).toFixed(1)} ${(dy / d * 3).toFixed(1)})`);
-    reading.classList.toggle('is-on', me.reading);
-    if (me.reading) {
-      const sin = Math.sin(me.angle) * SIZE, cos = Math.cos(me.angle) * SIZE;
-      const seen = points.filter(([px, py]) => y + off + px * sin + py * cos < lineY(me.k, me.x + px * cos - py * sin)).length;
-      reading.setAttribute('transform', at);
-      label.textContent = `crab, ${Math.round(seen / points.length * 100)}% visible`;
-    }
+
+    // Measure how much of it is visible. Show the box on hover or focus, and whenever it is partly hidden.
+    const sin = Math.sin(me.angle) * SIZE, cos = Math.cos(me.angle) * SIZE;
+    const edge = x => me.ledge ? me.ledge.y : cover[me.k][clamp(Math.round(x), 0, cover[me.k].length - 1)];
+    me.seen = points.filter(([px, py]) => y + off + px * sin + py * cos < edge(me.x + px * cos - py * sin)).length / points.length;
+    me.held = me.seen > .1 && Math.abs(dx) < 30 && Math.abs(dy - 8) < 22 && !(me.ledge && pointer.y > me.ledge.y);
+    hero.classList.toggle('on-crab', me.held);
+    const on = me.seen > .1 && (me.held || me.partly > 280 || calm.matches || crab.matches(':focus-visible'));
+    reading.classList.toggle('is-on', on);
+    if (!on) return;
+    reading.classList.toggle('is-partly', me.seen < .9 && !me.ledge);
+    reading.setAttribute('transform', at);
+    for (const box of reading.querySelectorAll('.lock > rect')) box.setAttribute('height', me.ledge ? 88 - me.dig * 84 : 100);   // ends at the ledge
+    words.textContent = `crab, ${Math.round(me.seen * 100)}% visible`;
+    const wide = words.getComputedTextLength() + 22;
+    plate.setAttribute('width', wide);
+    // The label sits on the box, or beside it on a ledge so that it never covers the text above. It stays on the page.
+    const fits = me.x + (me.ledge ? 142 - 60 + wide : wide) * SIZE < W;
+    label.setAttribute('transform', me.ledge ? `translate(${fits ? 142 : -16 - wide} ${74 - me.dig * 84})` : `translate(${fits ? -12 : 138 - wide} -8)`);
   }
 
   // Put the crab somewhere else while it is out of sight.
@@ -266,8 +288,6 @@
   };
   const rest = ms => { let left = ms; return dt => (left -= dt * 16.7) <= 0; };
   const now = action => () => { action(); return true; };
-  // Peek over a ledge, but duck as soon as the pointer comes close.
-  const watch = ms => { let left = ms; return dt => (left -= dt * 16.7) <= 0 || Math.hypot(pointer.x - me.x, pointer.y - me.ledge.y) < 70; };
 
   const stroll = () => {
     const far = Math.min(W * .32, 420), dir = me.x < W * .25 ? 1 : me.x > W * .75 ? -1 : Math.random() < .5 ? -1 : 1;
@@ -293,18 +313,20 @@
     const r = links[Math.floor(Math.random() * links.length)].getBoundingClientRect();
     const isButton = r.height > 40, ledge = { y: r.top - box.top + (isButton ? 0 : 5) };
     const spot = () => r.left - box.left + 26 + Math.random() * (r.width - 52);
-    const peeks = Array.from({ length: 3 }, () => [now(() => moveTo(FRONT, spot(), ledge)), sink(.5), watch(1900), sink(1.1), rest(450)]).flat();
+    const peeks = Array.from({ length: 3 }, () => [now(() => moveTo(FRONT, spot(), ledge)), sink(.35 + Math.random() * .25), rest(2100), sink(1.1), rest(450)]).flat();
     const back = clamp(r.left - box.left + r.width / 2, 40, W - 40);
     return [sink(1.1), ...peeks, now(() => moveTo(FRONT, back)), sink(0), rest(300)];
   }
 
-  const half = () => [sink(.5), now(() => { me.reading = true; }), rest(4200), now(() => { me.reading = false; }), sink(0), rest(300)];
+  const half = () => [sink(.3 + Math.random() * .4), rest(4200), sink(0), rest(300)];
   const story = [stroll, climb, stroll, hide, stroll, half, stroll];
 
   function moveCrab(dt) {
     if (!steps.length) steps = story[scene++ % story.length]();
     const before = me.x;
-    if (steps[0](dt)) steps.shift();
+    playing -= dt * 16.7;
+    if (!me.held || playing > 0) { if (steps[0](dt)) steps.shift(); }   // it waits while the pointer is on it
+    me.partly = me.seen < .82 && me.seen > .1 ? me.partly + dt * 16.7 : 0;
     const slope = me.ledge ? 0 : clamp(hillSlope(me.x), -.75, .75);
     me.angle += (slope - me.angle) * Math.min(1, .14 * dt);
     crab.classList.toggle('is-walking', Math.abs(me.x - before) > .05 && Math.abs(me.x - before) < 20);
@@ -315,10 +337,9 @@
   let shuttles = [];
   function strike() {
     if (calm.matches) return;
-    me.reading = false;
     crab.classList.remove('is-hitting'); void body.getBoundingClientRect(); crab.classList.add('is-hitting');
     setTimeout(() => crab.classList.remove('is-hitting'), 700);
-    if (!me.ledge) steps = [sink(0), rest(700), ...(me.k === FRONT ? [] : [sink(1.1), now(() => moveTo(FRONT, me.x)), sink(0)])];
+    if (!me.ledge && me.k === FRONT) { steps = [sink(0), rest(700)]; playing = 600; }   // jumps out of the hill to hit
     const el = document.createElement('div');
     el.className = 'shuttle';
     el.innerHTML = '<svg viewBox="0 0 30 24"><path d="M9 7 29 1V23L9 17ZM10 10 28 7.500M10 14 28 16.500" fill="var(--page)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 6.500V17.500H7A5.500 5.500 0 0 1 7 6.500Z" fill="currentColor"/></svg>';
@@ -327,7 +348,9 @@
     const y = me.ledge ? me.ledge.y : lineY(me.k, me.x);
     shuttles.push({ el, x: me.x + 14, y: y - 30, vx: dir * (9 + Math.random() * 4), vy: -11 - Math.random() * 3 });
   }
-  crab.addEventListener('click', strike);
+  crab.addEventListener('pointerdown', event => event.preventDefault());   // a click should not leave a focus frame behind
+  // Listens on the hero, because the introduction lies over the crab when it peeks over a link.
+  hero.addEventListener('click', event => { if (crab.contains(event.target) || (me.held && !event.target.closest('a, button'))) strike(); });
   crab.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); strike(); } });
 
   function moveShuttles(dt) {
@@ -364,10 +387,11 @@
   function applyWinter() {
     winter = root.dataset.winter === 'on';
     canvas.hidden = !winter;
+    me.held = false; hero.classList.remove('on-crab');
     crab.toggleAttribute('hidden', !winter);
     reading.toggleAttribute('hidden', !winter);
     shuttles.forEach(s => s.el.remove()); shuttles = [];
-    me.reading = calm.matches; scene = 0;
+    me.partly = 0; scene = 0;
     crab.classList.remove('is-waving', 'is-hitting');
     moveTo(FRONT, W < 760 ? W * .62 : W / 2 + 200);
     me.dig = calm.matches ? .45 : 1.1;                         // the still picture shows the idea too

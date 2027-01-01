@@ -84,6 +84,17 @@ body > header { position: sticky; z-index: 5; top: 0; background: var(--page); f
   @keyframes travel { to { offset-distance: 100%; } }
 }
 .future-entry .icon { width: 24px; height: 24px; margin-top: .1rem; color: var(--accent); stroke-width: 1.5; }
+.i-faith { stroke-width: 2.2; }
+@media (prefers-reduced-motion: no-preference) {
+  .i-faith path { stroke-dasharray: 1; }
+  details[open] > :is(.dropdown-body, .future-entry) .i-faith path { animation: trace .7s .15s ease-out backwards; }
+  details[open] > :is(.dropdown-body, .future-entry) .i-faith path + path { animation-delay: .7s; }
+  .i-birdie { transform-origin: 50% 85%; animation: sway 3.600s infinite alternate ease-in-out; }
+  .i-music .note { animation: bob 1.800s infinite alternate ease-in-out; }
+  @keyframes trace { from { stroke-dashoffset: 1; } }
+  @keyframes sway { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+  @keyframes bob { from { transform: translateY(.8px); } to { transform: translateY(-1.400px) rotate(3deg); } }
+}
 .future-entry b { color: var(--ink); font: 1.18rem/1.3 var(--serif); }
 .future-entry :is(p, blockquote, cite) { display: block; margin: .25rem 0 0; font-size: .94rem; line-height: 1.55; }
 .future-entry .motto { color: var(--ink); font: 1.06rem/1.6 var(--serif); }
@@ -137,18 +148,24 @@ body > header { position: sticky; z-index: 5; top: 0; background: var(--page); f
 .ridge .hill { pointer-events: none; }
 .target { fill: transparent; }
 .crab { color: var(--warm); cursor: pointer; }
+.on-crab { cursor: pointer; }
 .crab:focus-visible { outline: none; }
-.crab:focus-visible .target { stroke: var(--accent); stroke-width: 5; }
 .crab .racket { opacity: 0; transition: opacity .2s; }
 .is-hitting .racket { opacity: 1; }
 :is(.crab, .court) .leg { transform-box: fill-box; transform-origin: 50% 0; }
 .crab .arm { transform-origin: 88px 50px; }
 .eyes { transform-box: fill-box; transform-origin: center; }
-.ridge .reading { color: var(--accent); opacity: 0; transition: opacity .4s; pointer-events: none; }
+/* The detection box: drawn like the output of a detector, with a dashed outline where the hill hides the crab */
+.ridge .reading { opacity: 0; transition: opacity .18s; pointer-events: none; }
 .ridge .reading.is-on { opacity: 1; }
-.ridge .reading :is(rect, path) { fill: none; stroke: currentColor; stroke-width: 2.6; }
-.ridge .reading path { stroke-dasharray: 5 5; }
-.ridge .reading text { fill: currentColor; stroke: var(--page); stroke-width: 9px; paint-order: stroke; font: 33px 'DM Sans', sans-serif; }
+.reading > path { fill: none; stroke: var(--accent); stroke-width: 3; stroke-dasharray: 6 6; opacity: 0; }
+.reading.is-partly > path { opacity: 1; }
+.reading .halo { fill: none; stroke: var(--page); stroke-width: 13; }
+.reading .frame { fill: color-mix(in srgb, var(--accent) 9%, transparent); stroke: var(--accent); stroke-width: 6; }
+.reading .label rect { fill: var(--accent); }
+.reading .label text { fill: var(--page); font: 600 35px 'DM Sans', sans-serif; font-variant-numeric: tabular-nums; }
+.reading .lock { transform-box: fill-box; transform-origin: center; transform: scale(1.16); transition: transform .22s cubic-bezier(.2, .8, .2, 1); }
+.reading.is-on .lock { transform: none; }
 .shuttle { left: 0; top: 0; width: 15px; color: var(--ink); pointer-events: none; transition: opacity .8s; }
 .shuttle svg { display: block; width: 100%; }
 @media (prefers-reduced-motion: no-preference) {
@@ -406,21 +423,27 @@ pre { overflow-x: auto; margin: .8rem 0 1.8rem; padding: 1.1rem 1.2rem; border-r
 #cv .cv-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .1rem 1.5rem; margin-top: 1.5rem; }
 #cv .cv-paper { margin: 1.1rem 0 0; line-height: 1.6; }
 #cv p { margin: .45rem 0; }
+#cv strong { color: var(--ink); font-weight: 600; }
 /* CV timeline */
-.timeline { display: block; width: 100%; height: auto; margin: 1.6rem 0 .4rem; overflow: visible; }
-.timeline .tick { stroke: var(--line); }
-.timeline text { fill: var(--muted); stroke: var(--page); stroke-width: 6px; paint-order: stroke; font: 12.500px 'DM Sans', sans-serif; font-variant-numeric: tabular-nums; }
-.timeline .what { fill: var(--ink); font-weight: 600; }
-.timeline .bar { fill: var(--accent); }
-.timeline .b { fill: var(--ridge); } .timeline .c { fill: var(--warm); }
-.timeline .fade-in { fill: url(#fade-a-in); } .timeline .fade-out { fill: url(#fade-a-out); }
+.timeline { display: block; width: 100%; height: auto; margin: 2rem 0 .8rem; overflow: visible; }
+.timeline .tick { fill: none; stroke: var(--ridge); opacity: .55; }
+.timeline text { fill: var(--muted); font: 13px 'DM Sans', sans-serif; font-variant-numeric: tabular-nums; }
+.timeline .what { fill: var(--ink); font: 18.500px var(--serif); transition: fill .2s; }
+.timeline .way { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; transition: stroke-width .2s; }
+.timeline .b { stroke: var(--ridge); } .timeline .c { stroke: var(--warm); }
+.timeline .first { stroke: url(#fade-first); } .timeline .next { stroke: url(#fade-next); }
 .timeline stop { stop-color: var(--accent); } .timeline .clear { stop-opacity: 0; }
-.timeline a:hover .what { text-decoration: underline; }
+.timeline .node { fill: var(--page); stroke-width: 3.500; }
+.timeline .node.a { stroke: var(--accent); }
+.timeline .here { fill: var(--warm); } .timeline .ping { fill: none; stroke: var(--warm); }
+.timeline a:hover .way { stroke-width: 7; }
+.timeline a:hover .what { fill: var(--accent); }
 @media (prefers-reduced-motion: no-preference) {
-  .timeline .bar { transform-box: fill-box; transform-origin: left; animation: grow .9s calc(.15s + var(--i) * .22s) cubic-bezier(.2, .8, .2, 1) backwards; }
-  .timeline text:not(.year) { animation: glow-in .5s calc(.5s + var(--i, 1) * .22s) backwards; }
-  @keyframes grow { from { transform: scaleX(0); } }
+  .timeline .way { stroke-dasharray: 1 1; animation: trace .8s calc(.2s + var(--i) * .5s) ease-in-out backwards; }
+  .timeline a :is(text, .node, .here) { animation: glow-in .5s calc(.35s + var(--i) * .5s) backwards; }
+  .timeline .ping { transform-box: fill-box; transform-origin: center; animation: ping 2.800s 2.200s infinite ease-out backwards; }
   @keyframes glow-in { from { opacity: 0; } }
+  @keyframes ping { from { transform: scale(1); opacity: .9; } 70%, to { transform: scale(3.200); opacity: 0; } }
 }
 
 @media screen and (min-width: 861px) {

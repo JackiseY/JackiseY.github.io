@@ -6,13 +6,14 @@
   const PX = 30, FLOOR = 142, LEFT = 24, NET = 6.7, NET_X = LEFT + NET * PX, END = 13.4, NET_HEIGHT = 1.55;
   const G = 9.81, K = G / 6.8 ** 2;                            // drag per metre
   const HIT = 1.5, SMASH = 2.35, SCALE = .42;                  // contact heights in metres; crab drawing to pixels
+  const WIND_UP = .28, TOSS = 2.9, AIR = Math.sqrt(8 * TOSS / G);   // seconds; height of a racket toss in metres; its time in the air
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const rand = (a, b) => a + Math.random() * (b - a);
 
   const crab = `<rect class="target" x="2" y="-52" width="134" height="140"/>
     <g class="legs" fill="none" stroke="currentColor" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"><path class="leg a" d="M36 58L22 60L16 75"/><path class="leg b" d="M40 63L29 69L25 82"/><path class="leg b" d="M84 58L98 60L104 75"/><path class="leg a" d="M80 63L91 69L95 82"/></g>
     <path d="M34 50L21 42" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M22 44C12 44 7 36 10 27C13 30 15 32 18 33C18 29 20 26 23 24C29 29 30 40 22 44Z" fill="currentColor"/>
-    <g class="arm"><g fill="none" stroke="var(--ink)" stroke-linecap="round"><path stroke-width="4" d="M106 20L113 -10"/><ellipse cx="118" cy="-30" rx="13.500" ry="19.500" transform="rotate(13 118 -30)" stroke-width="3.600"/><path stroke-width="1.200" d="M112 -47L106 -17M118.500 -49L111 -12M125 -47L118 -14M106 -38L130 -32M104 -30L130 -24M106 -21L126 -17"/></g><path d="M86 50L101 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M99 43C90 36 90 18 102 9C107 14 109 20 108 26C112 23 115 22 120 23C122 36 112 48 99 43Z" fill="currentColor"/></g>
+    <g class="racket" fill="none" stroke="var(--ink)" stroke-linecap="round"><path stroke-width="4" d="M106 20L113 -10"/><ellipse cx="118" cy="-30" rx="13.500" ry="19.500" transform="rotate(13 118 -30)" stroke-width="3.600"/><path stroke-width="1.200" d="M112 -47L106 -17M118.500 -49L111 -12M125 -47L118 -14M106 -38L130 -32M104 -30L130 -24M106 -21L126 -17"/></g><g class="arm"><path d="M86 50L101 40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M99 43C90 36 90 18 102 9C107 14 109 20 108 26C112 23 115 22 120 23C122 36 112 48 99 43Z" fill="currentColor"/></g>
     <path d="M50 36L48 24M70 36L72 24" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M28 51C28 37 42 31 60 31C78 31 92 37 92 51C92 64 78 70 60 70C42 70 28 64 28 51Z" fill="currentColor"/>
     <g class="face" fill="none" stroke="#5e1a0f" stroke-width="3" stroke-linecap="round"><path class="smile" d="M53 53Q60 59 67 53"/><path class="frown" d="M52 59Q60 50 68 59"/><path class="oh" fill="#5e1a0f" d="M57 55a3 3.500 0 1 0 6 0a3 3.500 0 1 0 -6 0"/></g>
     <g class="eyes"><g fill="#fff" stroke="currentColor" stroke-width="2.600"><circle cx="46.500" cy="15" r="9.500"/><circle cx="73.500" cy="15" r="9.500"/></g><g class="pupils"><g fill="#16223a"><circle cx="46.500" cy="15" r="5.400"/><circle cx="73.500" cy="15" r="5.400"/></g><g fill="#fff"><circle cx="48.500" cy="12.800" r="1.900"/><circle cx="75.500" cy="12.800" r="1.900"/></g></g></g>
@@ -35,7 +36,7 @@
   const svg = host.firstElementChild, $ = q => svg.querySelector(q), bubbles = svg.querySelectorAll('.bubble');
   const players = ['left', 'right'].map((name, i) => {
     const el = $('.' + name), home = i ? 9.9 : 3.5;
-    return { i, el, arm: el.querySelector('.arm'), pupils: el.querySelector('.pupils'), bubble: bubbles[i], home, x: home, goal: home, jump: 0, swing: 1, points: 0, mood: '', moodLeft: 0, rage: false, pokes: 0, pokedAt: 0 };
+    return { i, el, arm: el.querySelector('.arm'), racket: el.querySelector('.racket'), pupils: el.querySelector('.pupils'), bubble: bubbles[i], home, x: home, goal: home, jump: 0, swing: 1, points: 0, mood: '', moodLeft: 0, rage: false, pokes: 0, pokedAt: 0, toss: null, turns: 0 };
   });
   const birdie = $('.birdie'), scores = svg.querySelectorAll('.score');
   const net = { height: NET_HEIGHT, speed: 0, held: false };
@@ -83,7 +84,7 @@
     const depth = { clear: rand(4.6, 5.7), drive: rand(3, 4.6), drop: rand(1.5, 2.3), smash: rand(3.4, 5) }[kind];
     const sulking = other.mood === 'sulk';
     const reply = !sulking && (other.rage || (kind === 'clear' && Math.random() < .35)) ? 'smash' : null;
-    const miss = sulking || (!other.rage && Math.random() < (kind === 'smash' ? .4 : .07));
+    const miss = sulking || (!other.rage && Math.random() < (kind === 'smash' ? .4 : .1));
     other.rage = false;
     const end = miss ? .05 : reply ? SMASH : HIT, toNet = Math.abs(NET - from);
     const path = aim(height, toNet + depth, toNet, kind, end) || aim(height, toNet + 4, toNet, 'clear', end);
@@ -98,14 +99,26 @@
     const winner = players[hitter], loser = players[1 - hitter];
     winner.points++;
     scores[hitter].textContent = winner.points;
-    feel(winner, 'happy', 1.7, '♪');
-    feel(loser, 'sad', 1.7, '…');
+    winner.toss = 0; winner.turns = Math.floor(rand(2, 5));
+    feel(winner, 'toss', 9);
+    feel(loser, 'sad', 2.4, '…');
     players.forEach(p => { p.goal = p.home; });
-    shot = null; pause = 2;
+    shot = null; pause = 1.5;
+  }
+
+  // The winner throws its racket up, watches it spin and catches it after a whole number of turns.
+  const air = p => p.toss === null ? 0 : Math.min(AIR, Math.max(0, p.toss - WIND_UP));
+  const tossHeight = p => G * air(p) * (AIR - air(p)) / 2;
+  function celebrate(p, dt) {
+    const before = air(p);
+    p.toss += dt;
+    if (before < AIR && air(p) === AIR && p.mood === 'toss') feel(p, 'happy', 1.4, '♪');
+    if (p.toss > WIND_UP + AIR + .3) p.toss = null;
   }
 
   // ---------- Playing with them ----------
   function poke(p) {
+    if (p.toss !== null) return;
     const now = performance.now();
     p.pokes = now - p.pokedAt < 6000 ? p.pokes + 1 : 1;
     p.pokedAt = now;
@@ -158,13 +171,18 @@
     const beat = p.swing < 1 ? Math.sin(p.swing * Math.PI) : 0, flip = (p.i ? -1 : 1) * (p.mood === 'sulk' ? -1 : 1);
     const x = LEFT + p.x * PX, y = FLOOR - p.jump * PX;
     p.el.setAttribute('transform', `translate(${x} ${y}) scale(${flip * SCALE} ${SCALE}) translate(-60 -84)`);
-    p.arm.setAttribute('transform', `rotate(${(p.mood === 'sulk' ? 60 : -16) + beat * 62} 88 50)`);
+    const dip = p.toss === null ? 0 : p.toss < WIND_UP ? 36 * Math.sin(p.toss / WIND_UP * Math.PI) : Math.max(0, 20 * Math.sin((p.toss - WIND_UP - AIR) / .3 * Math.PI)) * (air(p) === AIR);
+    const arm = `rotate(${(p.mood === 'sulk' ? 60 : -16) + beat * 62 + dip} 88 50)`;
+    p.arm.setAttribute('transform', arm);
+    p.racket.setAttribute('transform', `translate(0 ${-tossHeight(p) * PX / SCALE}) ${arm} rotate(${-360 * p.turns * air(p) / AIR} 113 -12)`);   // spins about its balance point
     p.bubble.setAttribute('transform', `translate(${x + (p.i ? 14 : -14)} ${y - 50})`);   // on the side without the racket
     const dx = (watch.x - p.x) * flip, dy = .7 - watch.y, d = Math.hypot(dx, dy) || 1;
     p.pupils.setAttribute('transform', `translate(${(dx / d * 3).toFixed(1)} ${(dy / d * 3).toFixed(1)})`);
   }
 
   function draw(watch = bird) {
+    const thrower = players.find(p => air(p) > 0 && air(p) < AIR);
+    if (thrower) watch = { x: thrower.x + (thrower.i ? -.5 : .5), y: 1.2 + tossHeight(thrower) };
     birdie.setAttribute('transform', `translate(${LEFT + bird.x * PX} ${FLOOR - bird.y * PX}) rotate(${-bird.a * 57.3})`);
     players.forEach(p => place(p, watch));
   }
@@ -177,6 +195,7 @@
       p.x += Math.sign(gap) * move;
       p.el.classList.toggle('is-walking', move > .004);
       p.swing = Math.min(1, p.swing + dt * 3.4);
+      if (p.toss !== null && Math.abs(p.goal - p.x) < .02) celebrate(p, dt);
       if (p.mood && (p.moodLeft -= dt) <= 0) feel(p, '', 0);
     }
     if (shot && shot.dropped) {                               // stopped by the net: falls where it is, no point
@@ -206,7 +225,7 @@
           }
         }
       }
-    } else {
+    } else if (players[hitter].toss === null) {
       const p = players[hitter];
       bird = { x: p.x + (hitter ? -.8 : .8), y: 1, a: hitter ? Math.PI : 0 };
       const ready = !odd && p.mood !== 'sulk' && Math.abs(p.goal - p.x) < .02;
