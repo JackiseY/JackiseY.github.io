@@ -25,7 +25,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/fonts/dm-sans.css">
-  <link rel="stylesheet" href="/assets/academic.css?v=3e154d7a">
+  <link rel="stylesheet" href="/assets/academic.css?v=b0f7a078">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Jingbo Yue","alternateName":"Jackie Yue","url":"https://jingboyue.com/","image":"https://jingboyue.com/assets/profile.jpg","affiliation":{"@type":"CollegeOrUniversity","name":"Purdue University","url":"https://www.purdue.edu/"},"jobTitle":"Graduate Researcher","email":"mailto:jyue.scholar@gmail.com","knowsAbout":["Computer vision","Multimodal learning","Spatial reasoning","Visual measurement","Compositional reasoning","Pattern recognition","Image segmentation","Visual grounding","Portion estimation","Retrieval-augmented generation"],"sameAs":["https://github.com/JackiseY","https://www.linkedin.com/in/jingbo-yue-aa01a1311/","https://scholar.google.com/citations?user=n-NPHf8AAAAJ&hl=en","https://orcid.org/0009-0001-4421-9560"]}
   </script>
@@ -155,7 +155,7 @@ SOFTWARE.
 <p class="hero-desc">I am a graduate researcher in the <a href="https://engineering.purdue.edu/~ips/" target="_blank" rel="noopener noreferrer"><strong>Video and Image Processing Laboratory (VIPER)</strong></a> at Purdue University, advised by <a href="https://engineering.purdue.edu/~zhu0/" target="_blank" rel="noopener noreferrer"><strong>Prof. Fengqing Zhu</strong></a>.</p>
 <p class="hero-desc">I study visual measurement and compositional reasoning in vision-language models. How can a model check a prediction against an image when only part of an object is visible? In one application, I study whether a model can infer hidden ingredients from a single photo of a mixed dish.</p>
 <p class="hero-desc past-lab">From August 2024 to May 2026, I developed image processing methods for plant phenotyping and herbicide injury assessment in Purdue’s <a href="https://engineering.purdue.edu/ABEPlantSensorLab/research/leafspec" target="_blank" rel="noopener noreferrer">ABE Plant Sensor Lab (LeafSpec)</a>, advised by <a href="https://engineering.purdue.edu/~jinjian/Index.htm" target="_blank" rel="noopener noreferrer">Prof. Jian Jin</a>.</p>
-<div class="hero-actions"><a class="button" href="#publications">View publications <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="mailto:jyue.scholar@gmail.com">jyue.scholar@gmail.com</a></div>
+<div class="hero-actions"><a class="button" href="#publications">View publications <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="mailto:jyue.scholar@gmail.com">jyue.scholar@gmail.com</a><a class="to-demo" href="#demo">Try a small demo ↓</a></div>
 </div></section><section id="news" class="section split"><h2>News</h2><div class="updates"><div><time datetime="2027-01">Jan 2027</time><span>I begin my M.S. in Computer Engineering at Purdue.</span></div><div><time datetime="2026-12">Dec 2026</time><span style="text-wrap:balance">I graduated from Purdue University with a B.S. in Computer Engineering and a Certificate in Semiconductor &amp; Microelectronics.</span></div><div><time datetime="2026-11">Nov 2026</time><span><strong>Our paper <a href="#knead">Open-KNEAD</a> was accepted to WACV 2027.</strong></span></div><details><summary><span>Earlier news</span><span>Show less</span></summary><div><time datetime="2026-10">Oct 2026</time><span>We released our preprint, <a href="#recovery">Improving Image-Based Nutrition Estimation Through Multimodal Food-Item Verification and Recovery</a>.</span></div><div><time datetime="2026-07">Jul 2026</time><span>We released the <a href="https://arxiv.org/abs/2607.12911" target="_blank" rel="noopener">Open-KNEAD preprint</a> on estimating nutrition from a single meal image.</span></div><div><time datetime="2026-05">May 2026</time><span>I joined Purdue’s <a href="https://engineering.purdue.edu/~ips/" target="_blank" rel="noopener noreferrer">VIPER Lab</a> as an undergraduate researcher, advised by <a href="https://engineering.purdue.edu/~zhu0/" target="_blank" rel="noopener noreferrer">Prof. Fengqing Zhu</a>.</span></div><div><time datetime="2024-08">Aug 2024</time><span>I joined Purdue’s <a href="https://engineering.purdue.edu/ABEPlantSensorLab/research/leafspec" target="_blank" rel="noopener noreferrer">ABE Plant Sensor Lab (LeafSpec)</a> as an undergraduate researcher, advised by <a href="https://engineering.purdue.edu/~jinjian/Index.htm" target="_blank" rel="noopener noreferrer">Prof. Jian Jin</a>.</span></div></details></div></section><section class="section" id="publications" aria-labelledby="pub-title">
       <div class="section-heading"><div><h2 id="pub-title">Publications</h2></div><a class="heading-note" href="https://scholar.google.com/citations?user=n-NPHf8AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar <svg class="icon icon-out" aria-hidden="true"><use href="#i-external"/></svg></a></div>
       <div class="pub-panel glass">
@@ -294,11 +294,19 @@ SOFTWARE.
 </main>
   <footer class="site-footer">
     <svg class="contours" aria-hidden="true"><path/><path class="index"/></svg>
+    <div class="shell demo" id="demo" hidden>
+      <div>
+        <p class="demo-title">When should a model take a second look?</p>
+        <p>A small simulation of questions I study: estimating from partial evidence, saying how sure, and checking again where it matters.</p>
+        <div class="demo-menu" role="group" aria-label="Demos"><button type="button" data-demo="predict" aria-pressed="false">Predict the landing</button><button type="button" data-demo="hide" aria-pressed="false">Block the view</button><button type="button" data-demo="check" aria-pressed="false">Call the line</button></div>
+        <p class="demo-note" aria-live="polite"><span>Pick a demo, or play with the net and the crabs.</span> <a href="/#spatial-reasoning" data-about="space" hidden>Related research</a><a href="/#visual-evidence" data-about="evidence" hidden>Related research</a></p>
+      </div>
+      <div class="court-side"><div class="court"></div><div class="your-call" role="group" aria-label="Your call" hidden><span>Your call?</span><button type="button" value="IN">In</button><button type="button" value="OUT">Out</button></div></div>
+    </div>
     <div class="shell footer-main">
       <p class="footer-name">Jingbo (Jackie) Yue</p>
       <a class="footer-mail" href="mailto:jyue.scholar@gmail.com">jyue.scholar@gmail.com</a>
       <span class="footer-copy">© <span id="copyright-year">2027</span> Jingbo (Jackie) Yue · Purdue University</span>
-      <div class="court" hidden></div>
       <nav aria-label="Profiles"><a href="/cv.html">CV</a><a href="https://scholar.google.com/citations?user=n-NPHf8AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a><a href="https://github.com/JackiseY" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://orcid.org/0009-0001-4421-9560" target="_blank" rel="noopener noreferrer">ORCID</a><a href="https://www.linkedin.com/in/jingbo-yue-aa01a1311/" target="_blank" rel="noopener noreferrer">LinkedIn</a></nav>
       <span class="footer-meta">Last updated <time datetime="2027-01">January 2027</time> · <a class="footer-top" href="#top">Back to top</a></span>
     </div>
@@ -314,11 +322,12 @@ SOFTWARE.
     </div>
     <video controls playsinline preload="none" width="854" aria-label="Using the joystick to move the pointer and open Firefox"></video>
   </dialog>
-  <script src="/assets/winter-mode.js?v=1cb57eae"></script>
+  <script src="/assets/winter-mode.js?v=b8b035ef"></script>
   <script src="/assets/terrain.js?v=50ccb3ab"></script>
-  <script src="/assets/home.js?v=d407836f"></script>
+  <script src="/assets/home.js?v=72e98dbf"></script>
   <script src="/assets/projects.js?v=667363a4"></script>
-  <script src="/assets/court.js?v=94f68b3d"></script>
+  <script src="/assets/flight.js?v=7f90a2f8"></script>
+  <script src="/assets/court.js?v=feecb4cc"></script>
   <script src="/assets/academic.js?v=143248d7"></script>
 </body>
 </html>

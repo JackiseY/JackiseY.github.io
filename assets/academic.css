@@ -159,14 +159,19 @@ body > header { position: sticky; z-index: 5; top: 0; background: var(--page); f
 .crab .arm { transform-origin: 88px 50px; }
 .eyes { transform-box: fill-box; transform-origin: center; }
 /* The detection box: drawn like the output of a detector, with a dashed outline where the hill hides the crab */
-.ridge .reading { opacity: 0; transition: opacity .18s; pointer-events: none; }
-.ridge .reading.is-on { opacity: 1; }
+.ridge .reading { opacity: 0; transition: opacity .35s; pointer-events: none; }
+.ridge .reading.is-on { opacity: var(--strength, 1); }
 .reading > path { fill: none; stroke: var(--accent); stroke-width: 3; stroke-dasharray: 6 6; opacity: 0; }
 .reading.is-partly > path { opacity: 1; }
 .reading .halo { fill: none; stroke: var(--page); stroke-width: 13; }
 .reading .frame { fill: color-mix(in srgb, var(--accent) 9%, transparent); stroke: var(--accent); stroke-width: 6; }
 .reading .label rect { fill: var(--accent); }
 .reading .label text { fill: var(--page); font: 600 35px 'DM Sans', sans-serif; font-variant-numeric: tabular-nums; }
+.reading.is-quiet { --strength: .75; }
+.reading.is-quiet .frame { fill: none; stroke-width: 3.5; }
+.reading.is-quiet .label rect { fill: var(--page); }
+.reading.is-quiet .label text { fill: var(--accent); font-weight: 500; }
+.reading.is-quiet .lock { transform: none; }
 .reading .lock { transform-box: fill-box; transform-origin: center; transform: scale(1.16); transition: transform .22s cubic-bezier(.2, .8, .2, 1); }
 .reading.is-on .lock { transform: none; }
 .shuttle { left: 0; top: 0; width: .9375rem; color: var(--ink); pointer-events: none; transition: opacity .8s; }
@@ -304,15 +309,29 @@ body > header { position: sticky; z-index: 5; top: 0; background: var(--page); f
 .site-footer { position: relative; isolation: isolate; overflow: clip; margin-top: 1.5rem; background: var(--tint); color: var(--muted); }
 .contours { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--ridge); stroke-width: 1; opacity: .32; }
 .contours .index { stroke-width: 1.8; }
-/* Left column, court, right column. The court fills both rows, so the footer keeps its height without it. */
-.footer-main { display: grid; grid-template: auto auto auto / minmax(0, 1fr) 18.125rem minmax(0, 1fr); align-items: baseline; gap: 0 2rem; padding-block: 1.9rem 1.5rem; font-size: .95rem; }
+/* Demo court, winter mode only */
+.demo { display: grid; grid-template-columns: minmax(0, 1fr) 29rem; gap: 3.5rem; align-items: center; padding-block: 1.7rem .6rem; color: var(--body); font-size: .98rem; line-height: 1.6; }
+.demo p { max-width: 34rem; margin: 0; }
+.demo .demo-title { margin-bottom: .2rem; color: var(--ink); font: 1.65rem/1.3 var(--serif); letter-spacing: -.01em; }
+.demo-menu { display: flex; flex-wrap: wrap; gap: .5rem; margin: .9rem 0 .8rem; }
+.demo-menu button { min-height: 2.5rem; padding: .2rem .9rem; border: 1px solid var(--line); border-radius: 4px; background: var(--page); color: var(--ink); font-size: .95rem; transition: border-color .2s; }
+.demo-menu button:hover { border-color: var(--accent); }
+.court-side { position: relative; }
+.your-call { position: absolute; top: 12%; right: 0; display: flex; align-items: center; gap: .5rem; color: var(--ink); font-weight: 500; }
+.your-call button { min-width: 3.6rem; min-height: 2.5rem; border: 0; border-radius: 4px; background: var(--gold); color: var(--page); font-weight: 600; }
+.your-call button:hover { background: var(--ink); }
+.demo-menu button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--page); }
+.demo .demo-note { min-height: 5.1em; color: var(--muted); font-size: .94rem; font-variant-numeric: tabular-nums; }
+html[data-winter="off"] .to-demo { display: none; }
+.footer-main { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: .5rem 1.6rem; padding-block: 1.1rem 1.2rem; font-size: .95rem; }
+.demo + .footer-main { border-top: 1px solid var(--line); }
 .footer-name { grid-area: 1 / 1; margin: 0; color: var(--ink); font: 1.35rem/1.35 var(--serif); letter-spacing: -.01em; }
-.footer-mail { grid-area: 2 / 1; justify-self: start; }
-.footer-copy { grid-area: 3 / 1; }
-.footer-main nav { grid-area: 1 / 3 / 3; align-self: start; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .1rem 1.1rem; padding-top: .3rem; }
-.footer-meta { grid-area: 3 / 3; text-align: right; }
-.footer-copy, .footer-meta { margin-top: 1.35rem; font-size: .86rem; }
-.court { grid-area: 1 / 2 / 4; align-self: end; }
+.footer-mail { grid-area: 1 / 2; justify-self: start; }
+.footer-copy { grid-area: 2 / 1 / 3 / 3; }
+.footer-main nav { grid-area: 1 / 3; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .1rem 1.1rem; }
+.footer-meta { grid-area: 2 / 3; text-align: right; }
+.footer-copy, .footer-meta { font-size: .86rem; }
+.court { margin-bottom: 1.3rem; }
 .court svg { display: block; width: 100%; overflow: visible; }
 .court .lines { fill: none; stroke: var(--ridge); stroke-width: 1.5; }
 .court .post { fill: none; stroke: var(--ink); stroke-width: 2; }
@@ -326,6 +345,25 @@ body > header { position: sticky; z-index: 5; top: 0; background: var(--page); f
 .court .birdie { pointer-events: none; }
 .court .feathers { fill: var(--page); stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
 .court .cork { fill: var(--ink); }
+/* Demo drawing: blue for what is seen, gold for what is estimated or decided */
+.is-demo .score { opacity: 0; }
+.overlay { pointer-events: none; }
+.overlay .blue { fill: var(--accent); } .overlay .gold { fill: var(--gold); }
+.overlay text { fill: var(--page); font-family: 'DM Sans', sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; }
+.overlay .seen { fill: var(--accent); opacity: .75; }
+.overlay .box { fill: none; stroke: var(--accent); stroke-width: 2; }
+.overlay .unseen { stroke-dasharray: 4 3; }
+.overlay .guess { fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-dasharray: 4 4; }
+.overlay .range { fill: color-mix(in srgb, var(--gold) 28%, transparent); stroke: var(--gold); stroke-width: 1.2; }
+.overlay .landed { stroke: var(--ink); stroke-width: 2; }
+.overlay .screen { fill: var(--solid); }
+.overlay .blocked { fill: var(--ink); font-weight: 500; opacity: .8; }
+.overlay .lens { fill: var(--page); stroke: var(--accent); stroke-width: 2; }
+.overlay .ray { stroke: var(--accent); opacity: .7; }
+.overlay .floor { stroke: var(--muted); }
+.overlay .paint { stroke: var(--ridge); stroke-width: 5; }
+:is(.overlay .gap, .overlay .scale) { fill: none; stroke: var(--gold); stroke-width: 1.5; }
+
 /* Moods */
 .player :is(.brows, .joy, .frown, .oh) { display: none; }
 .player:is([data-mood="angry"], [data-mood="sulk"]) :is(.brows, .frown) { display: inline; }
@@ -472,7 +510,8 @@ pre { overflow-x: auto; margin: .8rem 0 1.8rem; padding: 1.1rem 1.2rem; border-r
   .timeline { display: none; }
   .footer-main { display: flex; flex-direction: column; align-items: flex-start; padding-block: 1.8rem 1.5rem; }
   .footer-main nav { order: 1; justify-content: flex-start; padding-top: .6rem; }
-  .footer-main .court { order: 2; align-self: center; width: min(16.875rem, 100%); margin-top: 2.8rem; }
+  .demo-menu button { padding-inline: .75rem; }
+  .demo { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; padding-block: 2rem 1rem; }
   .footer-copy { order: 3; }
   .footer-meta { order: 4; text-align: left; }
   .footer-meta { margin-top: .2rem; }

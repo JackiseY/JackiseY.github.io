@@ -1,11 +1,12 @@
-// Footer rally, shown in winter mode: two crabs play badminton on a court drawn to scale (30 px per metre).
-// The shuttle follows real flight: gravity plus quadratic drag with a terminal speed of 6.8 m/s.
-// Click a crab to annoy it. Drag the net up to confuse them both.
+// Footer court, shown in winter mode: two crabs play badminton on a court drawn to scale (30 px per metre).
+// Click a crab to annoy it. Drag the net up to confuse them both. The buttons beside the court run three
+// short demos of the research questions on the homepage; the flight and the estimates come from flight.js.
 (() => {
-  const host = document.querySelector('.court'), root = document.documentElement;
+  const host = document.querySelector('.court'), panel = host.closest('.demo'), root = document.documentElement;
   const PX = 30, FLOOR = 142, LEFT = 24, NET = 6.7, NET_X = LEFT + NET * PX, END = 13.4, NET_HEIGHT = 1.55;
-  const G = 9.81, K = G / 6.8 ** 2;                            // drag per metre
-  const HIT = 1.5, SMASH = 2.35, SCALE = .42;                  // contact heights in metres; crab drawing to pixels
+  const G = flight.G;
+  const HIT = 1.15, SMASH = 2, REACH = .76, SCALE = .32;       // contact heights and reach in metres; crab drawing to pixels
+  const TOP = -14, TALL = 168;                                 // the drawing starts above 0 to leave room for high clears
   const WIND_UP = .28, TOSS = 2.9, AIR = Math.sqrt(8 * TOSS / G);   // seconds; height of a racket toss in metres; its time in the air
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const rand = (a, b) => a + Math.random() * (b - a);
@@ -25,13 +26,13 @@
   const side = x => (x - NET_X) * .045;                        // lean of the court lines towards the viewer
   const line = m => { const x = LEFT + m * PX; return `M${x - side(x)} ${FLOOR - 9}L${x + side(x)} ${FLOOR + 9}`; };
   const edge = (y, k) => `M${LEFT - side(LEFT) * k} ${y}H${LEFT + END * PX - side(LEFT + END * PX) * k}`;
-  host.innerHTML = `<svg viewBox="0 0 450 154" role="img" aria-label="Two small crabs playing badminton">
+  host.innerHTML = `<svg viewBox="0 ${TOP} 450 ${TALL}" role="img" aria-label="Two small crabs playing badminton">
     <path class="lines" d="${edge(FLOOR - 9, 1)}${edge(FLOOR + 9, -1)}${[0, .76, 4.72, 8.68, 12.64, END].map(line).join('')}"/>
     <text class="score" x="2" y="${FLOOR + 7}" text-anchor="end">0</text><text class="score" x="448" y="${FLOOR + 7}">0</text>
     <g class="player left"><g class="body">${crab}</g></g><g class="player right"><g class="body">${crab}</g></g>
     <g class="net"><path class="post"/><path class="mesh"/><path class="tape"/><rect class="target" x="${NET_X - 16}" width="32"><title>Lift the net</title></rect></g>
     ${bubble}${bubble}
-    <g class="birdie"><path class="feathers" d="M-2 -3.200L-13 -6.800V6.800L-2 3.200ZM-2 0H-13M-7.500 -5V5"/><path class="cork" d="M-2 -3.500V3.500H0A3.500 3.500 0 0 0 0 -3.500Z"/></g></svg>`;
+    <g class="birdie"><path class="feathers" d="M-2 -3.200L-13 -6.800V6.800L-2 3.200ZM-2 0H-13M-7.500 -5V5"/><path class="cork" d="M-2 -3.500V3.500H0A3.500 3.500 0 0 0 0 -3.500Z"/></g><g class="overlay"></g></svg>`;
 
   const svg = host.firstElementChild, $ = q => svg.querySelector(q), bubbles = svg.querySelectorAll('.bubble');
   const players = ['left', 'right'].map((name, i) => {
@@ -48,21 +49,8 @@
     p.bubble.querySelector('text').textContent = text;
   }
 
-  // ---------- Flight ----------
-  // Sampled every 1/60 s until the shuttle comes down to the given height.
-  function fly(height, angle, speed, endHeight) {
-    let x = 0, y = height, vx = Math.cos(angle) * speed, vy = Math.sin(angle) * speed;
-    const path = [{ x, y, a: angle }];
-    for (let i = 0; i < 400; i++) {
-      for (let k = 0; k < 4; k++) {
-        const drag = K * Math.hypot(vx, vy), dt = 1 / 240;
-        vx -= vx * drag * dt; vy -= (G + vy * drag) * dt; x += vx * dt; y += vy * dt;
-      }
-      path.push({ x, y, a: Math.atan2(vy, vx) });
-      if (vy < 0 && y <= endHeight) break;
-    }
-    return path;
-  }
+  // ---------- Shots ----------
+  const fly = (height, angle, speed, end) => flight.trace([0, height, Math.cos(angle) * speed, Math.sin(angle) * speed], end);
 
   // Find the speed that reaches the target distance; raise the angle until the shot clears the net.
   function aim(height, distance, toNet, kind, endHeight) {
@@ -91,7 +79,7 @@
     shot = { path: path.map(p => ({ x: from + dir * p.x, y: p.y, a: dir > 0 ? p.a : Math.PI - p.a })), t: 0, miss, reply };
     // The receiver stands where its racket meets the shuttle. On a miss it is a step short; a sulking crab stays put.
     const away = other.i ? 1 : -1;
-    if (!sulking) other.goal = shot.path.at(-1).x + away * (miss ? 1.9 : 1);
+    if (!sulking) other.goal = shot.path.at(-1).x + away * (miss ? 1.7 : REACH);
     players[hitter].goal = players[hitter].home;
   }
 
@@ -127,7 +115,7 @@
   }
   players.forEach(p => p.el.addEventListener('click', () => { if (!calm.matches) poke(p); }));
 
-  const metres = event => (FLOOR - (event.clientY - svg.getBoundingClientRect().top) * 154 / svg.clientHeight) / PX;
+  const metres = event => (FLOOR - TOP - (event.clientY - svg.getBoundingClientRect().top) * TALL / svg.clientHeight) / PX;
   const grip = $('.net .target');
   let offset = 0;
   grip.addEventListener('pointerdown', event => {
@@ -175,14 +163,14 @@
     const arm = `rotate(${(p.mood === 'sulk' ? 60 : -16) + beat * 62 + dip} 88 50)`;
     p.arm.setAttribute('transform', arm);
     p.racket.setAttribute('transform', `translate(0 ${-tossHeight(p) * PX / SCALE}) ${arm} rotate(${-360 * p.turns * air(p) / AIR} 113 -12)`);   // spins about its balance point
-    p.bubble.setAttribute('transform', `translate(${x + (p.i ? 14 : -14)} ${y - 50})`);   // on the side without the racket
+    p.bubble.setAttribute('transform', `translate(${x + (p.i ? 12 : -12)} ${y - 40})`);   // on the side without the racket
     const dx = (watch.x - p.x) * flip, dy = .7 - watch.y, d = Math.hypot(dx, dy) || 1;
     p.pupils.setAttribute('transform', `translate(${(dx / d * 3).toFixed(1)} ${(dy / d * 3).toFixed(1)})`);
   }
 
   function draw(watch = bird) {
     const thrower = players.find(p => air(p) > 0 && air(p) < AIR);
-    if (thrower) watch = { x: thrower.x + (thrower.i ? -.5 : .5), y: 1.2 + tossHeight(thrower) };
+    if (thrower) watch = { x: thrower.x + (thrower.i ? -.4 : .4), y: 1 + tossHeight(thrower) };
     birdie.setAttribute('transform', `translate(${LEFT + bird.x * PX} ${FLOOR - bird.y * PX}) rotate(${-bird.a * 57.3})`);
     players.forEach(p => place(p, watch));
   }
@@ -198,7 +186,8 @@
       if (p.toss !== null && Math.abs(p.goal - p.x) < .02) celebrate(p, dt);
       if (p.mood && (p.moodLeft -= dt) <= 0) feel(p, '', 0);
     }
-    if (shot && shot.dropped) {                               // stopped by the net: falls where it is, no point
+    if (demo) stepDemo(dt);
+    else if (shot && shot.dropped) {                               // stopped by the net: falls where it is, no point
       shot.fall += G * dt * .6;
       bird = { x: bird.x, y: Math.max(.05, bird.y - shot.fall * dt), a: -Math.PI / 2 };
       if (bird.y <= .05 && !odd) { players.forEach(p => { p.goal = p.home; }); shot = null; pause = 1.2; }
@@ -227,9 +216,9 @@
       }
     } else if (players[hitter].toss === null) {
       const p = players[hitter];
-      bird = { x: p.x + (hitter ? -.8 : .8), y: 1, a: hitter ? Math.PI : 0 };
+      bird = { x: p.x + (hitter ? -REACH : REACH), y: .85, a: hitter ? Math.PI : 0 };
       const ready = !odd && p.mood !== 'sulk' && Math.abs(p.goal - p.x) < .02;
-      if (ready && (pause -= dt) <= 0) { p.swing = 0; hit(bird.x, 1, 'clear'); }
+      if (ready && (pause -= dt) <= 0) { p.swing = 0; hit(bird.x, .85, 'clear'); }
     }
     for (const p of players) {
       if (p.mood === 'happy') p.jump = Math.abs(Math.sin(p.moodLeft * 7)) * .35;
@@ -237,6 +226,170 @@
     }
     draw(odd ? { x: NET, y: net.height } : bird);
   }
+
+  // ---------- Demos ----------
+  const overlay = $('.overlay'), buttons = [...panel.querySelectorAll('[data-demo]')], ask = panel.querySelector('.your-call');
+  const note = panel.querySelector('.demo-note span'), links = panel.querySelectorAll('.demo-note a');
+  const SCREEN = [7.8, 11.2];                                   // the part of the court where the view is blocked, in metres
+  const X = x => LEFT + x * PX, Y = y => FLOOR - y * PX;
+  const pen = document.createElement('canvas').getContext('2d');
+  let demo = null, queue = [], size = 13;
+
+  const about = { predict: 'space', hide: 'space', check: 'evidence' };
+  function say(text, topic) {
+    note.textContent = text;
+    links.forEach(link => { link.hidden = link.dataset.about !== topic; });
+  }
+  const opening = {
+    predict: 'Each dot is a blurry sighting. The court, 13.40 m long, sets the scale, and the range tightens as evidence arrives.',
+    hide: 'Part of the flight is never seen. The estimate carries on behind the screen and says how sure it is.',
+    check: 'The shuttle comes down almost on the line. Make your own call before the second look.',
+  };
+
+  function start(kind) {
+    size = host.clientWidth < 400 ? 16 : 13;
+    pen.font = `600 ${size}px 'DM Sans', sans-serif`;
+    const target = kind === 'check' ? END + (Math.random() < .5 ? -1 : 1) * rand(.02, .06) : rand(11.6, 13);
+    const path = aim(.85, 8.6, 2.5, 'clear', 0), [p, q] = path.slice(-2);
+    const from = target - (p.x + (q.x - p.x) * p.y / (p.y - q.y));   // shifts the shot so that it lands on the target
+    demo = { kind, target, stage: 'ready', t: 0, i: 0, path: path.map(o => ({ ...o, x: o.x + from })), seen: [], hidden: 0 };
+    shot = null; hitter = 0;
+    players.forEach(p => { feel(p, '', 0); p.toss = null; p.goal = p.home; });
+    players[0].goal = from - REACH;
+    buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.demo === kind));
+    svg.classList.add('is-demo');
+    ask.hidden = true;
+    say(opening[kind], about[kind]);
+  }
+  function stop() {
+    demo = null; queue = []; ask.hidden = true;
+    overlay.textContent = '';
+    svg.classList.remove('is-demo');
+    buttons.forEach(b => b.setAttribute('aria-pressed', false));
+  }
+
+  const metre = v => `${v.toFixed(2)} m`;
+  const call = look => look.d > 0 ? 'IN' : 'OUT';
+  function report() {
+    const d = demo;
+    if (d.kind === 'check') {
+      const r = flight.trial(), percent = v => `${Math.round(v * 100)}%`;
+      say(`${d.call ? `You said ${d.call}. ` : ''}First look: ${call(d.one)}, ${percent(d.one.sure)} sure. Second look: ${call(d.two)}. In 1,000 simulated close calls, looking again at only the ${percent(r.again)} it was unsure about raised accuracy from ${percent(r.once)} to ${percent(r.final)}.`, 'evidence');
+    } else {
+      const part = d.kind === 'hide' ? `${Math.round((1 - d.hidden / d.path.length) * 100)}% of the flight was visible. ` : '';
+      say(`${part}First estimate: ${d.first.x.toFixed(2)} ± ${metre(2 * d.first.sd)}. Last: ${d.now.x.toFixed(2)} ± ${metre(2 * d.now.sd)}. It landed at ${metre(d.target)}. (± is a 95% range.)`, 'space');
+    }
+  }
+
+  const isHidden = p => demo.kind === 'hide' && p.x > SCREEN[0] && p.x < SCREEN[1];
+  function stepDemo(dt) {
+    const d = demo, [hitterCrab, judge] = players;
+    d.t += dt;
+    if (d.stage === 'ready') {
+      bird = { x: hitterCrab.x + REACH, y: .85, a: 0 };
+      if (Math.abs(hitterCrab.goal - hitterCrab.x) < .02 && d.t > .9) { d.stage = 'flight'; hitterCrab.swing = 0; }
+    } else if (d.stage === 'flight') {
+      const before = Math.floor(d.i);
+      d.i = Math.min(d.path.length - 1, d.i + dt * 60 * (d.kind === 'check' ? .8 : .42));
+      bird = d.path[Math.floor(d.i)];
+      for (let i = before + 1; i <= d.i; i++) {
+        if (isHidden(d.path[i])) { d.hidden++; continue; }
+        if (d.kind === 'check' || i % 2) continue;             // the camera sees the shuttle every second sample
+        d.seen.push(flight.sight(d.path, i));
+        if (d.seen.length < 5) continue;
+        d.now = flight.estimate(d.seen, d.now && d.now.state);
+        d.now.path = flight.trace(d.now.state, 0);
+        d.first ||= d.now;
+      }
+      if (d.i === d.path.length - 1) { d.stage = 'down'; d.t = 0; if (d.kind !== 'check') report(); }
+    } else if (d.kind === 'check') {
+      if (d.stage === 'down') {                                // the visitor calls it first; nobody has to
+        if (!d.one) {
+          do d.one = flight.firstLook(END - d.target); while (d.one.sure > .9);   // shows a call that one look cannot settle
+          d.two = flight.secondLook(END - d.target);
+          feel(judge, 'puzzled', 2.4, '?');
+          ask.hidden = calm.matches;
+        }
+        if (d.t > (calm.matches ? 0 : 7)) reveal();
+      } else if (d.t > 2.8 && !d.told) { d.told = true; report(); }
+      else if (d.t > 11) finish();
+    } else if (d.t > 7) finish();
+    drawDemo();
+  }
+  function reveal(mine) {
+    ask.hidden = true;
+    Object.assign(demo, { stage: 'reveal', t: 0, call: mine });
+  }
+  ask.addEventListener('click', event => { if (event.target.value) reveal(event.target.value); });
+  function finish() {
+    const out = demo.target > END;
+    if (queue.length) return start(queue.shift());
+    stop();
+    hitter = out ? 1 : 0;
+    point();
+  }
+
+  function chip(x, y, text, colour, right) {                   // a filled label, kept inside the drawing
+    const w = pen.measureText(text).width + 12, h = size + 6, left = Math.max(0, Math.min(450 - w, right ? x - w : x));
+    return `<rect class="${colour}" x="${left}" y="${y}" width="${w}" height="${h}"/><text x="${left + 6}" y="${y + size + .5}" font-size="${size}">${text}</text>`;
+  }
+
+  function drawDemo() {
+    const d = demo;
+    if (!d) return;
+    let out = '';
+    if (d.kind === 'check') {
+      if (d.one) {
+        const x = X(d.target);
+        out += `<rect class="box" x="${x - 15}" y="${FLOOR - 22}" width="30" height="28"/>`;
+        if (d.stage === 'reveal' && d.t < 2) out += `<path class="ray" d="M${x} ${FLOOR - 22}V${FLOOR - 62}"/>` + chip(x + 15, FLOOR - 62 - size - 6, `first look: ${call(d.one)}, ${Math.round(d.one.sure * 100)}% sure`, 'blue', true);
+        else if (d.stage === 'reveal') {
+          const cx = 372, cy = 36, cm = 2.4, line = cx + (END - d.target) * 100 * cm;   // the lens is drawn to scale, 2.4 px per centimetre
+          out += `<path class="ray" d="M${x - 15} ${FLOOR - 22}L${cx - 36} ${cy + 20}M${x + 15} ${FLOOR - 22}L${cx + 39} ${cy + 14}"/><circle class="lens" cx="${cx}" cy="${cy}" r="42"/>
+            <path class="floor" d="M${cx - 38} ${cy + 15}H${cx + 38}"/><path class="paint" d="M${line - 4 * cm} ${cy + 15}H${line}"/>
+            <g transform="translate(${cx} ${cy + 12}) rotate(72) translate(-3.5 0)"><path class="feathers" d="M-2 -3.2L-13 -6.8V6.8L-2 3.2ZM-2 0H-13M-7.5 -5V5"/><path class="cork" d="M-2 -3.5V3.5H0A3.5 3.5 0 0 0 0 -3.5Z"/></g>
+            <path class="gap" d="M${cx} ${cy + 20}v8M${line} ${cy + 20}v8M${cx} ${cy + 24}H${line}"/>`;
+          if (d.told) out += chip(cx - 48, cy - 30, `second look: cork ${call(d.two)} by ${Math.max(1, Math.round(Math.abs(d.two.d) * 100))} cm`, 'gold', true);
+        }
+      }
+    } else {
+      if (d.kind === 'hide') {
+        const [a, b] = SCREEN.map(X);
+        out += `<rect class="screen" x="${a}" y="${TOP}" width="${b - a}" height="102"/><text class="blocked" x="${(a + b) / 2}" y="${TOP + 94}" text-anchor="middle" font-size="${size}">view blocked</text>`;
+      }
+      if (!d.now) out += `<path class="scale" d="M${LEFT} ${FLOOR + 15}v8M${X(END)} ${FLOOR + 15}v8M${LEFT} ${FLOOR + 19}H${X(END)}"/>` + chip(X(END / 2) - 30, FLOOR + 19 - size / 2 - 3, '13.40 m', 'gold');
+      out += d.seen.map(p => `<circle class="seen" cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="2"/>`).join('');
+      if (d.now) {
+        const i = Math.floor(d.i), rest = d.now.path.slice(i), down = d.stage === 'down', hidden = !down && isHidden(bird);
+        if (!down) out += `<path class="guess" d="${rest.map((p, n) => `${n ? 'L' : 'M'}${X(p.x).toFixed(1)} ${Y(p.y).toFixed(1)}`).join('')}"/>`;
+        out += `<ellipse class="range" cx="${X(d.now.x)}" cy="${FLOOR}" rx="${Math.max(3, 2 * d.now.sd * PX)}" ry="5"/>`;
+        if (down) out += `<path class="landed" d="M${X(d.target) - 4} ${FLOOR - 4}l8 8m0 -8l-8 8"/>`;
+        else if (rest.length > 1) {
+          const [p, q] = rest, x = X(p.x), y = Y(p.y), speed = Math.hypot(q.x - p.x, q.y - p.y) * 60;
+          out += `<rect class="box${hidden ? ' unseen' : ''}" x="${x - 17}" y="${y - 12}" width="28" height="24"/>` + chip(x - 17, y - 12 - size - 6, hidden ? 'hidden, estimated' : d.hidden && p.x < SCREEN[1] + .6 ? 'recovered' : `shuttle, ${speed.toFixed(0)} m/s`, 'blue');
+        }
+        out += chip(X(d.now.x) + 40, FLOOR + 12, `${down ? 'estimated' : 'lands at'} ${d.now.x.toFixed(1)} ± ${(2 * d.now.sd).toFixed(1)} m`, 'gold', true);
+      }
+    }
+    overlay.innerHTML = out;
+  }
+
+  const all = ['predict', 'hide', 'check'];
+  function play(kinds) {
+    queue = kinds.slice(1);
+    start(kinds[0]);
+    if (!calm.matches) return;
+    queue = [];                                               // no motion: work out the result and show it
+    while (!(demo.told || (demo.kind !== 'check' && demo.stage === 'down'))) step(1 / 60);
+  }
+  buttons.forEach(b => b.addEventListener('click', () => play([b.dataset.demo])));
+  document.querySelectorAll('a[href$="#demo"]').forEach(a => a.addEventListener('click', () => { toured = true; play(all); }));
+  // On the homepage the three demos run once by themselves when the court first comes into view.
+  let toured = !document.querySelector('.hero');
+  new IntersectionObserver(([e]) => {
+    if (toured || !e.isIntersecting || calm.matches) return;
+    toured = true; play(all);
+  }, { threshold: .8 }).observe(host);
 
   // ---------- Loop: only in winter mode, and only while the court is on screen ----------
   let frame = 0, last = 0, seen = false;
@@ -246,11 +399,12 @@
   }
   function run() {
     cancelAnimationFrame(frame);
-    host.hidden = root.dataset.winter !== 'on';
-    if (!host.hidden && seen && !calm.matches) { last = performance.now(); frame = requestAnimationFrame(tick); }
+    panel.hidden = root.dataset.winter !== 'on';
+    if (panel.hidden && demo) stop();
+    if (!panel.hidden && seen && !calm.matches) { last = performance.now(); frame = requestAnimationFrame(tick); }
   }
   drawNet(); draw();
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(host.parentElement);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(panel.parentElement);
   document.addEventListener('winterchange', run);
   calm.addEventListener('change', run);
   run();

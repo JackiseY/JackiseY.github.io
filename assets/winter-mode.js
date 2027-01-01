@@ -1,4 +1,4 @@
-// Winter mode: one switch for the snow, the hillside crab and the footer rally. Off by default.
+// Winter mode: one switch for the snow, the hillside crab and the footer court. On until a visitor turns it off.
 // Other scripts read document.documentElement.dataset.winter and listen for "winterchange".
 (() => {
   const root = document.documentElement, toggle = document.querySelector('.snow-toggle');
@@ -7,8 +7,8 @@
     toggle.setAttribute('aria-pressed', on);
     document.dispatchEvent(new Event('winterchange'));
   }
-  let saved = false;
-  try { saved = localStorage.getItem('winter') === 'on'; } catch (_) { /* Storage can be disabled. */ }
+  let saved = true;
+  try { saved = localStorage.getItem('winter') !== 'off'; } catch (_) { /* Storage can be disabled. */ }
   set(saved);
   toggle.addEventListener('click', () => {
     const on = root.dataset.winter !== 'on';
