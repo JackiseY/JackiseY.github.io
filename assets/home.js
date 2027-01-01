@@ -261,6 +261,7 @@
     reading.classList.toggle('is-on', on);
     if (!on) return;
     reading.classList.toggle('is-partly', me.seen < .9 && !me.ledge);
+    reading.classList.toggle('is-quiet', scene > 0 && !me.held);   // after the introduction only the pointer gets the bold version
     reading.setAttribute('transform', at);
     for (const box of reading.querySelectorAll('.lock > rect')) box.setAttribute('height', me.ledge ? 88 - me.dig * 84 : 100);   // ends at the ledge
     words.textContent = `crab, ${Math.round(me.seen * 100)}% visible`;
@@ -309,26 +310,25 @@
     const foot = clamp(peak.x + side * peak.width * .95, 40, W - 40);
     let top = peak.x;                                         // the highest point of this profile near the peak
     for (let x = peak.x - 50; x <= peak.x + 50; x += 4) if (lineY(peak.k, x) < lineY(peak.k, top)) top = x;
-    return [sink(1.1), now(() => moveTo(peak.k, foot)), ...(isClear(peak.k, foot) ? [sink(some()), rest(2400)] : []), sink(0), walk(top, .8), now(() => crab.classList.add('is-waving')), rest(2200),
+    return [sink(1.1), now(() => moveTo(peak.k, foot)), sink(0), walk(top, .8), now(() => crab.classList.add('is-waving')), rest(2200),
       now(() => crab.classList.remove('is-waving')), walk(foot, 1.1), sink(1.1), now(() => moveTo(FRONT, foot)), sink(0), rest(300)];
   }
 
   // Hide behind the button or the e-mail address and peek over it, each time from another spot.
   function hide() {
-    const box = measure(hero), links = hero.querySelectorAll('.hero-actions a');
+    const box = measure(hero), links = hero.querySelectorAll('.hero-actions a:not(.to-demo)');
     const r = measure(links[Math.floor(Math.random() * links.length)]);
     const isButton = r.height > 40, ledge = { y: r.top - box.top + (isButton ? 0 : 5) };
     const spot = () => r.left - box.left + 26 + Math.random() * (r.width - 52);
-    const peeks = Array.from({ length: 2 }, () => [now(() => moveTo(FRONT, spot(), ledge)), sink(.35 + Math.random() * .25), rest(2900), sink(1.1), rest(350)]).flat();
+    const peeks = [now(() => moveTo(FRONT, spot(), ledge)), sink(.35 + Math.random() * .25), rest(4000), sink(1.1), rest(350)];
     const back = clamp(r.left - box.left + r.width / 2, 40, W - 40);
     return [sink(1.1), ...peeks, now(() => moveTo(FRONT, back)), sink(0), rest(300)];
   }
 
   const some = () => .35 + Math.random() * .3;                // how deep it hides
-  const half = () => [sink(some()), rest(4500), sink(0), rest(300)];
   // Walk on half hidden, so the box follows it and the number keeps changing.
-  const sneak = () => [sink(some()), rest(1000), ...stroll().slice(0, 1), sink(some()), rest(2200), sink(0), rest(300)];
-  // Pop up half hidden behind one hill after another.
+  const sneak = () => [sink(some()), rest(800), ...stroll().slice(0, 1), rest(1200), sink(0), rest(300)];
+  // Pop up half hidden behind another hill, then walk on from there.
   function burrow() {
     const spot = () => {
       for (let i = 0; i < 40; i++) {
@@ -337,12 +337,12 @@
       }
       return [FRONT, 40 + Math.random() * (W - 80)];
     };
-    const pops = Array.from({ length: 3 }, () => [sink(1.1), now(() => moveTo(...spot())), sink(some()), rest(2900)]).flat();
-    return [...pops, sink(1.1), now(() => moveTo(FRONT, me.x)), sink(0), rest(300)];
+    return [sink(1.1), now(() => moveTo(...spot())), sink(some()), rest(4500), sink(1.1), now(() => moveTo(FRONT, me.x)), sink(0), rest(300)];
   }
-  // It hides far more often than it strolls in the open, because that is when the detection box shows.
-  // Nearly always among the hills, only now and then behind the links.
-  const story = [burrow, sneak, half, climb, burrow, stroll, half, sneak, hide, burrow, climb, half];
+  // One clear introduction when the page opens (see applyWinter), then long quiet stretches, so that it does not
+  // disturb reading. In between it hides now and then, nearly always among the hills.
+  const sit = () => [rest(7000 + Math.random() * 3000)];
+  const story = [stroll, sit, burrow, sit, stroll, sit, sneak, sit, climb, sit, burrow, sit, hide, sit];
 
   function moveCrab(dt) {
     if (!steps.length) steps = story[scene++ % story.length]();
@@ -418,7 +418,7 @@
     crab.classList.remove('is-waving', 'is-hitting');
     moveTo(FRONT, W < 760 ? W * .62 : W / 2 + 200);
     me.dig = calm.matches ? .45 : 1.1;                         // the still picture shows the idea too
-    steps = [sink(some()), rest(3600), sink(0), rest(600)];   // the first thing it does is peek out, box and all
+    steps = [sink(some()), rest(5200), sink(0), rest(600)];   // the first thing it does is peek out, box and all
     placeCrab();
     draw(); run();
   }
