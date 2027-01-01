@@ -1,6 +1,5 @@
 /* (c) 2026-2027 Jingbo Yue. All rights reserved. https://jingboyue.com */
-// The ridgeline under the introduction (peaks come from terrain.js) and an optional winter mode
-// (snow that settles on the name, and one small crab) behind the snowflake button.
+// The ridgeline under the introduction (peaks come from terrain.js) with a crab and optional snow.
 (() => {
   const hero = document.querySelector('.hero');
   const canvas = hero.querySelector('.snow');
@@ -340,7 +339,7 @@
     };
     return [sink(1.1), now(() => moveTo(...spot())), sink(some()), rest(4500), sink(1.1), now(() => moveTo(FRONT, me.x)), sink(0), rest(300)];
   }
-  // One clear introduction when the page opens (see applyWinter), then long quiet stretches, so that it does not
+  // One clear introduction when the page opens (see resetCrab), then long quiet stretches, so that it does not
   // disturb reading. In between it hides now and then, nearly always among the hills.
   const sit = () => [rest(7000 + Math.random() * 3000)];
   const story = [stroll, sit, burrow, sit, stroll, sit, sneak, sit, climb, sit, burrow, sit, hide, sit];
@@ -393,13 +392,13 @@
   let frame = 0, last = 0, onScreen = true, ready = false;
   function tick(now) {
     const dt = Math.min(3, (now - last) / 16.7); last = now;
-    moveSnow(dt); draw();
+    if (winter) { moveSnow(dt); draw(); }
     moveCrab(dt); moveShuttles(dt);
     frame = requestAnimationFrame(tick);
   }
   function run() {
     cancelAnimationFrame(frame);
-    if (ready && winter && onScreen && !calm.matches) { last = performance.now(); frame = requestAnimationFrame(tick); }
+    if (ready && onScreen && !calm.matches) { last = performance.now(); frame = requestAnimationFrame(tick); }
   }
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; run(); }).observe(hero);
   calm.addEventListener('change', () => { draw(); run(); });
@@ -411,9 +410,12 @@
   function applyWinter() {
     winter = root.dataset.winter === 'on';
     canvas.hidden = !winter;
+    draw();
+  }
+  function resetCrab() {
     me.held = false; hero.classList.remove('on-crab');
-    crab.toggleAttribute('hidden', !winter);
-    reading.toggleAttribute('hidden', !winter);
+    crab.removeAttribute('hidden');
+    reading.removeAttribute('hidden');
     shuttles.forEach(s => s.el.remove()); shuttles = [];
     me.partly = 0; scene = 0;
     crab.classList.remove('is-waving', 'is-hitting');
@@ -428,11 +430,11 @@
 
   document.fonts.load('72px Newsreader').finally(() => {
     layout();
-    ready = true; applyWinter();
+    ready = true; applyWinter(); resetCrab();
     let width = W;
     new ResizeObserver(() => {
       if (hero.clientWidth === width && Math.abs(hero.clientHeight - H * unit) < 1) return;
-      width = hero.clientWidth; layout(); applyWinter();
+      width = hero.clientWidth; layout(); resetCrab();
     }).observe(hero);
   });
 })();

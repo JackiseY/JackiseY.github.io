@@ -17,7 +17,7 @@
 <meta name="description" content="Explore how Tranco rank coverage changes a TLS 1.3 measurement from two networks in Taiwan. Purdue ECE 50877, Fall 2026.">
 <link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/fonts/dm-sans.css">
-  <link rel="stylesheet" href="/assets/academic.css?v=7af960f7">
+  <link rel="stylesheet" href="/assets/academic.css?v=6c2b3b2e">
 <style>
 #tls{padding-block:2.2rem 3rem}
 #tls .intro{max-width:44rem;font-size:1.12rem}
@@ -96,7 +96,7 @@ output{display:block}
           </div>
         </details>
       </nav>
-      <button class="snow-toggle" type="button" aria-pressed="false" aria-label="Winter mode" title="Winter mode"><svg class="icon" aria-hidden="true"><use href="#i-snow"/></svg></button>
+      <button class="snow-toggle" type="button" aria-pressed="false" aria-label="Winter snow" title="Winter snow"><svg class="icon" aria-hidden="true"><use href="#i-snow"/></svg></button>
       <button class="theme-toggle" type="button" aria-label="Switch to dark mode"><svg class="icon theme-icon" aria-hidden="true"><use href="#i-moon"/></svg><span class="theme-label">Dark</span></button>
       <details class="mobile-menu"><summary aria-label="Navigation menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></summary>
         <nav class="mobile-pop" aria-label="Mobile navigation"><a href="/#top">About</a><a href="/#news">News</a><a href="/#publications">Publications</a><a href="/#research">Research</a><a aria-current="page" href="/projects/">Projects</a><a href="/cv.html">CV</a><details class="mobile-others"><summary>Beyond Research</summary>
@@ -163,9 +163,16 @@ output{display:block}
     <div class="shell demo" id="demo" hidden>
       <div>
         <p class="demo-title">When should a model take a second look?</p>
-        <p>A small simulation of questions I study: estimating from partial evidence, saying how sure, and checking again where it matters.</p>
+        <p>Watch a model predict a landing from partial observations, then make your own call and see when the model checks again.</p>
         <div class="demo-menu" role="group" aria-label="Demos"><button type="button" data-demo="predict" aria-pressed="false">Predict the landing</button><button type="button" data-demo="hide" aria-pressed="false">Block the view</button><button type="button" data-demo="check" aria-pressed="false">Call the line</button></div>
         <p class="demo-note" aria-live="polite"><span>Pick a demo, or play with the net and the crabs.</span> <a href="/#spatial-reasoning" data-about="space" hidden>Related research</a><a href="/#visual-evidence" data-about="evidence" hidden>Related research</a></p>
+        <details class="method">
+          <summary>How it works</summary>
+          <p>These simulations use synthetic observations. They illustrate research questions and run independently of the models and data in my papers.</p>
+          <p><strong>Flight.</strong> The model fits a trajectory to noisy sightings, skipping observations behind the screen. The landing interval reflects uncertainty in that fit.</p>
+          <p><strong>Line calls.</strong> The shuttle lands within 30 cm of the line. Below 95% confidence, a second measurement reduces the noise standard deviation from 6 cm to 0.8 cm. Otherwise the first call stands.</p>
+          <p>The examples alternate between the two decisions. The lens shows the true landing used for scoring. The verified estimate can still be wrong. Each accuracy comparison uses 1,000 fresh random shots.</p>
+        </details>
       </div>
       <div class="court-side"><div class="court"></div><div class="your-call" role="group" aria-label="Your call" hidden><span>Your call?</span><button type="button" value="IN">In</button><button type="button" value="OUT">Out</button></div></div>
     </div>
@@ -196,10 +203,10 @@ function selectCutoff(index) {
 buttons.forEach((button,i) => button.addEventListener('click', () => selectCutoff(i)));
 selectCutoff(buttons.length-1);
 </script>
-<script src="/assets/winter-mode.js?v=b24e6cde"></script>
+<script src="/assets/winter-mode.js?v=9b6fb0f2"></script>
 <script src="/assets/terrain.js?v=6d83ef6a"></script>
-<script src="/assets/flight.js?v=917f8fa1"></script>
-  <script src="/assets/court.js?v=74f088e7"></script>
+<script src="/assets/flight.js?v=d3c7010a"></script>
+  <script src="/assets/court.js?v=427e7b9c"></script>
 <script src="/assets/academic.js?v=739a2f98"></script>
 </body>
 </html>

@@ -1,9 +1,10 @@
 /* (c) 2026-2027 Jingbo Yue. All rights reserved. https://jingboyue.com */
-// Footer court, shown in winter mode: two crabs play badminton on a court drawn to scale (30 px per metre).
+// Footer court: two crabs play badminton on a court drawn to scale (30 px per metre).
 // Click a crab to annoy it. Drag the net up to confuse them both. The buttons beside the court run three
 // short demos of the research questions on the homepage; the flight and the estimates come from flight.js.
 (() => {
-  const host = document.querySelector('.court'), panel = host.closest('.demo'), root = document.documentElement;
+  const host = document.querySelector('.court'), panel = host.closest('.demo');
+  panel.hidden = false;
   const PX = 30, FLOOR = 142, LEFT = 24, NET = 6.7, NET_X = LEFT + NET * PX, END = 13.4, NET_HEIGHT = 1.55;
   const G = flight.G;
   const HIT = 1.15, SMASH = 2, REACH = .76, SCALE = .32;       // contact heights and reach in metres; crab drawing to pixels
@@ -244,16 +245,25 @@
   const opening = {
     predict: 'Each dot is a blurry sighting. The court, 13.40 m long, sets the scale, and the range tightens as evidence arrives.',
     hide: 'Part of the flight is never seen. The estimate carries on behind the screen and says how sure it is.',
-    check: 'The shuttle comes down almost on the line. Make your own call before the second look.',
+    check: 'Call the shot before the model does. Only calls below 95% confidence get a second look.',
   };
+
+  // Alternate examples from the same model. The separate accuracy trial is unfiltered.
+  let showReview = true;
+  function example() {
+    let shot = flight.lineShot();
+    for (let i = 0; i < 100 && shot.review !== showReview; i++) shot = flight.lineShot();
+    return shot;
+  }
 
   function start(kind) {
     size = host.clientWidth < 400 ? 16 : 13;
     pen.font = `600 ${size}px 'DM Sans', sans-serif`;
-    const target = kind === 'check' ? END + (Math.random() < .5 ? -1 : 1) * rand(.02, .06) : rand(11.6, 13);
+    const line = kind === 'check' ? example() : null;
+    const target = line ? END - line.truth : rand(11.6, 13);
     const path = aim(.85, 8.6, 2.5, 'clear', 0), [p, q] = path.slice(-2);
     const from = target - (p.x + (q.x - p.x) * p.y / (p.y - q.y));   // shifts the shot so that it lands on the target
-    demo = { kind, target, stage: 'ready', t: 0, i: 0, path: path.map(o => ({ ...o, x: o.x + from })), seen: [], hidden: 0 };
+    demo = { kind, target, line, stage: 'ready', t: 0, i: 0, path: path.map(o => ({ ...o, x: o.x + from })), seen: [], hidden: 0 };
     shot = null; hitter = 0;
     players.forEach(p => { feel(p, '', 0); p.toss = null; p.goal = p.home; });
     players[0].goal = from - REACH;
@@ -270,15 +280,26 @@
   }
 
   const metre = v => `${v.toFixed(2)} m`;
-  const call = look => look.d > 0 ? 'IN' : 'OUT';
+  const call = distance => distance >= 0 ? 'IN' : 'OUT';
+  const confidence = look => look.sure > .99 ? 'over 99%' : `${Math.floor(look.sure * 100)}%`;
+  function margin(distance) {
+    const cm = Math.abs(distance) * 100;
+    return `${call(distance)} by ${cm < 1 ? 'under 1' : cm.toFixed(1)} cm`;
+  }
   function report() {
     const d = demo;
     if (d.kind === 'check') {
       const r = flight.trial(), percent = v => `${Math.round(v * 100)}%`;
-      say(`${d.call ? `You said ${d.call}. ` : ''}First look: ${call(d.one)}, ${percent(d.one.sure)} sure. Second look: ${call(d.two)}. In 1,000 simulated close calls, looking again at only the ${percent(r.again)} it was unsure about raised accuracy from ${percent(r.once)} to ${percent(r.final)}.`, 'evidence');
+      const first = `First look · ${call(d.line.first.d)} (${confidence(d.line.first)} confidence).`;
+      const decision = d.two ? `Verified estimate · ${margin(d.two.d)}.` : 'No review needed.';
+      say(`${d.call ? `You chose ${d.call}. ` : ''}${first} ${decision} Ground truth · ${margin(d.line.truth)}.`, 'evidence');
+      const stats = document.createElement('span');
+      stats.className = 'trial';
+      stats.textContent = `Separate simulation · 1,000 shots · ${percent(r.again)} reviewed. Accuracy went from ${percent(r.once)} to ${percent(r.final)}.`;
+      note.append(stats);
     } else {
       const part = d.kind === 'hide' ? `${Math.round((1 - d.hidden / d.path.length) * 100)}% of the flight was visible. ` : '';
-      say(`${part}First estimate: ${d.first.x.toFixed(2)} ± ${metre(2 * d.first.sd)}. Last: ${d.now.x.toFixed(2)} ± ${metre(2 * d.now.sd)}. It landed at ${metre(d.target)}. (± is a 95% range.)`, 'space');
+      say(`${part}First estimate: ${d.first.x.toFixed(2)} ± ${metre(2 * d.first.sd)}. Last: ${d.now.x.toFixed(2)} ± ${metre(2 * d.now.sd)}. It landed at ${metre(d.target)}. (± gives an approximate 95% interval.)`, 'space');
     }
   }
 
@@ -302,15 +323,13 @@
         d.now.path = flight.trace(d.now.state, 0);
         d.first ||= d.now;
       }
-      if (d.i === d.path.length - 1) { d.stage = 'down'; d.t = 0; if (d.kind !== 'check') report(); }
-    } else if (d.kind === 'check') {
-      if (d.stage === 'down') {                                // the visitor calls it first; nobody has to
-        if (!d.one) {
-          do d.one = flight.firstLook(END - d.target); while (d.one.sure > .9);   // shows a call that one look cannot settle
-          d.two = flight.secondLook(END - d.target);
+      if (d.i === d.path.length - 1) { d.stage = 'down'; d.t = 0;
+        if (d.kind === 'check') {
           feel(judge, 'puzzled', 2.4, '?');
           ask.hidden = calm.matches;
-        }
+        } else report(); }
+    } else if (d.kind === 'check') {
+      if (d.stage === 'down') {                                // the visitor calls it first; nobody has to
         if (d.t > (calm.matches ? 0 : 7)) reveal();
       } else if (d.t > 2.8 && !d.told) { d.told = true; report(); }
       else if (d.t > 11) finish();
@@ -319,6 +338,8 @@
   }
   function reveal(mine) {
     ask.hidden = true;
+    if (demo.line.review) demo.two = flight.secondLook(demo.line.truth);
+    showReview = !demo.line.review;
     Object.assign(demo, { stage: 'reveal', t: 0, call: mine });
   }
   ask.addEventListener('click', event => { if (event.target.value) reveal(event.target.value); });
@@ -340,17 +361,23 @@
     if (!d) return;
     let out = '';
     if (d.kind === 'check') {
-      if (d.one) {
+      if (d.stage === 'down' || d.stage === 'reveal') {
         const x = X(d.target);
         out += `<rect class="box" x="${x - 15}" y="${FLOOR - 22}" width="30" height="28"/>`;
-        if (d.stage === 'reveal' && d.t < 2) out += `<path class="ray" d="M${x} ${FLOOR - 22}V${FLOOR - 62}"/>` + chip(x + 15, FLOOR - 62 - size - 6, `first look: ${call(d.one)}, ${Math.round(d.one.sure * 100)}% sure`, 'blue', true);
-        else if (d.stage === 'reveal') {
-          const cx = 372, cy = 36, cm = 2.4, line = cx + (END - d.target) * 100 * cm;   // the lens is drawn to scale, 2.4 px per centimetre
+        if (d.stage === 'reveal' && d.t < 2) out += `<path class="ray" d="M${x} ${FLOOR - 22}V${FLOOR - 62}"/>` + chip(x + 15, FLOOR - 62 - size - 6, `First look · ${call(d.line.first.d)} · ${confidence(d.line.first)}`, 'blue', true);
+        else if (d.stage === 'reveal' && !d.two) {
+          out += chip(x, 28, `${call(d.line.first.d)} · ${confidence(d.line.first)} · No review needed`, 'blue', true);
+          if (d.told) out += chip(x, 34 + size, `Ground truth · ${margin(d.line.truth)}`, 'gold', true);
+        } else if (d.stage === 'reveal') {
+          // Keep the true landing and the entire 4 cm line inside the lens.
+          const cm = Math.min(2.4, 32 / (Math.abs(d.line.truth) * 100 + 4));
+          const cx = 372, cy = 36, line = cx + d.line.truth * 100 * cm;
           out += `<path class="ray" d="M${x - 15} ${FLOOR - 22}L${cx - 36} ${cy + 20}M${x + 15} ${FLOOR - 22}L${cx + 39} ${cy + 14}"/><circle class="lens" cx="${cx}" cy="${cy}" r="42"/>
             <path class="floor" d="M${cx - 38} ${cy + 15}H${cx + 38}"/><path class="paint" d="M${line - 4 * cm} ${cy + 15}H${line}"/>
             <g transform="translate(${cx} ${cy + 12}) rotate(72) translate(-3.5 0)"><path class="feathers" d="M-2 -3.2L-13 -6.8V6.8L-2 3.2ZM-2 0H-13M-7.5 -5V5"/><path class="cork" d="M-2 -3.5V3.5H0A3.5 3.5 0 0 0 0 -3.5Z"/></g>
             <path class="gap" d="M${cx} ${cy + 20}v8M${line} ${cy + 20}v8M${cx} ${cy + 24}H${line}"/>`;
-          if (d.told) out += chip(cx - 48, cy - 30, `second look: cork ${call(d.two)} by ${Math.max(1, Math.round(Math.abs(d.two.d) * 100))} cm`, 'gold', true);
+          out += chip(cx - 48, cy - 30, `Verified estimate · ${margin(d.two.d)}`, 'blue', true);
+          if (d.told) out += chip(cx - 48, cy - 18 + size, `Ground truth · ${margin(d.line.truth)}`, 'gold', true);
         }
       }
     } else {
@@ -392,7 +419,7 @@
     toured = true; play(all);
   }, { threshold: .8 }).observe(host);
 
-  // ---------- Loop: only in winter mode, and only while the court is on screen ----------
+  // ---------- Loop: only while the court is on screen ----------
   let frame = 0, last = 0, seen = false;
   function tick(now) {
     step(Math.min(.05, (now - last) / 1000)); last = now;
@@ -400,13 +427,10 @@
   }
   function run() {
     cancelAnimationFrame(frame);
-    panel.hidden = root.dataset.winter !== 'on';
-    if (panel.hidden && demo) stop();
-    if (!panel.hidden && seen && !calm.matches) { last = performance.now(); frame = requestAnimationFrame(tick); }
+    if (seen && !calm.matches) { last = performance.now(); frame = requestAnimationFrame(tick); }
   }
   drawNet(); draw();
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(panel.parentElement);
-  document.addEventListener('winterchange', run);
   calm.addEventListener('change', run);
   run();
 })();

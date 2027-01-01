@@ -67,25 +67,31 @@ const flight = (() => {
 
   // ---------- Line calls ----------
   // A look measures the distance inside the line (negative is out). Looking closer makes the error smaller.
-  const FIRST = .06, SECOND = .008, SURE = .95;
+  const FIRST = .06, SECOND = .008, SURE = .95, WITHIN = .30;
   function look(distance, error) {
     const d = distance + gauss() * error, z = Math.abs(d) / error, t = 1 / (1 + .2316419 * z);
     const tail = Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI) * t * (.31938153 + t * (-.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
-    return { d, sure: 1 - tail };                              // probability that the call is right
+    return { d, sure: 1 - tail };                              // confidence from the measurement noise model
   }
   const firstLook = distance => look(distance, FIRST), secondLook = distance => look(distance, SECOND);
 
+  function lineShot(within = WITHIN) {
+    const truth = (Math.random() * 2 - 1) * within;
+    const first = firstLook(truth);
+    return { truth, first, review: first.sure < SURE };
+  }
+
   // Play many close calls: how often one look is right, how often it asks for a second, and the result with it.
-  function trial(calls = 1000, within = .3) {
+  function trial(calls = 1000, within = WITHIN) {
     let once = 0, again = 0, final = 0;
     for (let n = 0; n < calls; n++) {
-      const truth = (Math.random() * 2 - 1) * within, first = firstLook(truth), unsure = first.sure < SURE;
-      const call = unsure ? secondLook(truth) : first;
-      once += first.d * truth > 0; again += unsure; final += call.d * truth > 0;
+      const { truth, first, review } = lineShot(within);
+      const call = review ? secondLook(truth) : first;
+      once += (first.d >= 0) === (truth >= 0); again += review; final += (call.d >= 0) === (truth >= 0);
     }
     return { calls, once: once / calls, again: again / calls, final: final / calls };
   }
 
   const sight = (path, i) => ({ i, x: path[i].x + gauss() * NOISE, y: path[i].y + gauss() * NOISE });
-  return { G, SURE, trace, landing, estimate, sight, firstLook, secondLook, trial };
+  return { G, SURE, trace, landing, estimate, sight, firstLook, secondLook, lineShot, trial };
 })();
