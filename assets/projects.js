@@ -1,16 +1,73 @@
 /* (c) 2026-2027 Jingbo Yue. All rights reserved. https://jingboyue.com */
-// The preview opens the animation. Only the full-demo link starts the video.
+// Keep the two breadboard views independent. Pause offscreen video and
+// preserve each viewer's play/pause choice when the dialog closes.
 (() => {
+  const project = document.getElementById('ece-362');
   const player = document.getElementById('joystick-player');
-  if (!player || typeof player.showModal !== 'function') return;
+  if (!project || !player) return;
   const video = player.querySelector('video');
-  for (const link of document.querySelectorAll('a[data-video]')) {
+  const heading = document.getElementById('joystick-title');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const clips = new Map();
+
+  function refresh() {
+    for (const [clip, state] of clips) {
+      if (state.visible && state.enabled && !player.open && !document.hidden) {
+        clip.play().catch(() => { /* Manual playback remains available. */ });
+      } else {
+        clip.pause();
+      }
+    }
+  }
+
+  const observer = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
+    for (const entry of entries) clips.get(entry.target).visible = entry.isIntersecting;
+    refresh();
+  });
+  for (const panel of project.querySelectorAll('.clip')) {
+    const clip = panel.querySelector('video');
+    const button = panel.querySelector('button');
+    const title = panel.querySelector('h3').textContent;
+    const state = { visible: !observer, enabled: !reduced.matches };
+    clips.set(clip, state);
+    clip.muted = true;
+    button.hidden = false;
+    function updateButton() {
+      const label = (clip.paused ? 'Play ' : 'Pause ') + title + ' preview';
+      button.title = label;
+      button.setAttribute('aria-label', label);
+      button.querySelector('path').setAttribute('d', clip.paused ? 'M6 4L19 12L6 20Z' : 'M8 5V19 M16 5V19');
+    }
+    clip.addEventListener('play', updateButton);
+    clip.addEventListener('pause', updateButton);
+    button.addEventListener('click', () => {
+      state.enabled = clip.paused;
+      refresh();
+    });
+    updateButton();
+    if (observer) observer.observe(clip);
+  }
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) {
+      for (const state of clips.values()) state.enabled = false;
+      refresh();
+    }
+  });
+  document.addEventListener('visibilitychange', refresh);
+  refresh();
+
+  if (typeof player.showModal !== 'function') return;
+  for (const link of project.querySelectorAll('a[data-video]')) {
     link.setAttribute('aria-haspopup', 'dialog');
     link.addEventListener('click', event => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      player.showModal();
+      heading.textContent = link.dataset.video;
+      video.setAttribute('aria-label', heading.textContent);
+      video.loop = link.hasAttribute('data-loop');
       video.src = link.href;
+      player.showModal();
+      refresh();
       video.play().catch(() => { /* Playback controls remain available. */ });
     });
   }
@@ -18,6 +75,7 @@
     video.pause();
     video.removeAttribute('src');
     video.load();
+    refresh();
   });
 })();
 

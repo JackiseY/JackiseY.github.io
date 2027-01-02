@@ -26,6 +26,37 @@
   <link rel="stylesheet" href="/assets/fonts/dm-sans.css">
   <link rel="stylesheet" href="/assets/academic.css?v=79755929">
   <style>
+    /* ECE 362 has two independent demos with 7:5 frames, including the captions. */
+    #catalog #ece-362 {grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem clamp(1.4rem,3.3vw,2.5rem);align-items:stretch}
+    #ece-362 :is(.pair-meta,.pair-note) {grid-column:1/-1}
+    #ece-362 :is(.pair-meta,.clip-heading) {display:flex;align-items:center;justify-content:space-between;gap:0 .6rem}
+    #ece-362 .pair-meta {flex-wrap:wrap}
+    #ece-362 .period,#ece-362 .project-actions {margin:0}
+    #ece-362 .clip {display:flex;flex-direction:column;min-width:0}
+    #ece-362 .clip-heading {margin-bottom:.5rem}
+    #ece-362 .clip-tools {display:flex;flex:none}
+    #ece-362 .clip-tools :is(a,button) {display:grid;place-items:center;width:2.6rem;height:2.75rem;border:0;padding:0;background:none;color:var(--accent)}
+    #ece-362 .clip-tools :is(a,button):hover {color:var(--gold)}
+    #ece-362 .clip-tools svg {width:1.2rem;height:1.2rem;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none}
+    #ece-362 .clip-frame {display:block;aspect-ratio:7/5;width:100%;background:var(--tint);border-radius:4px;overflow:hidden;outline:1px solid var(--line);cursor:zoom-in}
+    #ece-362 .clip-frame:is(:hover,:focus-visible) {outline:2px solid var(--accent)}
+    #ece-362 video {display:block;width:100%;height:100%;object-fit:contain}
+    #ece-362 .clip p {margin:.85rem 0 .35rem;font-size:1rem;line-height:1.6}
+    #ece-362 .clip .project-actions {margin-top:auto}
+    #ece-362 .pair-note {font-size:.92rem;line-height:1.6;color:var(--muted);border-top:1px solid var(--line);padding-top:.95rem;margin:0}
+    #joystick-player video {object-fit:contain}
+    @media(max-width:52rem){
+      #catalog #ece-362 {grid-template-columns:minmax(0,1fr);gap:1.15rem;justify-items:center}
+      #ece-362 > * {width:min(100%,32rem)}
+      #ece-362 .clip-heading {margin-bottom:.35rem}
+      #ece-362 h3 {font-size:1.32rem}
+      #ece-362 .pair-meta {gap:0 .5rem}
+      #ece-362 .pair-meta .project-actions {column-gap:.8rem}
+      #ece-362 .pair-meta :is(.period,.project-actions) {font-size:.9rem}
+      #ece-362 .clip-tools :is(a,button) {width:2.75rem}
+      #joystick-player {padding:.6rem}
+    }
+    @media(max-width:23rem){#ece-362 .clip-heading{flex-wrap:wrap}}
     #ece-270 .lander-media{min-width:0;align-self:center}
     #ece-270 .lander-waves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem .75rem;margin-top:.8rem}
     #ece-270 .lander-waves a{display:block;cursor:zoom-in;color:var(--accent);font-size:.9rem;text-align:center;line-height:1.35}
@@ -208,18 +239,43 @@
     <section id="hardware">
       <h2><svg class="sketch m-hardware" viewBox="0 0 64 64" aria-hidden="true"><rect class="tint" x="20" y="20" width="24" height="24" rx="2"/><path class="thin" d="M26 20V12H16V4M38 20V12H48V4M26 44V52H16V60M38 44V52H48V60M20 26H12V16H4M44 26H52V16H60M20 38H12V48H4M44 38H52V48H60"/><path class="pulse" pathLength="1" d="M4 16H12V26H20"/><path class="pulse p2" pathLength="1" d="M44 38H52V48H60"/><path class="pulse p3" pathLength="1" d="M48 4V12H38V20"/></svg>Embedded systems &amp; electronics</h2>
       <div class="work-list portfolio-list">
-  <article id="ece-362">
-    <a class="project-visual" data-enlarge href="/assets/projects/joystick.gif" aria-label="Enlarge the joystick mouse animation">
-      <picture>
-        <source media="(prefers-reduced-motion: no-preference)" srcset="/assets/projects/joystick.gif" type="image/gif">
-        <img src="/assets/projects/joystick.jpg" width="448" height="320" loading="lazy" decoding="async" alt="Joystick-controlled USB mouse opening Firefox">
-      </picture>
-    </a>
-    <div class="project-copy">
+  <article id="ece-362" aria-label="USB Mouse and Joystick Drawing Board">
+    <div class="pair-meta">
       <div class="period">ECE 362 · Fall 2025</div>
-      <h3>USB Mouse and Joystick Drawing Board</h3>
-      <div class="project-description"><p>Two C applications on an RP2350 microcontroller share a joystick and two buttons. The USB HID application controls a desktop cursor. The drawing application stores a 12-color canvas separately from the cursor. A debounced joystick press switches between moving the cursor and drawing. The two buttons select the next color and clear the canvas.</p><p>The video shows USB mouse control on a breadboard. The original hardware tests also covered the controls and peripherals on a custom PCB. Host tests cover the revised drawing logic.</p><div class="project-actions"><a href="/assets/projects/joystick.mp4" data-video>Full demo (29 s)</a><a href="/assets/projects/joystick-team57.pdf" target="_blank" rel="noopener">Poster (PDF)</a><a href="https://github.com/JackiseY/joystick-hid-controller" target="_blank" rel="noopener">GitHub</a></div></div>
+      <div class="project-actions">
+        <a href="/assets/projects/joystick-team57.pdf" target="_blank" rel="noopener">Poster (PDF)</a>
+        <a href="https://github.com/JackiseY/joystick-hid-controller" target="_blank" rel="noopener">GitHub</a>
+      </div>
     </div>
+    <div class="clip">
+      <div class="clip-heading">
+        <h3>USB HID Mouse</h3>
+        <div class="clip-tools">
+          <button type="button" hidden aria-label="Play USB HID Mouse preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4L19 12L6 20Z"/></svg></button>
+          <a href="/assets/projects/joystick-preview.mp4" data-video="USB HID Mouse" data-loop aria-label="Enlarge USB HID Mouse preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4V9 M15 4H20V9 M4 15V20H9 M20 15V20H15"/></svg></a>
+        </div>
+      </div>
+      <a class="clip-frame" href="/assets/projects/joystick-preview.mp4" data-video="USB HID Mouse" data-loop aria-label="Enlarge USB HID Mouse preview">
+        <video muted playsinline loop preload="none" poster="/assets/projects/joystick-preview.jpg" src="/assets/projects/joystick-preview.mp4" aria-label="Joystick-controlled USB mouse opening Firefox"></video>
+      </a>
+      <p>The RP2350 reads both joystick axes through its ADC and sends USB HID reports to move the pointer. Two buttons handle left and right clicks. Pressing the stick produces a middle click.</p>
+      <div class="project-actions"><a href="/assets/projects/joystick.mp4" data-video="USB HID Mouse">Full mouse demo (29 s)</a></div>
+    </div>
+    <div class="clip">
+      <div class="clip-heading">
+        <h3>SPI Drawing Board</h3>
+        <div class="clip-tools">
+          <button type="button" hidden aria-label="Play SPI Drawing Board preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4L19 12L6 20Z"/></svg></button>
+          <a href="/assets/projects/pixelart.mp4" data-video="SPI Drawing Board" data-loop aria-label="Enlarge SPI Drawing Board preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4V9 M15 4H20V9 M4 15V20H9 M20 15V20H15"/></svg></a>
+        </div>
+      </div>
+      <a class="clip-frame" href="/assets/projects/pixelart.mp4" data-video="SPI Drawing Board" data-loop aria-label="Enlarge SPI Drawing Board preview">
+        <video muted playsinline loop preload="none" poster="/assets/projects/pixelart.jpg" src="/assets/projects/pixelart.mp4" aria-label="A joystick traces a cyan outline and adds a blue stroke before the green button clears the TFT."></video>
+      </a>
+      <p>PixelArt Pro+ draws on a 240 × 320 TFT over SPI. Pressing the stick switches between drawing and moving the cursor. The white button cycles through 12 colors and the green button clears the canvas. Both use GPIO inputs.</p>
+      <div class="project-actions"><a href="/assets/projects/pixelart.mp4" data-video="SPI Drawing Board">Drawing demo (12 s)</a></div>
+    </div>
+    <p class="pair-note">Two separate C applications share the same breadboard controls. The drawing clip pairs synchronized views of the controls and display, with some sections sped up. The team also tested the controls and peripherals on a custom PCB. Host tests cover the revised drawing logic.</p>
   </article>
   <article id="ece-270">
     <div class="lander-media">
@@ -341,9 +397,9 @@
       <strong id="joystick-title">USB mouse demo</strong>
       <form method="dialog"><button type="submit">Close</button></form>
     </div>
-    <video controls playsinline preload="none" width="854" aria-label="Using the joystick to move the pointer and open Firefox"></video>
+    <video controls playsinline preload="none" width="854" aria-labelledby="joystick-title"></video>
   </dialog>
-  <script src="/assets/projects.js?v=b235b7ac"></script>
+  <script src="/assets/projects.js?v=8c104948"></script>
   <script src="/assets/winter-mode.js?v=9b6fb0f2"></script>
   <script src="/assets/terrain.js?v=6d83ef6a"></script>
   <script src="/assets/flight.js?v=d3c7010a"></script>
